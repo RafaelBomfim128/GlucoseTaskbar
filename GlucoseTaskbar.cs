@@ -23,6 +23,7 @@ using System.Xml.Linq;
 using Newtonsoft.Json;
 using System.Resources;
 using System.Windows.Forms;
+using GlucoseTaskbar.UI;
 using System.Net.Http.Headers;
 using static System.Net.Mime.MediaTypeNames;
 
@@ -31,12 +32,11 @@ namespace GlucoseTaskbar
     public partial class GlucoseTaskbar : Form
     {
         readonly ResourceManager resourceManager;
-        readonly static ResourceManager prm = Properties.Resources.ResourceManager;
         readonly NightscoutData nsData;
         readonly SettingsForm settingsForm;
         readonly ControlPropertiesManager controlPropertiesManager;
-        PictureBox? SensorBatteryPictureBox;
-        PictureBox? CellPhoneBatteryPictureBox;
+        BatteryIcon? SensorBatteryIcon;
+        BatteryIcon? CellPhoneBatteryIcon;
         PictureBox? IobPictureBox;
         Label? IobLabel;
         PictureBox? CobPictureBox;
@@ -58,6 +58,51 @@ namespace GlucoseTaskbar
         private static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
         [System.Runtime.InteropServices.DllImport("user32.dll")]
         private static extern bool ReleaseCapture();
+
+        private const int WS_EX_TOOLWINDOW = 0x00000080;
+        private const int WS_EX_NOACTIVATE = 0x08000000;
+        private const int WS_CAPTION = 0x00C00000;
+        private const int GWL_STYLE = -16;
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetForegroundWindow();
+
+        [DllImport("user32.dll")]
+        private static extern bool SetForegroundWindow(IntPtr hwnd);
+
+        [DllImport("user32.dll")]
+        private static extern bool IsWindow(IntPtr hwnd);
+
+        [DllImport("user32.dll")]
+        private static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint processId);
+
+        [DllImport("user32.dll")]
+        private static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
+
+        [DllImport("user32.dll")]
+        private static extern int GetWindowLong(IntPtr hwnd, int index);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern int GetClassName(IntPtr hwnd, System.Text.StringBuilder className, int maxCount);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RECT { public int Left, Top, Right, Bottom; }
+
+        // Tool window: kept out of Alt+Tab. No-activate: clicking or dragging the widget doesn't take focus from a game.
+        protected override CreateParams CreateParams
+        {
+            get
+            {
+                CreateParams cp = base.CreateParams;
+                cp.ExStyle |= WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
+                return cp;
+            }
+        }
+
+        protected override bool ShowWithoutActivation => true;
+
+        IntPtr foregroundBeforeMenu;
+        int deltaBaseLeft;
 
         public GlucoseTaskbar()
         {
@@ -117,11 +162,7 @@ namespace GlucoseTaskbar
 
         private void SetTooltipsTexts()
         {
-            if (SensorBatteryPictureBox != null)
-                TipsToolTip.SetToolTip(SensorBatteryPictureBox, resourceManager.GetString("SensorBatteryPictureBoxTip") + $": {nsData.SensorBattery}%");
-
-            if (CellPhoneBatteryPictureBox != null)
-                TipsToolTip.SetToolTip(CellPhoneBatteryPictureBox, resourceManager.GetString("CellPhoneBatteryPictureBoxTip") + $": {nsData.CellPhoneBattery}%");
+            SetBatteryTooltips();
 
             if (IobPictureBox != null)
                 TipsToolTip.SetToolTip(IobPictureBox, resourceManager.GetString("IobTip"));
@@ -138,24 +179,8 @@ namespace GlucoseTaskbar
 
         private void InitializeOtherComponents()
         {
-            SensorBatteryPictureBox = new PictureBox()
-            {
-                Size = new Size(
-                    (int)(19 * dpiScale),
-                    (int)(36 * dpiScale)
-                ),
-                Image = Properties.Resources.battery_no_signal,
-                SizeMode = PictureBoxSizeMode.Zoom,
-            };
-            CellPhoneBatteryPictureBox = new PictureBox()
-            {
-                Size = new Size(
-                    (int)(19 * dpiScale),
-                    (int)(36 * dpiScale)
-                ),
-                Image = Properties.Resources.battery_no_signal,
-                SizeMode = PictureBoxSizeMode.Zoom,
-            };
+            SensorBatteryIcon = new BatteryIcon { Size = new Size((int)(19 * dpiScale), (int)(36 * dpiScale)) };
+            CellPhoneBatteryIcon = new BatteryIcon { Size = new Size((int)(19 * dpiScale), (int)(36 * dpiScale)) };
             IobPictureBox = new PictureBox()
             {
                 Size = new Size(
@@ -199,6 +224,10 @@ namespace GlucoseTaskbar
             SetOpacity();
             CultureManager.SetCulture();
             AttachMouseDownEventToControls(this);
+            MenuContextMenuStrip.Closed += MenuContextMenuStrip_Closed;
+            // Tooltips also show while another app is active, except over a full-screen app
+            TipsToolTip.ShowAlways = true;
+            TipsToolTip.Popup += (_, e) => e.Cancel = IsOtherAppFullScreen();
             LatestReadsToolStripMenuItem.Click += (_, _) => OpenLatestReadsForm();
             MenuContextMenuStrip.Items.Insert(0, LatestReadsToolStripMenuItem);
             SetTooltipsTexts();
@@ -207,8 +236,8 @@ namespace GlucoseTaskbar
             SettingsOpenLabel.BringToFront();
             SettingsOpenLabel.Location = new Point((this.ClientSize.Width - SettingsOpenLabel.Width) / 2, (this.ClientSize.Height - SettingsOpenLabel.Height) / 2);
             this.Controls.Add(SettingsOpenLabel);
-            AttachMouseDownEventToControls(SensorBatteryPictureBox);
-            AttachMouseDownEventToControls(CellPhoneBatteryPictureBox);
+            AttachMouseDownEventToControls(SensorBatteryIcon);
+            AttachMouseDownEventToControls(CellPhoneBatteryIcon);
             AttachMouseDownEventToControls(IobPictureBox);
             AttachMouseDownEventToControls(IobLabel);
             AttachMouseDownEventToControls(CobPictureBox);
@@ -216,8 +245,8 @@ namespace GlucoseTaskbar
             AttachMouseDownEventToControls(SettingsOpenLabel);
             controlPropertiesManager.StoreOriginalProperties(this);
             controlPropertiesManager.StoreOriginalProperties(SettingsOpenLabel);
-            controlPropertiesManager.StoreOriginalProperties(SensorBatteryPictureBox);
-            controlPropertiesManager.StoreOriginalProperties(CellPhoneBatteryPictureBox);
+            controlPropertiesManager.StoreOriginalProperties(SensorBatteryIcon);
+            controlPropertiesManager.StoreOriginalProperties(CellPhoneBatteryIcon);
             controlPropertiesManager.StoreOriginalProperties(IobPictureBox);
             controlPropertiesManager.StoreOriginalProperties(IobLabel);
             controlPropertiesManager.StoreOriginalProperties(CobPictureBox);
@@ -264,6 +293,9 @@ namespace GlucoseTaskbar
 
             DeltaLabel.Text = nsData.NsDataLastReads[0].Delta;
             LastUpdateLabel.Text = nsData.NsDataLastReads[0].TimeDiffLastUpdate;
+            // The delta moves right only when the glucose text is wider than usual, so the widget doesn't jitter
+            int gap = (int)(4 * dpiScale * (float)Properties.Settings.Default.ProgramSize);
+            DeltaLabel.Left = Math.Max(deltaBaseLeft, GlucoseValueLabel.Right + gap);
 
             FillBattery();
             FillIobCob();
@@ -275,13 +307,18 @@ namespace GlucoseTaskbar
             if (CobLabel != null)
                 SetStrikeout(CobLabel, oldData || nsData.OldDataCob);
 
-            if (SensorBatteryPictureBox != null)
-                TipsToolTip.SetToolTip(SensorBatteryPictureBox, resourceManager.GetString("SensorBatteryPictureBoxTip") + $": {nsData.SensorBattery}%");
-
-            if (CellPhoneBatteryPictureBox != null)
-                TipsToolTip.SetToolTip(CellPhoneBatteryPictureBox, resourceManager.GetString("CellPhoneBatteryPictureBoxTip") + $": {nsData.CellPhoneBattery}%");
+            SetBatteryTooltips();
         }
 
+
+        private void SetBatteryTooltips()
+        {
+            static string Percent(int value) => BatteryIcon.Segments(value) < 0 ? "—" : $"{value}%";
+            if (SensorBatteryIcon != null)
+                TipsToolTip.SetToolTip(SensorBatteryIcon, $"{resourceManager.GetString("SensorBatteryPictureBoxTip")}: {Percent(nsData.SensorBattery)}");
+            if (CellPhoneBatteryIcon != null)
+                TipsToolTip.SetToolTip(CellPhoneBatteryIcon, $"{resourceManager.GetString("CellPhoneBatteryPictureBoxTip")}: {Percent(nsData.CellPhoneBattery)}");
+        }
 
         private static void SetStrikeout(Label label, bool strikeout)
         {
@@ -295,55 +332,37 @@ namespace GlucoseTaskbar
         {
             decimal scale = Properties.Settings.Default.ProgramSize;
 
-            static void SetBatteryValue(PictureBox pctBattery, int value, bool oldData)
-            {
-                string suffix = oldData ? "_old_data" : "";
-                pctBattery.Image = value switch
-                {
-                    0 or 1 => Properties.Resources.battery_0,
-                    >= 2 and < 20 => (System.Drawing.Image)(prm.GetObject($"battery_1{suffix}") ?? Properties.Resources.battery_no_signal),
-                    >= 20 and < 40 => (System.Drawing.Image)(prm.GetObject($"battery_2{suffix}") ?? Properties.Resources.battery_no_signal),
-                    >= 40 and < 60 => (System.Drawing.Image)(prm.GetObject($"battery_3{suffix}") ?? Properties.Resources.battery_no_signal),
-                    >= 60 and < 80 => (System.Drawing.Image)(prm.GetObject($"battery_4{suffix}") ?? Properties.Resources.battery_no_signal),
-                    >= 80 and <= 100 => (System.Drawing.Image)(prm.GetObject($"battery_5{suffix}") ?? Properties.Resources.battery_no_signal),
-                    _ => Properties.Resources.battery_no_signal,
-                };
-            }
-
-            if (SensorBatteryPictureBox != null)
-                SetBatteryValue(SensorBatteryPictureBox, nsData.SensorBattery, nsData.OldDataBatterySensor);
-
-            if (CellPhoneBatteryPictureBox != null)
-                SetBatteryValue(CellPhoneBatteryPictureBox, nsData.CellPhoneBattery, nsData.OldDataBatteryCellPhone);
+            SensorBatteryIcon?.SetValue(nsData.SensorBattery, nsData.OldDataBatterySensor);
+            CellPhoneBatteryIcon?.SetValue(nsData.CellPhoneBattery, nsData.OldDataBatteryCellPhone);
 
             int x = Math.Max(DeltaLabel.Right, LastUpdateLabel.Right);
             int margin = (int)(5 * dpiScale * (float)scale);
             x += margin;
 
             string battery = Properties.Settings.Default.ShowBattery;
-            if (battery == BatteryDisplay.Sensor && SensorBatteryPictureBox != null)
+            if (battery == BatteryDisplay.Sensor && SensorBatteryIcon != null)
             {
-                SensorBatteryPictureBox.Location = new Point(x, 0);
-                this.Controls.Remove(CellPhoneBatteryPictureBox);
-                this.Controls.Add(SensorBatteryPictureBox);
+                SensorBatteryIcon.Location = new Point(x, 0);
+                this.Controls.Remove(CellPhoneBatteryIcon);
+                this.Controls.Add(SensorBatteryIcon);
             }
-            else if (battery == BatteryDisplay.CellPhone && CellPhoneBatteryPictureBox != null)
+            else if (battery == BatteryDisplay.CellPhone && CellPhoneBatteryIcon != null)
             {
-                CellPhoneBatteryPictureBox.Location = new Point(x, 0);
-                this.Controls.Remove(SensorBatteryPictureBox);
-                this.Controls.Add(CellPhoneBatteryPictureBox);
+                CellPhoneBatteryIcon.Location = new Point(x, 0);
+                this.Controls.Remove(SensorBatteryIcon);
+                this.Controls.Add(CellPhoneBatteryIcon);
             }
-            else if (battery == BatteryDisplay.Both && SensorBatteryPictureBox != null && CellPhoneBatteryPictureBox != null)
+            else if (battery == BatteryDisplay.Both && SensorBatteryIcon != null && CellPhoneBatteryIcon != null)
             {
-                SensorBatteryPictureBox.Location = new Point(x, 0);
-                CellPhoneBatteryPictureBox.Location = new Point(x + SensorBatteryPictureBox.Width, 0);
-                this.Controls.Add(SensorBatteryPictureBox);
-                this.Controls.Add(CellPhoneBatteryPictureBox);
+                SensorBatteryIcon.Location = new Point(x, 0);
+                CellPhoneBatteryIcon.Location = new Point(x + SensorBatteryIcon.Width, 0);
+                this.Controls.Add(SensorBatteryIcon);
+                this.Controls.Add(CellPhoneBatteryIcon);
             }
             else if (battery == BatteryDisplay.None)
             {
-                this.Controls.Remove(SensorBatteryPictureBox);
-                this.Controls.Remove(CellPhoneBatteryPictureBox);
+                this.Controls.Remove(SensorBatteryIcon);
+                this.Controls.Remove(CellPhoneBatteryIcon);
             }
             
             ControlPropertiesManager.AdjustWidthFormSize(this, margin);
@@ -360,11 +379,11 @@ namespace GlucoseTaskbar
 
             var controlsToCompare = new List<Control>();
 
-            if (SensorBatteryPictureBox != null)
-                controlsToCompare.Add(SensorBatteryPictureBox);
+            if (SensorBatteryIcon != null)
+                controlsToCompare.Add(SensorBatteryIcon);
 
-            if (CellPhoneBatteryPictureBox != null)
-                controlsToCompare.Add(CellPhoneBatteryPictureBox);
+            if (CellPhoneBatteryIcon != null)
+                controlsToCompare.Add(CellPhoneBatteryIcon);
 
             controlsToCompare.Add(DeltaLabel);
             controlsToCompare.Add(LastUpdateLabel);
@@ -457,23 +476,17 @@ namespace GlucoseTaskbar
                 control.PerformLayout();
             }
 
-            if (!this.Controls.Contains(SensorBatteryPictureBox) && SensorBatteryPictureBox != null)
+            // Controls that are only added when their setting is on are scaled too, so they are ready when shown
+            foreach (Control? control in new Control?[] { SensorBatteryIcon, CellPhoneBatteryIcon, IobPictureBox, IobLabel, CobPictureBox, CobLabel })
             {
-                SensorBatteryPictureBox.Width = (int)(SensorBatteryPictureBox.Width * scale);
-                SensorBatteryPictureBox.Height = (int)(SensorBatteryPictureBox.Height * scale);
-                int originalBatterySensorX = SensorBatteryPictureBox.Location.X;
-                int originalBatterySensorY = SensorBatteryPictureBox.Location.Y;
-                SensorBatteryPictureBox.Location = new Point((int)(originalBatterySensorX * scale), (int)(originalBatterySensorY * scale));
+                if (control == null || Controls.Contains(control))
+                    continue;
+                control.Size = new Size((int)(control.Width * scale), (int)(control.Height * scale));
+                control.Location = new Point((int)(control.Left * scale), (int)(control.Top * scale));
+                control.Font = new System.Drawing.Font(control.Font.FontFamily, control.Font.Size * (float)scale, control.Font.Style);
             }
 
-            if (!this.Controls.Contains(CellPhoneBatteryPictureBox) && CellPhoneBatteryPictureBox != null)
-            {
-                CellPhoneBatteryPictureBox.Width = (int)(CellPhoneBatteryPictureBox.Width * scale);
-                CellPhoneBatteryPictureBox.Height = (int)(CellPhoneBatteryPictureBox.Height * scale);
-                int originalBatteryCellPhoneX = CellPhoneBatteryPictureBox.Location.X;
-                int originalBatteryCellPhoneY = CellPhoneBatteryPictureBox.Location.Y;
-                CellPhoneBatteryPictureBox.Location = new Point((int)(originalBatteryCellPhoneX * scale), (int)(originalBatteryCellPhoneY * scale));
-            }
+            deltaBaseLeft = DeltaLabel.Left;
         }
 
         //Public method that updates the texts when the language is changed
@@ -609,9 +622,53 @@ namespace GlucoseTaskbar
             }
 
             if (e.Button == MouseButtons.Right)
+                ShowContextMenu(sender is Control control ? PointToClient(control.PointToScreen(e.Location)) : e.Location);
+        }
+
+        // The menu only closes on an outside click when its window is active, so the widget is activated
+        // while the menu is open and the previous app (such as a game) gets focus back when it closes
+        private void ShowContextMenu(Point location)
+        {
+            IntPtr foreground = GetForegroundWindow();
+            foregroundBeforeMenu = IsOwnWindow(foreground) ? IntPtr.Zero : foreground;
+            SetForegroundWindow(Handle);
+            MenuContextMenuStrip.Show(this, location);
+        }
+
+        private void MenuContextMenuStrip_Closed(object? sender, ToolStripDropDownClosedEventArgs e)
+        {
+            IntPtr previous = foregroundBeforeMenu;
+            foregroundBeforeMenu = IntPtr.Zero;
+            // Deferred so an item that opens a window (Settings, Latest readings, a message box) runs first and keeps the focus
+            BeginInvoke(() =>
             {
-                MenuContextMenuStrip.Show(this, e.Location);
-            }
+                if (previous != IntPtr.Zero && IsWindow(previous) && GetForegroundWindow() == Handle)
+                    SetForegroundWindow(previous);
+            });
+        }
+
+        private static bool IsOwnWindow(IntPtr hwnd)
+        {
+            if (hwnd == IntPtr.Zero)
+                return false;
+            GetWindowThreadProcessId(hwnd, out uint processId);
+            return processId == (uint)Environment.ProcessId;
+        }
+
+        // A borderless window covering the whole monitor (game, full-screen video): the widget may be hidden behind it
+        private static bool IsOtherAppFullScreen()
+        {
+            IntPtr hwnd = GetForegroundWindow();
+            if (hwnd == IntPtr.Zero || IsOwnWindow(hwnd) || !GetWindowRect(hwnd, out RECT rect))
+                return false;
+            var className = new System.Text.StringBuilder(64);
+            GetClassName(hwnd, className, className.Capacity);
+            if (className.ToString() is "Progman" or "WorkerW" or "Shell_TrayWnd" or "Shell_SecondaryTrayWnd")
+                return false;
+            if ((GetWindowLong(hwnd, GWL_STYLE) & WS_CAPTION) == WS_CAPTION)
+                return false;
+            Rectangle bounds = Screen.FromHandle(hwnd).Bounds;
+            return rect.Left <= bounds.Left && rect.Top <= bounds.Top && rect.Right >= bounds.Right && rect.Bottom >= bounds.Bottom;
         }
 
         private void GlucoseTaskbar_LocationChanged(object sender, EventArgs e)
