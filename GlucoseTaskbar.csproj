@@ -7,7 +7,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- Single source of the version: the About page, the installer and the release tag all use it -->
-    <Version>1.2.0</Version>
+    <Version>1.2.1</Version>
     <!-- Keeps ProductVersion identical between builds (required for signing) -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Authors>Rafael Assis</Authors>
