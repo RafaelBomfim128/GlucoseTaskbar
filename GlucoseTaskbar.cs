@@ -109,6 +109,8 @@ namespace GlucoseTaskbar
             if (Properties.Settings.Default.IsUpgradeRequired)
             {
                 Properties.Settings.Default.Upgrade();
+                if (string.IsNullOrWhiteSpace(Properties.Settings.Default.Url))
+                    SettingsMigration.ImportFromOtherInstall(Properties.Settings.Default);
                 Properties.Settings.Default.IsUpgradeRequired = false;
                 Properties.Settings.Default.Save();
             }
