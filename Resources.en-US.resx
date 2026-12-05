@@ -579,4 +579,34 @@ With this option the program keeps enforcing that it stays in front, allowing yo
   <data name="InformationOkButton" xml:space="preserve">
     <value>Got it</value>
   </data>
+  <data name="LatestReadsToolStripMenuItem" xml:space="preserve">
+    <value>Latest readings</value>
+  </data>
+  <data name="LatestReadsTitle" xml:space="preserve">
+    <value>Latest readings</value>
+  </data>
+  <data name="LatestReadsColumnTime" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="LatestReadsColumnGlucose" xml:space="preserve">
+    <value>Glucose</value>
+  </data>
+  <data name="LatestReadsColumnTrend" xml:space="preserve">
+    <value>Trend</value>
+  </data>
+  <data name="LatestReadsColumnDelta" xml:space="preserve">
+    <value>Delta</value>
+  </data>
+  <data name="LatestReadsLoading" xml:space="preserve">
+    <value>Loading readings...</value>
+  </data>
+  <data name="LatestReadsNoData" xml:space="preserve">
+    <value>No readings in this period.</value>
+  </data>
+  <data name="LatestReadsError" xml:space="preserve">
+    <value>Could not load the readings. Check the URL and token in Settings and try refreshing.</value>
+  </data>
+  <data name="LatestReadsStats" xml:space="preserve">
+    <value>In range: {0}%   ·   Below: {1}%   ·   Above: {2}%   ·   Average: {3} mg/dL   ·   Min: {4}   ·   Max: {5}   ·   {6} readings</value>
+  </data>
 </root>

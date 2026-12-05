@@ -72,6 +72,10 @@ namespace GlucoseTaskbar
             return await response.Content.ReadAsStringAsync(cancellationToken);
         }
 
+        // Count is sized for 1-minute CGMs; Nightscout returns newest first
+        public Task<string> GetEntriesSinceAsync(long fromMs, int maxCount, CancellationToken cancellationToken = default) =>
+            GetStringAsync($"api/v1/entries.json?find[type]=sgv&find[date][$gte]={fromMs}&count={maxCount}", cancellationToken);
+
         public static string GetHashSha1(string input) =>
             Convert.ToHexStringLower(SHA1.HashData(Encoding.UTF8.GetBytes(input)));
     }

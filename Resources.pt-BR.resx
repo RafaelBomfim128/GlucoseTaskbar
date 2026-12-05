@@ -579,4 +579,34 @@ Com esta opção, o programa reforça constantemente que deve ficar na frente, p
   <data name="InformationOkButton" xml:space="preserve">
     <value>Entendi</value>
   </data>
+  <data name="LatestReadsToolStripMenuItem" xml:space="preserve">
+    <value>Últimas leituras</value>
+  </data>
+  <data name="LatestReadsTitle" xml:space="preserve">
+    <value>Últimas leituras</value>
+  </data>
+  <data name="LatestReadsColumnTime" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="LatestReadsColumnGlucose" xml:space="preserve">
+    <value>Glicemia</value>
+  </data>
+  <data name="LatestReadsColumnTrend" xml:space="preserve">
+    <value>Seta</value>
+  </data>
+  <data name="LatestReadsColumnDelta" xml:space="preserve">
+    <value>Delta</value>
+  </data>
+  <data name="LatestReadsLoading" xml:space="preserve">
+    <value>Carregando leituras...</value>
+  </data>
+  <data name="LatestReadsNoData" xml:space="preserve">
+    <value>Nenhuma leitura neste período.</value>
+  </data>
+  <data name="LatestReadsError" xml:space="preserve">
+    <value>Não foi possível carregar as leituras. Confira a URL e o token nas Configurações e tente atualizar.</value>
+  </data>
+  <data name="LatestReadsStats" xml:space="preserve">
+    <value>No alvo: {0}%   ·   Abaixo: {1}%   ·   Acima: {2}%   ·   Média: {3} mg/dL   ·   Mín: {4}   ·   Máx: {5}   ·   {6} leituras</value>
+  </data>
 </root>

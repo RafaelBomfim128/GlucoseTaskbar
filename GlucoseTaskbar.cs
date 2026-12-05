@@ -43,6 +43,10 @@ namespace GlucoseTaskbar
         Label? CobLabel;
         Label? SettingsOpenLabel;
         readonly float dpiScale;
+        readonly ToolStripMenuItem LatestReadsToolStripMenuItem = new();
+        LatestReadsForm? latestReadsForm;
+        long lastLeftClickTicks;
+        Point lastLeftClickPosition;
 
         //Importing native Windows functions to allow draggin the Form
         private const int WM_NCLBUTTONDOWN = 0xA1;
@@ -92,6 +96,7 @@ namespace GlucoseTaskbar
 
         private void SetContextMenuTexts()
         {
+            LatestReadsToolStripMenuItem.Text = resourceManager.GetString("LatestReadsToolStripMenuItem");
             SettingsToolStripMenuItem.Text = resourceManager.GetString("SettingsToolStripMenuItem");
             RefreshDataToolStripMenuItem.Text = resourceManager.GetString("RefreshDataToolStripMenuItem");
             LockPositionToolStripMenuItem.Text = resourceManager.GetString("LockPositionToolStripMenuItem");
@@ -188,6 +193,8 @@ namespace GlucoseTaskbar
             SetOpacity();
             CultureManager.SetCulture();
             AttachMouseDownEventToControls(this);
+            LatestReadsToolStripMenuItem.Click += (_, _) => OpenLatestReadsForm();
+            MenuContextMenuStrip.Items.Insert(0, LatestReadsToolStripMenuItem);
             SetTooltipsTexts();
             SetContextMenuTexts();
             LockPositionToolStripMenuItem.Checked = Properties.Settings.Default.LockPosition;
@@ -553,8 +560,40 @@ namespace GlucoseTaskbar
             }
         }
 
+        private void OpenLatestReadsForm()
+        {
+            if (latestReadsForm is { IsDisposed: false })
+            {
+                if (latestReadsForm.WindowState == FormWindowState.Minimized)
+                    latestReadsForm.WindowState = FormWindowState.Normal;
+                latestReadsForm.Activate();
+                return;
+            }
+            latestReadsForm = new LatestReadsForm(nsData);
+            latestReadsForm.Show();
+        }
+
+        // The drag loop started on mouse down swallows the native double-click, so it is detected here
+        private bool IsDoubleClick(Point screenPosition)
+        {
+            long now = Environment.TickCount64;
+            Size area = SystemInformation.DoubleClickSize;
+            bool isDouble = now - lastLeftClickTicks <= SystemInformation.DoubleClickTime
+                && Math.Abs(screenPosition.X - lastLeftClickPosition.X) <= area.Width
+                && Math.Abs(screenPosition.Y - lastLeftClickPosition.Y) <= area.Height;
+            lastLeftClickTicks = isDouble ? 0 : now;
+            lastLeftClickPosition = screenPosition;
+            return isDouble;
+        }
+
         private void GlucoseTaskbar_MouseDown(object sender, MouseEventArgs e)
         {
+            if (e.Button == MouseButtons.Left && IsDoubleClick(Cursor.Position))
+            {
+                OpenLatestReadsForm();
+                return;
+            }
+
             if (e.Button == MouseButtons.Left && !Properties.Settings.Default.LockPosition) //Move the form
             {
                 ReleaseCapture();
