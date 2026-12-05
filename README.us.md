@@ -10,32 +10,43 @@ Para uma versão deste README em português, clique no seguinte ícone: [![it](h
 
 Currently, it supports translation for two languages: Portuguese (PT-BR) and English (EN-US).
 
-It has a [basic main interface](#basic-main-interface) displaying the current blood glucose reading, trend arrow, delta, and last reading time, along with one or two battery displays (sensor and phone), according to user preference.
+What it offers:
+- A [main interface](#main-interface) with the current glucose, trend arrow, delta, time of the last reading, insulin and carbs on board (IOB/COB) and phone and/or transmitter battery.
+- A [latest readings](#latest-readings) window with a chart and a list.
+- [Notifications](#notifications) for high and low glucose, stale data, low battery and sensor change.
+- [Settings](#settings) with a dark theme and an "i" icon on every field explaining what it does.
 
-It also includes a [settings page](#settings-page) where some customizations can be made according to your preferences.
+It accepts Nightscout authentication tokens. It has been tested with:
+- **Freestyle Libre 1 + MiaoMiao 2 + xDrip**;
+- **xDrip with two phones** (a main phone and a follower uploading to the same Nightscout);
+- **AndroidAPS with an insulin pump** (IOB, COB, battery and sensor age).
 
-It accepts Nightscout authentication tokens and, so far, **has only been tested with Freestyle Libre 1 + MiaoMiao 2 + xDrip** since I, Rafael, do not have access to other devices and software such as Bubble (Nano, Mini), Suggah, Smart AiDEX, etc., for testing and adapting as needed.
+Other setups (Bubble, AiDEX, Dexcom, Loop, etc.) should work if they upload to Nightscout, but have not been tested. See [contributions](#contributions) if you want to help.
+
+> **Disclaimer:** Glucose Taskbar is not a medical device and does not replace your meter, sensor or the advice of your healthcare team. Do not make treatment decisions based on it alone.
 
 ## Installation
 
-To use Glucose Taskbar, download the latest version of the program available in Releases and run the .exe file. For a direct link, [click here](https://github.com/RafaelBomfim128/GlucoseTaskbar/releases).
+Download the installer for the latest version from [Releases](https://github.com/RafaelBomfim128/GlucoseTaskbar/releases) and run the .exe file. The installer already includes .NET, so there is nothing else to install.
+
+The program will also be available on the Microsoft Store soon.
 
 ### Windows SmartScreen Warning
 
-Windows may display a warning when running the Glucose Taskbar installer because it is not digitally signed. This occurs due to the high cost of digital certificates, which is not feasible for an open-source project like this.
+The project is applying for free code signing from the [SignPath Foundation](https://signpath.org) (see the [code signing policy](#code-signing-policy)). While a version is not signed, Windows may show a warning when running the installer.
 
-**If the warning appears**, follow these steps:
+**Only if the warning appears**, follow these steps:
 
-1. Click on **"Mais Informações"** in the warning.
-2. Click on **"Executar assim mesmo"**.
+1. Click **"More info"** in the warning.
+2. Click **"Run anyway"**.
 
-We emphasize that the source code is publicly available on GitHub, ensuring complete transparency.
+The source code is publicly available on GitHub, and the installers are built from it by GitHub Actions.
 
 ## How to Use
 
-Using Glucose Taskbar is simple. Just enter your **Nightscout URL**, a **read permission token** (if required, created in the "Admin Tools" section in Nightscout), and save. Optionally, there are extra settings that can be configured, such as Target Glucose, transparency, program size, force entry to taskbar, etc.
+Using Glucose Taskbar is simple. Just enter your **Nightscout URL**, a **read permission token** (if required, created in the "Admin Tools" section in Nightscout), and save. Optionally, there are extra settings that can be configured, such as the target range, transparency, program size, notifications, etc.
 
-By **right-clicking** on the program, more options will appear, including the **Settings** option, which displays all the settings that can be configured in the program.
+By **right-clicking** on the program, more options will appear, such as **Latest readings**, **Settings**, moving it to a position on the screen and exiting the program. **Double-clicking** the program opens the latest readings.
 
 ### How to Get a Token in Nightscout?
 
@@ -53,106 +64,161 @@ In "Name," type any name to represent this token. In "Roles," type **"readable"*
 Copy the value generated in the **"Access Token"** field. This will be your token to input into the application. Please, **DO NOT SHARE IT WITH THIRD PARTIES**.
 ![Captura de tela da obter-token-4](docs/images/obter-token-4.png)
 
-## Basic Main Interface
+## Main Interface
 
-The interface consists of: blood glucose value, trend arrow, delta, last update time, and optional customizable battery display for MiaoMiao and phone (configurable in settings). By default, it overlays most programs, but there is also an option in Settings that allows it to enter the taskbar and forces the program to stay on top, which makes it so that most games continue to display blood glucose even in fullscreen mode. Right-clicking on this screen brings up a menu with several options, including opening settings, moving to a specific screen position, and exiting the program.
+The interface shows: glucose value, trend arrow, delta, time of the last update, insulin and carbs on board (optional) and phone and/or transmitter battery (customizable in the settings). The glucose color follows the target range: green inside the target and yellow outside it.
 
-## Settings Page
+By default, it stays on top of most programs. There is also an option in the settings that lets it sit on the taskbar and forces it to always stay in front, so most games keep showing your glucose, even in full screen.
 
-The settings page consists of: Main, Technical, Latest Readings (coming soon), Notifications (coming soon), and Logs. Below is a summary of how each item on this screen works:
+## Latest Readings
 
-![Screenshot of Settings](docs/images/configuracoes.png)
+Open it from the right-click menu or by double-clicking the program. It shows a chart of the last 3, 6, 12 or 24 hours, with the target range highlighted, and a list of readings with time, value, arrow and delta. Hover over the chart to see each reading. At the bottom, a summary shows time in, below and above range, plus the average, minimum and maximum for the period.
 
-### Main
+![Screenshot of Latest readings](docs/images/latest-readings-en.png)
+
+*(Images use made-up data.)*
+
+## Notifications
+
+Alerts appear on a card next to the program **without taking focus** from what you are doing (including games and videos), and can be snoozed or dismissed. They are all **off by default**: turn on the ones you want in the settings.
+
+- **Urgent low**, **low** and **high**, each with its own threshold. Urgent low can only be snoozed for up to 15 minutes.
+- **No new readings** for a given time.
+- **Phone battery** and **transmitter battery** below a percentage.
+- **Sensor change**: reminds you before the sensor ends (by default, 24 h and 2 h before). The sensor start comes from Nightscout; if it has no record, or the date is wrong, enter the start manually.
+- An optional **sound** for alerts and a button to see how an alert looks.
+
+![Screenshot of an alert](docs/images/alert-en.png)
+
+## Settings
+
+The settings are split into pages: **Connection**, **Display**, **Notifications**, **Advanced**, **Logs** and **About**. Every field has an **"i"** icon: hover to see a summary or click for the full explanation. The language can be changed at the bottom of the side menu.
+
+![Screenshot of Settings](docs/images/settings-display-en.png)
+
+### Connection
 <table>
   <tr>
     <th>Field</th>
-    <th>Description</th>
+    <th>Explanation</th>
   </tr>
   <tr>
     <td>Nightscout URL</td>
-    <td>The URL (website) used to access Nightscout.</td>
+    <td>URL (website) used to access Nightscout.</td>
   </tr>
   <tr>
-    <td>Token (if applicable)</td>
-    <td>Token with read or read and write permission, used to authenticate in protected Nightscout instances.</td>
-  </tr>
-  <tr>
-    <td>Target Glucose</td>
-    <td>Minimum and maximum target glucose values, so that the program displays glucose color according to this target (green within target and yellow outside target).</td>
-  </tr>
-  <tr>
-    <td>Show Battery</td>
-    <td>Displays MiaoMiao and/or phone battery on the main interface.</td>
+    <td>Token or API Secret</td>
+    <td>Token with read permission, used for authentication on protected Nightscout instances. Leave it blank if your Nightscout is open for reading.</td>
   </tr>
 </table>
 <br>
 
-### Technical
+### Display
 <table>
   <tr>
     <th>Field</th>
-    <th>Description</th>
+    <th>Explanation</th>
   </tr>
   <tr>
-    <td>Data refresh interval</td>
-    <td>Time interval (in seconds) for the program to fetch data. Note: This time refers to fetching values from Nightscout, which DOES NOT mean that your blood glucose will be read at this interval by the sensor (this is the responsibility of the sensor and transmitter).</td>
+    <td>Target range</td>
+    <td>Minimum and maximum target glucose. Sets the glucose color (green inside the target and yellow outside it) and the range highlighted on the chart.</td>
   </tr>
   <tr>
-    <td>Transparency</td>
-    <td>Program transparency level, allowing you to see what's behind it according to the set value.</td>
+    <td>Show insulin and carbs on board (IOB/COB)</td>
+    <td>Shows the insulin and carbs on board calculated by Nightscout (AndroidAPS, Loop or Careportal treatments). Old values are shown struck through.</td>
+  </tr>
+  <tr>
+    <td>Battery shown</td>
+    <td>Transmitter, Phone (default), Both or None. "Transmitter" is for those who use an external transmitter, such as MiaoMiao or Bubble.</td>
+  </tr>
+  <tr>
+    <td>Phone shown</td>
+    <td>When more than one phone uploads to the same Nightscout (for example, a main phone and a follower), choose which battery to show. "Automatic" identifies the main phone.</td>
+  </tr>
+  <tr>
+    <td>Opacity</td>
+    <td>Transparency of the program, letting you see what is behind it.</td>
   </tr>
   <tr>
     <td>Program size</td>
-    <td>Scale indicating the size of the program's main interface, adjustable to increase or decrease.</td>
-  </tr>
-  <tr>
-    <td>Force program always on top and allow entry into the taskbar</td>
-    <td>This option (still experimental) keeps the program always on top of most other programs, including fullscreen games, and allows it to enter the taskbar. It may consume slightly more resources on weaker computers but is very useful for those who need constant glucose monitoring.</td>
-  </tr>
-<tr>
-    <td>Accelerate data fetch if glucose changes rapidly</td>
-    <td>Changes the data fetch rate to 10 seconds if glucose rises or falls quickly instead of the time defined in "Update Interval". Note: This time refers to fetching values from Nightscout, which DOES NOT mean that your blood glucose will be read at this interval by the sensor (this is the responsibility of the sensor and transmitter).</td>
-  </tr>
-<tr>
-    <td>Open at Windows Startup</td>
-    <td>Launches the program with Windows.</td>
+    <td>Scale of the main interface, which can be increased or decreased.</td>
   </tr>
 </table>
 <br>
 
-### Latest Readings
-
-Feature under development.
-
 ### Notifications
 
-Feature under development.
+See the [Notifications](#notifications) section.
+
+![Screenshot of notification settings](docs/images/settings-notifications-en.png)
+
+### Advanced
+<table>
+  <tr>
+    <th>Field</th>
+    <th>Explanation</th>
+  </tr>
+  <tr>
+    <td>Refresh interval</td>
+    <td>Time (in seconds) between data fetches from Nightscout. Note: this does NOT mean your glucose will be read by the sensor at this interval (that is up to the sensor and transmitter).</td>
+  </tr>
+  <tr>
+    <td>Fetch faster when glucose changes quickly</td>
+    <td>Fetches data every 10 seconds while glucose is rising or falling quickly, instead of using the refresh interval.</td>
+  </tr>
+  <tr>
+    <td>Force always on top, including over the taskbar</td>
+    <td>Keeps the program in front of most others, including the taskbar and borderless full-screen games. The program comes back to the front as soon as another window is activated, without stealing focus.</td>
+  </tr>
+  <tr>
+    <td>Open when Windows starts</td>
+    <td>Starts the program with Windows.</td>
+  </tr>
+</table>
+<br>
 
 ### Logs
 
-Allows viewing the logs emitted by the program and saving them to attach to an Issue (see [issues](#issues)).
+Lets you view the logs the program emits and save them to attach to an Issue (see [issues](#issues)).
+
+### About
+
+Program version, license and a link to the documentation.
 
 ## Next Steps
 
-Next steps include the already mentioned **"latest readings"** section (showing the last 10 glucose readings in a graph), **"notifications"** (for example, alerting of low battery or sensor expiration), and **alarms**. If you'd like to contribute to these features, see the [contributions](#contributions) section.
+- Publishing on the **Microsoft Store**.
+- Installers signed by the **SignPath Foundation**, to remove the SmartScreen warning.
+- Tested support for more sensors and transmitters, with help from users (see [contributions](#contributions)).
 
 ## Contributions
 
 There are 2 main ways to contribute:
-- Developers can submit Pull Requests for improvements, and if I find them appropriate, I may include them in the repository.
-- If you're not a developer, don't worry; your contribution is also welcome! If you use an AiDEX sensor, Bubble transmitters (Mini and Nano), Suggah, or any other combination different from **Freestyle Libre 1 + MiaoMiao 2 + xDrip**, you can help by providing data so I can adjust my program for these platforms. In short, I'll need your Nightscout link and a read-only token, which should (and can) be removed from Nightscout settings once testing is complete.
+- Developers can submit Pull Requests with improvements, and if I find them suitable, I may include them in the repository.
+- If you are not a developer, don't worry, your contribution is still very welcome! If you use a combination of sensor, transmitter and app different from the [ones already tested](#what-is-glucose-taskbar), you can help by providing data so I can adapt the program to those platforms. In short, I will need the Nightscout link and a read-only token, which can (and should) be removed from the Nightscout settings once testing is complete.
 
 ## Issues
 
-For technical issues, open an Issue describing the problem, export the log content by clicking "Save logs", and attach it to the opened Issue. Also, remember to include screenshots and as much information as possible. If you need to include confidential information (such as tokens or your Nightscout URL), please **DO NOT insert it here**. Instead, contact me directly at rafael.developer150@gmail.com.
+In case of technical issues, open an Issue describing the problem, export the logs using the "Save logs" button, and attach them to the Issue. Please also include screenshots and as much information as possible. If you need to share confidential information (such as tokens or your Nightscout URL), please **DO NOT include it here**. Instead, contact me directly at rafael.developer150@gmail.com.
 
 ## Privacy and Data Security
 
-This program was developed with user privacy as a priority. No personal information, usage data, or settings are sent or shared with external servers, third-party services, or other devices. All user data is stored locally, exclusively on the environment where the program runs.
+This program was developed with user privacy as a priority. It only connects to the Nightscout configured in the settings, and only to read data. No personal information, usage data or settings are sent to or shared with project servers, third-party services or other devices. All user data is kept locally, exclusively in the environment where the program runs.
 
-The security and confidentiality of data are essential, and we recommend users keep the program up-to-date to ensure continuous protection against possible vulnerabilities.
+See the full [privacy policy](docs/privacy.md).
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+Team roles:
+- Committers and reviewers: [Rafael Assis](https://github.com/RafaelBomfim128)
+- Approvers: [Rafael Assis](https://github.com/RafaelBomfim128)
+
+Privacy policy: this program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. It only connects to the Nightscout address configured by the user. See the [privacy policy](docs/privacy.md).
+
+Maintainers: see [docs/release-and-signing.md](docs/release-and-signing.md) to build and sign a release.
 
 ## License
 
-Distributed under the [GPL-3.0](./LICENSE) license, ensuring that this project remains free and open-source.
+Distributed under the [GPL-3.0](./LICENSE) license, ensuring that this project will remain free and open source.

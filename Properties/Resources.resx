@@ -118,43 +118,13 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="battery_0" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-0.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="information" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\information.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="battery_0_old_data" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-0-old-data.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="information-nightscout-url" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\information-nightscout-url.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="battery_1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="battery_1_old_data" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-1-old-data.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="battery_2" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="battery_2_old_data" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-2-old-data.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="battery_3" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-3.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="battery_3_old_data" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-3-old-data.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="battery_4" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-4.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="battery_4_old_data" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-4-old-data.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="battery_5" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-5.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="battery_5_old_data" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-5-old-data.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="battery_no_signal" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\battery-no-signal.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="thinking-face" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\thinking-face.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

@@ -306,4 +306,564 @@
   <data name="MessageBoxTitleInformation" xml:space="preserve">
     <value>Information</value>
   </data>
+  <data name="IobTip" xml:space="preserve">
+    <value>Insulin on board</value>
+  </data>
+  <data name="CobTip" xml:space="preserve">
+    <value>Carbs on board</value>
+  </data>
+  <data name="ShowIobCobCheckBox" xml:space="preserve">
+    <value>Show Insulin and Carbs on board (IOB / COB)?</value>
+  </data>
+  <data name="InformationUrlTitle" xml:space="preserve">
+    <value>What should I fill in the "URL" field?</value>
+  </data>
+  <data name="InformationUrlDescription" xml:space="preserve">
+    <value>The "URL" field should be filled with the URL of your Nightscout, usually starting with "https://". See the image below for an example of where to find this value.</value>
+  </data>
+  <data name="RefreshGlucoseDataInvalidUrl" xml:space="preserve">
+    <value>The Nightscout URL is invalid. Check the address in the settings (e.g. https://mynightscout.herokuapp.com).</value>
+  </data>
+  <data name="NavConnection" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="NavDisplay" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="NavNotifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="NavAdvanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="NavLogs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="NavAbout" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="PageConnectionSubtitle" xml:space="preserve">
+    <value>How Glucose Taskbar reaches your Nightscout.</value>
+  </data>
+  <data name="PageDisplaySubtitle" xml:space="preserve">
+    <value>What the widget shows and how it looks on screen.</value>
+  </data>
+  <data name="PageNotificationsSubtitle" xml:space="preserve">
+    <value>Alerts shown next to the widget. They all start turned off: enable the ones you want.</value>
+  </data>
+  <data name="PageAdvancedSubtitle" xml:space="preserve">
+    <value>Data refresh and program behavior.</value>
+  </data>
+  <data name="PageLogsSubtitle" xml:space="preserve">
+    <value>Technical messages, useful when reporting problems.</value>
+  </data>
+  <data name="PageAboutSubtitle" xml:space="preserve">
+    <value>About this program.</value>
+  </data>
+  <data name="CardNightscout" xml:space="preserve">
+    <value>Nightscout</value>
+  </data>
+  <data name="CardGlucose" xml:space="preserve">
+    <value>Glucose</value>
+  </data>
+  <data name="CardWidgetExtras" xml:space="preserve">
+    <value>Extra information</value>
+  </data>
+  <data name="CardAppearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="CardDataFetch" xml:space="preserve">
+    <value>Data fetching</value>
+  </data>
+  <data name="CardBehavior" xml:space="preserve">
+    <value>Behavior</value>
+  </data>
+  <data name="CardAbout" xml:space="preserve">
+    <value>Glucose Taskbar</value>
+  </data>
+  <data name="SettingUrl" xml:space="preserve">
+    <value>Nightscout URL</value>
+  </data>
+  <data name="SettingToken" xml:space="preserve">
+    <value>Token or API Secret</value>
+  </data>
+  <data name="SettingTarget" xml:space="preserve">
+    <value>Target range</value>
+  </data>
+  <data name="SettingTargetTo" xml:space="preserve">
+    <value>to</value>
+  </data>
+  <data name="SettingShowIobCob" xml:space="preserve">
+    <value>Show insulin and carbs on board (IOB/COB)</value>
+  </data>
+  <data name="SettingBattery" xml:space="preserve">
+    <value>Battery shown</value>
+  </data>
+  <data name="SettingPhoneDevice" xml:space="preserve">
+    <value>Phone shown</value>
+  </data>
+  <data name="SettingOpacity" xml:space="preserve">
+    <value>Opacity</value>
+  </data>
+  <data name="SettingProgramSize" xml:space="preserve">
+    <value>Program size</value>
+  </data>
+  <data name="SettingRefreshInterval" xml:space="preserve">
+    <value>Refresh interval</value>
+  </data>
+  <data name="SettingAccelerate" xml:space="preserve">
+    <value>Fetch faster when glucose changes quickly</value>
+  </data>
+  <data name="SettingForceOnTop" xml:space="preserve">
+    <value>Force always on top, including over the taskbar</value>
+  </data>
+  <data name="SettingStartup" xml:space="preserve">
+    <value>Open when Windows starts</value>
+  </data>
+  <data name="SettingLanguage" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="PhoneDeviceAutomatic" xml:space="preserve">
+    <value>Automatic (main phone)</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Shows your Nightscout glucose next to the Windows taskbar.</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Free and open source software, licensed under GPL-3.0.</value>
+  </data>
+  <data name="AboutDocumentation" xml:space="preserve">
+    <value>Documentation and source code on GitHub</value>
+  </data>
+  <data name="UrlInfoTitle" xml:space="preserve">
+    <value>What goes in "Nightscout URL"?</value>
+  </data>
+  <data name="UrlInfoShort" xml:space="preserve">
+    <value>Your Nightscout site address, for example: https://mynightscout.fly.dev</value>
+  </data>
+  <data name="UrlInfoText" xml:space="preserve">
+    <value>It is the same address you open in the browser to see your Nightscout, usually starting with "https://". Copy it from the browser address bar, as in the example below.
+
+There is no need to include the token or parts like "/api/...": the token has its own field, right below.</value>
+  </data>
+  <data name="TokenInfoTitle" xml:space="preserve">
+    <value>Token or API Secret</value>
+  </data>
+  <data name="TokenInfoShort" xml:space="preserve">
+    <value>Only needed if your Nightscout requires login to show data.</value>
+  </data>
+  <data name="TokenInfoText" xml:space="preserve">
+    <value>If your Nightscout is protected (it does not show glucose without logging in), enter here an access token with read permission ("readable" role), created in Nightscout's "Admin tools", or your API Secret.
+
+A token is the recommended option: it can only read data and can be deleted at any time. If your Nightscout is open, leave this field empty.
+
+The value is saved only on this computer and is sent only to your Nightscout.</value>
+  </data>
+  <data name="TargetInfoTitle" xml:space="preserve">
+    <value>Target range</value>
+  </data>
+  <data name="TargetInfoShort" xml:space="preserve">
+    <value>Glucose inside this range is shown in green; outside it, in yellow.</value>
+  </data>
+  <data name="TargetInfoText" xml:space="preserve">
+    <value>Set the minimum and maximum values, in mg/dL, of your target range (usually agreed with your doctor).
+
+Readings inside the range are shown in green on the widget; below or above it, in yellow.</value>
+  </data>
+  <data name="IobCobInfoTitle" xml:space="preserve">
+    <value>Insulin and carbs on board (IOB/COB)</value>
+  </data>
+  <data name="IobCobInfoShort" xml:space="preserve">
+    <value>Shows on the widget the insulin (U) and carbs (g) still active, as calculated by Nightscout.</value>
+  </data>
+  <data name="IobCobInfoText" xml:space="preserve">
+    <value>IOB (insulin on board) is the insulin still acting in the body. COB (carbs on board) are the carbs still being absorbed.
+
+The values are calculated by Nightscout from logged treatments (boluses and carbs) or sent by your loop system (AndroidAPS, Loop, Trio etc.). If you do not log insulin or carbs, the values stay at zero.
+
+When the data sent by the loop is older than 15 minutes, it is shown struck through.</value>
+  </data>
+  <data name="BatteryInfoTitle" xml:space="preserve">
+    <value>Battery shown</value>
+  </data>
+  <data name="BatteryInfoShort" xml:space="preserve">
+    <value>Choose which battery the widget shows: phone, transmitter, both or none.</value>
+  </data>
+  <data name="BatteryInfoText" xml:space="preserve">
+    <value>Phone: battery of the phone that sends data to Nightscout (xDrip, AndroidAPS, Juggluco etc.).
+
+Transmitter: battery of an external transmitter such as MiaoMiao or Bubble, for those who still use one. Most current sensors have built-in Bluetooth and no transmitter; in that case, choose "Phone".
+
+When the battery information is older than 15 minutes, the icon is shown as outdated.</value>
+  </data>
+  <data name="PhoneDeviceInfoTitle" xml:space="preserve">
+    <value>Phone shown</value>
+  </data>
+  <data name="PhoneDeviceInfoShort" xml:space="preserve">
+    <value>Which phone to use when more than one sends data to Nightscout.</value>
+  </data>
+  <data name="PhoneDeviceInfoText" xml:space="preserve">
+    <value>If more than one phone sends information to your Nightscout (for example, a main phone and a follower), the battery could keep switching between them.
+
+In Automatic mode, the program finds the main phone (the one that receives the sensor readings first) and always keeps the same one. If you prefer, pick the device from the list, which shows the phones found in the last refresh.
+
+Tip: in the follower phone's app you can also turn off sending the battery to Nightscout.</value>
+  </data>
+  <data name="OpacityInfoTitle" xml:space="preserve">
+    <value>Opacity</value>
+  </data>
+  <data name="OpacityInfoShort" xml:space="preserve">
+    <value>100% makes the widget fully visible; lower values let you see what is behind it.</value>
+  </data>
+  <data name="OpacityInfoText" xml:space="preserve">
+    <value>Controls how visible the widget is. At 100% it is fully opaque; at lower values it becomes translucent, letting you see what is behind it. The minimum is 20%.</value>
+  </data>
+  <data name="ProgramSizeInfoTitle" xml:space="preserve">
+    <value>Program size</value>
+  </data>
+  <data name="ProgramSizeInfoShort" xml:space="preserve">
+    <value>Makes the widget bigger or smaller (1.0 = normal size).</value>
+  </data>
+  <data name="ProgramSizeInfoText" xml:space="preserve">
+    <value>Scale of the glucose widget. 1.0 is the default size; 1.5 makes it 50% bigger and 0.8 makes it 20% smaller. Useful on high resolution screens or for a more discreet widget.</value>
+  </data>
+  <data name="RefreshIntervalInfoTitle" xml:space="preserve">
+    <value>Refresh interval</value>
+  </data>
+  <data name="RefreshIntervalInfoShort" xml:space="preserve">
+    <value>How often, in seconds, the program checks Nightscout.</value>
+  </data>
+  <data name="RefreshIntervalInfoText" xml:space="preserve">
+    <value>Sets how often the program checks Nightscout.
+
+It does not change how often the sensor reads: the sensor and the phone app decide when a new reading reaches Nightscout (usually every 1 or 5 minutes). Lower values show a new reading sooner, using a little more network.</value>
+  </data>
+  <data name="AccelerateInfoTitle" xml:space="preserve">
+    <value>Fetch faster</value>
+  </data>
+  <data name="AccelerateInfoShort" xml:space="preserve">
+    <value>Checks Nightscout every 10 seconds while glucose rises or falls quickly.</value>
+  </data>
+  <data name="AccelerateInfoText" xml:space="preserve">
+    <value>When the arrow shows a fast rise or fall (↑, ⇈, ↓, ⇊), the program checks Nightscout every 10 seconds instead of the configured interval, so you see changes as soon as possible. It goes back to normal when glucose stabilizes.</value>
+  </data>
+  <data name="ForceOnTopInfoTitle" xml:space="preserve">
+    <value>Force always on top</value>
+  </data>
+  <data name="ForceOnTopInfoShort" xml:space="preserve">
+    <value>Keeps the widget above everything, including the taskbar and windowed games.</value>
+  </data>
+  <data name="ForceOnTopInfoText" xml:space="preserve">
+    <value>By default the widget already stays above most windows, but the taskbar and some programs can cover it.
+
+With this option the program keeps enforcing that it stays in front, allowing you to place it over the taskbar and keeping it visible in windowed or borderless fullscreen games. Games in exclusive fullscreen may still cover the widget.</value>
+  </data>
+  <data name="StartupInfoTitle" xml:space="preserve">
+    <value>Open when Windows starts</value>
+  </data>
+  <data name="StartupInfoShort" xml:space="preserve">
+    <value>Opens Glucose Taskbar automatically when you sign in to Windows.</value>
+  </data>
+  <data name="StartupInfoText" xml:space="preserve">
+    <value>When enabled, the program opens by itself when you sign in to Windows, so your glucose shows up without opening it manually.</value>
+  </data>
+  <data name="InformationOkButton" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="LatestReadsToolStripMenuItem" xml:space="preserve">
+    <value>Latest readings</value>
+  </data>
+  <data name="LatestReadsTitle" xml:space="preserve">
+    <value>Latest readings</value>
+  </data>
+  <data name="LatestReadsColumnTime" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="LatestReadsColumnGlucose" xml:space="preserve">
+    <value>Glucose</value>
+  </data>
+  <data name="LatestReadsColumnTrend" xml:space="preserve">
+    <value>Trend</value>
+  </data>
+  <data name="LatestReadsColumnDelta" xml:space="preserve">
+    <value>Delta</value>
+  </data>
+  <data name="LatestReadsLoading" xml:space="preserve">
+    <value>Loading readings...</value>
+  </data>
+  <data name="LatestReadsNoData" xml:space="preserve">
+    <value>No readings in this period.</value>
+  </data>
+  <data name="LatestReadsError" xml:space="preserve">
+    <value>Could not load the readings. Check the URL and token in Settings and try refreshing.</value>
+  </data>
+  <data name="LatestReadsStats" xml:space="preserve">
+    <value>In range: {0}%   ·   Below: {1}%   ·   Above: {2}%   ·   Average: {3} mg/dL   ·   Min: {4}   ·   Max: {5}   ·   {6} readings</value>
+  </data>
+  <data name="CardGlucoseAlerts" xml:space="preserve">
+    <value>Glucose alerts</value>
+  </data>
+  <data name="CardDeviceAlerts" xml:space="preserve">
+    <value>Data and batteries</value>
+  </data>
+  <data name="CardSensorChange" xml:space="preserve">
+    <value>Sensor change</value>
+  </data>
+  <data name="CardAlertOptions" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="SettingAlertUrgentLow" xml:space="preserve">
+    <value>Urgent low below</value>
+  </data>
+  <data name="SettingAlertLow" xml:space="preserve">
+    <value>Low below</value>
+  </data>
+  <data name="SettingAlertHigh" xml:space="preserve">
+    <value>High above</value>
+  </data>
+  <data name="SettingAlertNoData" xml:space="preserve">
+    <value>No new readings for</value>
+  </data>
+  <data name="SettingAlertPhoneBattery" xml:space="preserve">
+    <value>Phone battery below</value>
+  </data>
+  <data name="SettingAlertSensorBattery" xml:space="preserve">
+    <value>Transmitter battery below</value>
+  </data>
+  <data name="SettingAlertSound" xml:space="preserve">
+    <value>Play a sound with alerts</value>
+  </data>
+  <data name="SettingAlertTest" xml:space="preserve">
+    <value>See how an alert looks</value>
+  </data>
+  <data name="SettingSensorReminder" xml:space="preserve">
+    <value>Sensor change reminder</value>
+  </data>
+  <data name="SettingSensorDuration" xml:space="preserve">
+    <value>Sensor duration</value>
+  </data>
+  <data name="SettingSensorLead" xml:space="preserve">
+    <value>Remind before the end</value>
+  </data>
+  <data name="SettingSensorStart" xml:space="preserve">
+    <value>Sensor start</value>
+  </data>
+  <data name="AlertTestButton" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="SensorStartNowButton" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="SensorStartPlaceholder" xml:space="preserve">
+    <value>Automatic (Nightscout)</value>
+  </data>
+  <data name="SensorLeadAnd" xml:space="preserve">
+    <value>h and</value>
+  </data>
+  <data name="SensorLeadHours" xml:space="preserve">
+    <value>h before</value>
+  </data>
+  <data name="SensorPresetCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="SensorPresetDays" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="DaysLabel" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="SensorStatusDetected" xml:space="preserve">
+    <value>Nightscout: sensor started on {0} ({1}).</value>
+  </data>
+  <data name="SensorStatusNotFound" xml:space="preserve">
+    <value>Nightscout: no sensor start found.</value>
+  </data>
+  <data name="SensorStatusManual" xml:space="preserve">
+    <value>Using the date you entered: {0}.</value>
+  </data>
+  <data name="SensorStatusInvalid" xml:space="preserve">
+    <value>Invalid date. Example: {0}</value>
+  </data>
+  <data name="SensorStatusEnd" xml:space="preserve">
+    <value>Expected end: {0} (in {1}).</value>
+  </data>
+  <data name="SensorStatusEnded" xml:space="preserve">
+    <value>Expected end: {0} (already passed).</value>
+  </data>
+  <data name="SensorStatusNoStart" xml:space="preserve">
+    <value>Enter when the sensor was started to get the reminder.</value>
+  </data>
+  <data name="SensorStartInvalidMessage" xml:space="preserve">
+    <value>The sensor start date is invalid. Use the format {0} or leave it empty to use Nightscout.</value>
+  </data>
+  <data name="AlertSnoozeLabel" xml:space="preserve">
+    <value>Snooze:</value>
+  </data>
+  <data name="AlertDismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+  <data name="AlertUrgentLowTitle" xml:space="preserve">
+    <value>Urgent low glucose</value>
+  </data>
+  <data name="AlertLowTitle" xml:space="preserve">
+    <value>Low glucose</value>
+  </data>
+  <data name="AlertHighTitle" xml:space="preserve">
+    <value>High glucose</value>
+  </data>
+  <data name="AlertNoDataTitle" xml:space="preserve">
+    <value>No recent readings</value>
+  </data>
+  <data name="AlertNoDataMessage" xml:space="preserve">
+    <value>No new reading for {0} min.</value>
+  </data>
+  <data name="AlertNoDataNeverMessage" xml:space="preserve">
+    <value>No reading received since the program started.</value>
+  </data>
+  <data name="AlertPhoneBatteryTitle" xml:space="preserve">
+    <value>Low phone battery</value>
+  </data>
+  <data name="AlertSensorBatteryTitle" xml:space="preserve">
+    <value>Low transmitter battery</value>
+  </data>
+  <data name="AlertBatteryMessage" xml:space="preserve">
+    <value>{0}% left.</value>
+  </data>
+  <data name="AlertSensorSoonTitle" xml:space="preserve">
+    <value>Sensor change coming up</value>
+  </data>
+  <data name="AlertSensorSoonMessage" xml:space="preserve">
+    <value>The sensor ends in {0} ({1}).</value>
+  </data>
+  <data name="AlertSensorExpiredTitle" xml:space="preserve">
+    <value>Sensor expired</value>
+  </data>
+  <data name="AlertSensorExpiredMessage" xml:space="preserve">
+    <value>The sensor ended on {0}. Time to change it.</value>
+  </data>
+  <data name="AlertTestTitle" xml:space="preserve">
+    <value>Test alert</value>
+  </data>
+  <data name="AlertTestMessage" xml:space="preserve">
+    <value>This is how alerts look. They don't take focus away from what you are doing.</value>
+  </data>
+  <data name="AlertUrgentLowInfoTitle" xml:space="preserve">
+    <value>Urgent low</value>
+  </data>
+  <data name="AlertUrgentLowInfoShort" xml:space="preserve">
+    <value>Alert with a repeating sound when glucose goes below this value.</value>
+  </data>
+  <data name="AlertUrgentLowInfoText" xml:space="preserve">
+    <value>Shows a red alert when glucose goes below this value. If sound is on, it repeats every 10 seconds.
+
+This alert can only be snoozed for 15 minutes, never dismissed: it comes back while glucose stays low. While it is active, the regular low alert is not shown.</value>
+  </data>
+  <data name="AlertLowInfoTitle" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="AlertLowInfoShort" xml:space="preserve">
+    <value>Alert when glucose goes below this value.</value>
+  </data>
+  <data name="AlertLowInfoText" xml:space="preserve">
+    <value>Shows an alert when glucose goes below this value. You can snooze it (15 min, 30 min or 1 h) or dismiss it.
+
+Dismissing only lasts for this episode: the alert works again once glucose rises 5 mg/dL above the limit.</value>
+  </data>
+  <data name="AlertHighInfoTitle" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="AlertHighInfoShort" xml:space="preserve">
+    <value>Alert when glucose goes above this value.</value>
+  </data>
+  <data name="AlertHighInfoText" xml:space="preserve">
+    <value>Shows an alert when glucose goes above this value. You can snooze or dismiss it.
+
+Dismissing only lasts for this episode: the alert works again once glucose drops 5 mg/dL below the limit.</value>
+  </data>
+  <data name="AlertNoDataInfoTitle" xml:space="preserve">
+    <value>No new readings</value>
+  </data>
+  <data name="AlertNoDataInfoShort" xml:space="preserve">
+    <value>Alert when Nightscout has no new readings for this long.</value>
+  </data>
+  <data name="AlertNoDataInfoText" xml:space="preserve">
+    <value>Warns when the last reading received is older than this. It may mean the sensor is disconnected, the phone has no internet or Nightscout is down.</value>
+  </data>
+  <data name="AlertPhoneBatteryInfoTitle" xml:space="preserve">
+    <value>Phone battery</value>
+  </data>
+  <data name="AlertPhoneBatteryInfoShort" xml:space="preserve">
+    <value>Alert when the phone battery goes below this value.</value>
+  </data>
+  <data name="AlertPhoneBatteryInfoText" xml:space="preserve">
+    <value>Uses the same phone chosen in Display &gt; Phone shown. It only works if the phone app (xDrip, AndroidAPS, etc.) sends its battery to Nightscout.</value>
+  </data>
+  <data name="AlertSensorBatteryInfoTitle" xml:space="preserve">
+    <value>Transmitter battery</value>
+  </data>
+  <data name="AlertSensorBatteryInfoShort" xml:space="preserve">
+    <value>Alert when the transmitter battery goes below this value.</value>
+  </data>
+  <data name="AlertSensorBatteryInfoText" xml:space="preserve">
+    <value>For transmitters such as MiaoMiao or Bubble, when the app sends their battery to Nightscout.</value>
+  </data>
+  <data name="AlertSoundInfoTitle" xml:space="preserve">
+    <value>Alert sound</value>
+  </data>
+  <data name="AlertSoundInfoShort" xml:space="preserve">
+    <value>Plays a Windows sound when an alert appears.</value>
+  </data>
+  <data name="AlertSoundInfoText" xml:space="preserve">
+    <value>Plays a Windows sound when an alert appears. For urgent low, the sound repeats until you snooze it.
+
+The volume follows Windows: if the computer is muted, the alert appears without sound.</value>
+  </data>
+  <data name="SensorReminderInfoTitle" xml:space="preserve">
+    <value>Sensor change reminder</value>
+  </data>
+  <data name="SensorReminderInfoShort" xml:space="preserve">
+    <value>Warns when the sensor is close to its end.</value>
+  </data>
+  <data name="SensorReminderInfoText" xml:space="preserve">
+    <value>Works out the sensor end from the start recorded in Nightscout ("Sensor Start" or "Sensor Change") and the chosen duration. It warns at the times you set and again when the sensor expires.
+
+Each warning shows once per sensor. A new sensor recorded in Nightscout restarts the warnings.</value>
+  </data>
+  <data name="SensorDurationInfoTitle" xml:space="preserve">
+    <value>Sensor duration</value>
+  </data>
+  <data name="SensorDurationInfoShort" xml:space="preserve">
+    <value>How many days your sensor lasts.</value>
+  </data>
+  <data name="SensorDurationInfoText" xml:space="preserve">
+    <value>Pick your sensor from the list or type the duration in days. For sensors not in the list, use "Custom".</value>
+  </data>
+  <data name="SensorReminderLeadInfoTitle" xml:space="preserve">
+    <value>When to remind</value>
+  </data>
+  <data name="SensorReminderLeadInfoShort" xml:space="preserve">
+    <value>Two reminders before the sensor ends. Use 0 to turn one off.</value>
+  </data>
+  <data name="SensorReminderLeadInfoText" xml:space="preserve">
+    <value>By default it reminds you 24 hours before the end (time to get a new sensor ready) and 2 hours before. Use 0 to turn either one off. The expired sensor warning always shows.</value>
+  </data>
+  <data name="SensorStartInfoTitle" xml:space="preserve">
+    <value>Sensor start</value>
+  </data>
+  <data name="SensorStartInfoShort" xml:space="preserve">
+    <value>Leave empty to use Nightscout, or enter the date if it is wrong there.</value>
+  </data>
+  <data name="SensorStartInfoText" xml:space="preserve">
+    <value>Usually left empty: the program uses the start recorded in Nightscout.
+
+Some apps record a misleading date. For example, stopping and starting the sensor again in xDrip records a start dated 24 hours earlier, and the sensor age looks like it went back to 1 day. In these cases, enter here when the sensor was really applied (or click "Now" if you just applied it).
+
+The date you enter is used until Nightscout records another sensor start; then the program goes back to Nightscout.</value>
+  </data>
 </root>

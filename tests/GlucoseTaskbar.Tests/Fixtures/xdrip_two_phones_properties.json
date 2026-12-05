@@ -1,0 +1,352 @@
+{
+ "upbat": {
+  "level": 75,
+  "display": "70%",
+  "status": "current",
+  "devices": {
+   "Phone Main": {
+    "name": "Phone Main",
+    "uri": "Phone Main",
+    "statuses": [
+     {
+      "uploader": {
+       "battery": 70,
+       "type": "PHONE",
+       "value": 70,
+       "display": "70%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:27:59.278Z",
+      "mills": 1796430479278,
+      "_id": "id000038"
+     },
+     {
+      "uploader": {
+       "battery": 70,
+       "type": "PHONE",
+       "value": 70,
+       "display": "70%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:26:59.614Z",
+      "mills": 1796430419614,
+      "_id": "id000039"
+     },
+     {
+      "uploader": {
+       "battery": 70,
+       "type": "PHONE",
+       "value": 70,
+       "display": "70%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:21:59.549Z",
+      "mills": 1796430119549,
+      "_id": "id000040"
+     },
+     {
+      "uploader": {
+       "battery": 70,
+       "type": "PHONE",
+       "value": 70,
+       "display": "70%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:16:59.649Z",
+      "mills": 1796429819649,
+      "_id": "id000041"
+     },
+     {
+      "uploader": {
+       "battery": 70,
+       "type": "PHONE",
+       "value": 70,
+       "display": "70%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:11:59.586Z",
+      "mills": 1796429519586,
+      "_id": "id000042"
+     },
+     {
+      "uploader": {
+       "battery": 70,
+       "type": "PHONE",
+       "value": 70,
+       "display": "70%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:06:59.700Z",
+      "mills": 1796429219700,
+      "_id": "id000043"
+     },
+     {
+      "uploader": {
+       "battery": 70,
+       "type": "PHONE",
+       "value": 70,
+       "display": "70%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:01:59.655Z",
+      "mills": 1796428919655,
+      "_id": "id000044"
+     }
+    ],
+    "min": {
+     "battery": 70,
+     "type": "PHONE",
+     "value": 70,
+     "display": "70%",
+     "level": 75
+    }
+   },
+   "Phone Follower": {
+    "name": "Phone Follower",
+    "uri": "Phone Follower",
+    "statuses": [
+     {
+      "uploader": {
+       "battery": 83,
+       "type": "PHONE",
+       "value": 83,
+       "display": "83%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:27:01.487Z",
+      "mills": 1796430421487,
+      "_id": "id000045"
+     },
+     {
+      "uploader": {
+       "battery": 83,
+       "type": "PHONE",
+       "value": 83,
+       "display": "83%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:22:01.558Z",
+      "mills": 1796430121558,
+      "_id": "id000046"
+     },
+     {
+      "uploader": {
+       "battery": 83,
+       "type": "PHONE",
+       "value": 83,
+       "display": "83%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:17:01.833Z",
+      "mills": 1796429821833,
+      "_id": "id000047"
+     },
+     {
+      "uploader": {
+       "battery": 83,
+       "type": "PHONE",
+       "value": 83,
+       "display": "83%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:12:03.911Z",
+      "mills": 1796429523911,
+      "_id": "id000048"
+     },
+     {
+      "uploader": {
+       "battery": 83,
+       "type": "PHONE",
+       "value": 83,
+       "display": "83%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:07:02.988Z",
+      "mills": 1796429222988,
+      "_id": "id000049"
+     },
+     {
+      "uploader": {
+       "battery": 83,
+       "type": "PHONE",
+       "value": 83,
+       "display": "83%",
+       "level": 75
+      },
+      "created_at": "2026-12-05T00:02:02.769Z",
+      "mills": 1796428922769,
+      "_id": "id000050"
+     }
+    ],
+    "min": {
+     "battery": 83,
+     "type": "PHONE",
+     "value": 83,
+     "display": "83%",
+     "level": 75
+    }
+   }
+  },
+  "min": {
+   "battery": 70,
+   "type": "PHONE",
+   "value": 70,
+   "display": "70%",
+   "level": 75
+  }
+ },
+ "sage": {
+  "Sensor Start": {
+   "found": true,
+   "treatmentDate": 1796344076000,
+   "age": 24,
+   "days": 1,
+   "hours": 0,
+   "notes": "Started by xDrip",
+   "minFractions": 1,
+   "display": "1d0h",
+   "displayLong": "1 days 0 hours",
+   "level": -3
+  },
+  "Sensor Change": {
+   "found": false
+  },
+  "min": "Sensor Start"
+ },
+ "iob": {
+  "iob": 4.414,
+  "activity": 0.6638113777777777,
+  "lastBolus": {
+   "_id": "id000051",
+   "timestamp": 1796426813304,
+   "eventType": "<none>",
+   "enteredBy": "xdrip",
+   "notes": "teste tratamento",
+   "insulin": 5,
+   "insulinInjections": "[]",
+   "created_at": "2026-12-04T23:26:53.000Z",
+   "sysTime": "2026-12-04T20:26:53.304-0300",
+   "utcOffset": 0,
+   "mills": 1796426813000,
+   "mgdl": 168
+  },
+  "source": "Care Portal",
+  "display": "4.41",
+  "displayLine": "IOB: 4.41U"
+ },
+ "cob": {
+  "decayedBy": "2026-12-05T02:07:11.000Z",
+  "isDecaying": 1,
+  "carbs_hr": 20,
+  "rawCarbImpact": 2.2222222222222223,
+  "cob": 31.522561111111113,
+  "lastCarbs": {
+   "_id": "id000052",
+   "timestamp": 1796429471126,
+   "eventType": "<none>",
+   "enteredBy": "xdrip",
+   "carbs": 15,
+   "insulinInjections": "[]",
+   "created_at": "2026-12-05T00:11:11.000Z",
+   "sysTime": "2026-12-04T21:11:11.126-0300",
+   "utcOffset": 0,
+   "mills": 1796429471000,
+   "mgdl": 130
+  },
+  "source": "Care Portal",
+  "treatmentCOB": {
+   "decayedBy": "2026-12-05T02:07:11.000Z",
+   "isDecaying": 1,
+   "carbs_hr": 20,
+   "rawCarbImpact": 2.2222222222222223,
+   "cob": 31.522561111111113,
+   "lastCarbs": {
+    "_id": "id000053",
+    "timestamp": 1796429471126,
+    "eventType": "<none>",
+    "enteredBy": "xdrip",
+    "carbs": 15,
+    "insulinInjections": "[]",
+    "created_at": "2026-12-05T00:11:11.000Z",
+    "sysTime": "2026-12-04T21:11:11.126-0300",
+    "utcOffset": 0,
+    "mills": 1796429471000,
+    "mgdl": 130
+   }
+  },
+  "display": 31.5,
+  "displayLine": "COB: 31.5g"
+ },
+ "direction": {
+  "display": null,
+  "value": "Flat",
+  "label": "→",
+  "entity": "&#8594;"
+ },
+ "delta": {
+  "absolute": 0,
+  "elapsedMins": 5.9992833333333335,
+  "interpolated": false,
+  "mean5MinsAgo": 123,
+  "times": {
+   "recent": 1796430478909,
+   "previous": 1796430118952
+  },
+  "mgdl": 0,
+  "scaled": 0,
+  "display": "+0",
+  "previous": {
+   "mean": 123,
+   "last": 123,
+   "mills": 1796430118952,
+   "sgvs": [
+    {
+     "_id": "id000054",
+     "mgdl": 123,
+     "mills": 1796430118952,
+     "device": "xDrip-Follower",
+     "direction": "Flat",
+     "filtered": 125000,
+     "unfiltered": 125000,
+     "noise": 1,
+     "rssi": 100,
+     "type": "sgv",
+     "scaled": 123
+    }
+   ]
+  }
+ },
+ "bgnow": {
+  "mean": 123,
+  "last": 123,
+  "mills": 1796430478909,
+  "sgvs": [
+   {
+    "_id": "id000055",
+    "mgdl": 123,
+    "mills": 1796430478909,
+    "device": "xDrip-LibreReceiver",
+    "direction": "Flat",
+    "filtered": 118000,
+    "unfiltered": 118000,
+    "noise": 1,
+    "rssi": 100,
+    "type": "sgv",
+    "scaled": 123
+   },
+   {
+    "_id": "id000056",
+    "mgdl": 123,
+    "mills": 1796430419008,
+    "device": "xDrip-Follower",
+    "direction": "Flat",
+    "filtered": 122000,
+    "unfiltered": 122000,
+    "noise": 1,
+    "rssi": 100,
+    "type": "sgv",
+    "scaled": 123
+   }
+  ]
+ }
+}

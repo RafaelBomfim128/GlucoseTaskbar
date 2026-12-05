@@ -63,9 +63,9 @@ namespace GlucoseTaskbar.Properties {
         /// <summary>
         ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap battery_0 {
+        internal static System.Drawing.Bitmap information {
             get {
-                object obj = ResourceManager.GetObject("battery_0", resourceCulture);
+                object obj = ResourceManager.GetObject("information", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -73,9 +73,9 @@ namespace GlucoseTaskbar.Properties {
         /// <summary>
         ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap battery_0_old_data {
+        internal static System.Drawing.Bitmap information_nightscout_url {
             get {
-                object obj = ResourceManager.GetObject("battery_0_old_data", resourceCulture);
+                object obj = ResourceManager.GetObject("information-nightscout-url", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -83,109 +83,9 @@ namespace GlucoseTaskbar.Properties {
         /// <summary>
         ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap battery_1 {
+        internal static System.Drawing.Bitmap thinking_face {
             get {
-                object obj = ResourceManager.GetObject("battery_1", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap battery_1_old_data {
-            get {
-                object obj = ResourceManager.GetObject("battery_1_old_data", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap battery_2 {
-            get {
-                object obj = ResourceManager.GetObject("battery_2", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap battery_2_old_data {
-            get {
-                object obj = ResourceManager.GetObject("battery_2_old_data", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap battery_3 {
-            get {
-                object obj = ResourceManager.GetObject("battery_3", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap battery_3_old_data {
-            get {
-                object obj = ResourceManager.GetObject("battery_3_old_data", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap battery_4 {
-            get {
-                object obj = ResourceManager.GetObject("battery_4", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap battery_4_old_data {
-            get {
-                object obj = ResourceManager.GetObject("battery_4_old_data", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap battery_5 {
-            get {
-                object obj = ResourceManager.GetObject("battery_5", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap battery_5_old_data {
-            get {
-                object obj = ResourceManager.GetObject("battery_5_old_data", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap battery_no_signal {
-            get {
-                object obj = ResourceManager.GetObject("battery_no_signal", resourceCulture);
+                object obj = ResourceManager.GetObject("thinking-face", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

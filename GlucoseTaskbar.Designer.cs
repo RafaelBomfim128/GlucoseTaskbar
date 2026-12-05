@@ -47,7 +47,6 @@
             RestoreCustomPositionToolStripMenuItem = new ToolStripMenuItem();
             ExitToolStripMenuItem = new ToolStripMenuItem();
             TipsToolTip = new ToolTip(components);
-            ForceAlwaysInFrontTimer = new System.Windows.Forms.Timer(components);
             toolStripMenuItem6 = new ToolStripMenuItem();
             MenuContextMenuStrip.SuspendLayout();
             SuspendLayout();
@@ -179,11 +178,6 @@
             // 
             TipsToolTip.AutomaticDelay = 750;
             // 
-            // ForceAlwaysInFrontTimer
-            // 
-            ForceAlwaysInFrontTimer.Interval = 200;
-            ForceAlwaysInFrontTimer.Tick += ForceAlwaysInFrontTimer_Tick;
-            // 
             // toolStripMenuItem6
             // 
             toolStripMenuItem6.Name = "toolStripMenuItem6";
@@ -195,7 +189,7 @@
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
-            ClientSize = new Size(130, 40);
+            ClientSize = new Size(110, 40);
             Controls.Add(DeltaLabel);
             Controls.Add(LastUpdateLabel);
             Controls.Add(GlucoseValueLabel);
@@ -213,6 +207,8 @@
             TopMost = true;
             Load += GlucoseTaskbar_LoadAsync;
             LocationChanged += GlucoseTaskbar_LocationChanged;
+            ControlAdded += GlucoseTaskbar_ControlAdded;
+            ControlRemoved += GlucoseTaskbar_ControlRemoved;
             MouseDown += GlucoseTaskbar_MouseDown;
             MenuContextMenuStrip.ResumeLayout(false);
             ResumeLayout(false);
@@ -229,7 +225,6 @@
         private ContextMenuStrip MenuContextMenuStrip;
         private ToolStripMenuItem SettingsToolStripMenuItem;
         private ToolTip TipsToolTip;
-        private System.Windows.Forms.Timer ForceAlwaysInFrontTimer;
         private ToolStripMenuItem LockPositionToolStripMenuItem;
         private ToolStripMenuItem MoveToToolStripMenuItem;
         private ToolStripMenuItem BottomLeftCornerToolStripMenuItem;
