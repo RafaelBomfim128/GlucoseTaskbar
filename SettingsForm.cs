@@ -8,45 +8,64 @@
 
 // This program is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 // See the GNU General Public License for more details.
 
 // You should have received a copy of the GNU General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-using Microsoft.Win32;
-using ScottPlot;
-using ScottPlot.Plottables;
-using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.ComponentModel;
-using System.Configuration;
-using System.Data;
 using System.Diagnostics;
-using System.Drawing;
-using System.Globalization;
-using System.Linq;
-using System.Reflection.Emit;
+using System.Reflection;
 using System.Resources;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using GlucoseTaskbar.UI;
+using Microsoft.Win32;
 
 namespace GlucoseTaskbar
 {
     public partial class SettingsForm : Form
     {
+        private const string DocumentationUrl = "https://github.com/RafaelBomfim128/GlucoseTaskbar";
+        private static readonly string[] Languages = ["English (US)", "Português (Brasil)"];
+
+        private sealed record ComboItem(string Key, string Text)
+        {
+            public override string ToString() => Text;
+        }
+
+        private sealed record SettingsSnapshot(string Language, string Url, string Token, decimal MinTarget, decimal MaxTarget,
+            bool ShowIobCob, string? Battery, string BatteryDeviceUri, decimal RefreshInterval, decimal Opacity,
+            decimal ProgramSize, bool ForceAlwaysInFront, bool SpeedUpDataFetching, bool Startup);
+
         readonly GlucoseTaskbar glucoseTaskbar;
-        InformationForm informationForm;
         readonly NightscoutData nightscoutData;
         readonly CultureManager cultureManager;
         readonly ResourceManager resourceManager;
-        private bool isFormLoaded = false;
-        private ScottPlot.Plottables.Scatter MyScatter;
-        private ScottPlot.Plottables.Crosshair MyCrosshair;
+        readonly ToolTip toolTip = Theme.CreateToolTip();
+        readonly List<(Action<string> Apply, string Key)> texts = [];
+        readonly List<(Control Control, string HelpKey)> infoTips = [];
+        readonly List<(SidebarButton Button, Panel Page)> navigation = [];
+
+        Panel contentHost = null!;
+        Panel sidebar = null!;
+        ThemedComboBox languageComboBox = null!;
+        ThemedTextBox urlTextBox = null!;
+        ThemedTextBox tokenTextBox = null!;
+        NumberBox minTargetBox = null!;
+        NumberBox maxTargetBox = null!;
+        ToggleSwitch showIobCobToggle = null!;
+        SegmentedControl batterySegmented = null!;
+        ThemedComboBox phoneDeviceComboBox = null!;
+        Control phoneDeviceRow = null!;
+        CardPanel extrasCard = null!;
+        NumberBox opacityBox = null!;
+        NumberBox programSizeBox = null!;
+        NumberBox refreshIntervalBox = null!;
+        ToggleSwitch accelerateToggle = null!;
+        ToggleSwitch forceOnTopToggle = null!;
+        ToggleSwitch startupToggle = null!;
+        RichTextBox logsRichTextBox = null!;
+        Label versionLabel = null!;
+        bool loadingValues;
 
         public SettingsForm(GlucoseTaskbar glucoseTaskbar, NightscoutData nightscoutData)
         {
@@ -54,205 +73,522 @@ namespace GlucoseTaskbar
             this.nightscoutData = nightscoutData;
             this.cultureManager = new CultureManager(glucoseTaskbar, nightscoutData);
             resourceManager = new("GlucoseTaskbar.Resources", typeof(Program).Assembly);
-            LogManager.LogEvent += LogMessage;
             InitializeComponent();
+            BuildLayout();
+            Theme.ApplyWindowChrome(this);
+            LogManager.LogEvent += LogMessage;
         }
 
-        private void SettingsForm_Load(object sender, EventArgs e)
+        private int S(int value) => Theme.Scale(this, value);
+
+        private string T(string key) => resourceManager.GetString(key) ?? key;
+
+        private void Localize(string key, Action<string> apply)
         {
-            InitialSetupTexts();
-            InitialSetupValues();
-            //FillLastReads();
-            isFormLoaded = true;
+            texts.Add((apply, key));
+            apply(T(key));
         }
 
-        private void InitialSetupTexts()
+        private void ApplyTexts()
         {
-            SetTextControl(this);
-            SetTextControl(LanguageLabel);
-            AdjustPositionLabel(LanguageLabel, LanguageComboBox);
-            SetTextControl(MainTabPage);
-            SetTextControl(TechnicalTabPage);
-            SetTextControl(MainSettingsLabel);
-            SetTextControl(NightscoutUrlLabel);
-            AdjustPositionLabel(NightscoutUrlLabel, NightscoutUrlTextBox);
-            SetTextControl(TokenLabel);
-            AdjustPositionLabel(TokenLabel, TokenTextBox);
-            SetTextControl(TargetGlucoseLabel);
-            AdjustPositionLabel(TargetGlucoseLabel, MinTargetNumericUpDown);
-            SetTextControl(ShowIobCobCheckBox);
-            SetTextControl(TechnicalSettingsLabel);
-            SetTextControl(DataRefreshLabel);
-            AdjustPositionLabel(DataRefreshLabel, DataRefreshNumericUpDown);
-            SetTextControl(SecondsLabel);
-            SetTextControl(ShowBatteryLabel);
-            AdjustPositionLabel(ShowBatteryLabel, BatteryPanel);
-            SetTextControl(SensorRadioButton);
-            SetTextControl(CellPhoneRadioButton);
-            SetTextControl(BothRadioButton);
-            SetTextControl(NoneRadioButton);
-            SetTextControl(OpacityLabel);
-            AdjustPositionLabel(OpacityLabel, OpacityNumericUpDown);
-            SetTextControl(ProgramSizeLabel);
-            AdjustPositionLabel(ProgramSizeLabel, ProgramSizeNumericUpDown);
-            SetTextControl(ForceAlwaysOnTopCheckBox);
-            SetTextControl(AccelerateDataFetchCheckBox);
-            SetTextControl(WindowsStartupCheckBox);
-            SetTextControl(LatestReadsTabPage);
-            SetTextControl(LatestReadsLabel);
-            SetTextControl(ComingSoonLastReadsLabel);
-            SetTextControl(NotificationsTabPage);
-            SetTextControl(NotificationsLabel);
-            SetTextControl(ComingSoonNotificationsLabel);
-            SetTextControl(SaveLogsButton);
-            SetTextControl(ClearLogsButton);
-            SetTextControl(ViewSettingsScreenLabel);
-            SetTextControl(SaveButton);
-            SetTextControl(DocumentationLabel);
-            SetTextControl(DocLinkLabel);
-            AdjustPositionControl(DocumentationLabel, DocLinkLabel, -4);
+            foreach (var (apply, key) in texts)
+                apply(T(key));
+            foreach (var (control, helpKey) in infoTips)
+                toolTip.SetToolTip(control, T($"{helpKey}InfoShort"));
+            versionLabel.Text = string.Format(T("AboutVersion"), GetVersion());
+            batterySegmented.SetItems(BatteryItems());
+            RefreshPhoneDevices();
         }
+
+        #region Layout
+
+        private void BuildLayout()
+        {
+            SuspendLayout();
+            BackColor = Theme.Background;
+            ForeColor = Theme.Text;
+            Font = Theme.Body;
+            ClientSize = new Size(S(920), S(640));
+
+            contentHost = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Background };
+            Controls.Add(contentHost);
+            Controls.Add(BuildFooter());
+            Controls.Add(BuildSidebar());
+
+            AddPage("NavConnection", "", "PageConnectionSubtitle", BuildConnectionPage);
+            AddPage("NavDisplay", "", "PageDisplaySubtitle", BuildDisplayPage);
+            AddPage("NavNotifications", "", "PageNotificationsSubtitle", BuildNotificationsPage);
+            AddPage("NavAdvanced", "", "PageAdvancedSubtitle", BuildAdvancedPage);
+            AddPage("NavLogs", "", "PageLogsSubtitle", BuildLogsPage, scrollable: false);
+            AddPage("NavAbout", "", "PageAboutSubtitle", BuildAboutPage);
+
+            Localize("SettingsForm", t => Text = t);
+            ShowPage(navigation[0].Page);
+            ResumeLayout(true);
+        }
+
+        private Panel BuildSidebar()
+        {
+            sidebar = new Panel { Dock = DockStyle.Left, Width = S(220), BackColor = Theme.Sidebar, Padding = new Padding(0, S(20), 0, S(20)) };
+
+            var header = new Panel { Dock = DockStyle.Top, Height = S(56), BackColor = Theme.Sidebar };
+            var logo = new PictureBox
+            {
+                Image = Icon?.ToBitmap(),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Bounds = new Rectangle(S(22), S(4), S(28), S(28)),
+            };
+            var title = new Label
+            {
+                Text = "Glucose Taskbar",
+                Font = Theme.AppTitle,
+                ForeColor = Theme.Text,
+                AutoSize = true,
+                Location = new Point(S(58), S(6)),
+            };
+            header.Controls.AddRange([logo, title]);
+            sidebar.Controls.Add(header);
+
+            var languagePanel = new Panel { Dock = DockStyle.Bottom, Height = S(70), BackColor = Theme.Sidebar, Padding = new Padding(S(22), 0, S(22), 0) };
+            var languageLabel = new Label { Dock = DockStyle.Top, Height = S(26), ForeColor = Theme.TextMuted, Font = Theme.BodySmall, TextAlign = ContentAlignment.BottomLeft };
+            Localize("SettingLanguage", t => languageLabel.Text = t);
+            languageComboBox = new ThemedComboBox { Dock = DockStyle.Top };
+            languageComboBox.Items.AddRange(Languages);
+            languageComboBox.SelectedIndexChanged += LanguageComboBox_SelectedIndexChanged;
+            languagePanel.Controls.Add(languageComboBox);
+            languagePanel.Controls.Add(languageLabel);
+            sidebar.Controls.Add(languagePanel);
+            return sidebar;
+        }
+
+        private Panel BuildFooter()
+        {
+            var footer = new Panel { Dock = DockStyle.Bottom, Height = S(68), BackColor = Theme.Background, Padding = new Padding(S(32), S(16), S(24), S(16)) };
+            footer.Paint += (_, e) =>
+            {
+                using var pen = new Pen(Theme.Border);
+                e.Graphics.DrawLine(pen, 0, 0, footer.Width, 0);
+            };
+
+            var buttons = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Right,
+                FlowDirection = FlowDirection.RightToLeft,
+                WrapContents = false,
+                AutoSize = true,
+                BackColor = Theme.Background,
+            };
+            var saveButton = new FlatButton { ButtonStyle = FlatButtonStyle.Primary, Margin = new Padding(S(8), 0, 0, 0) };
+            var cancelButton = new FlatButton { ButtonStyle = FlatButtonStyle.Secondary, Margin = Padding.Empty };
+            Localize("SaveButton", t => { saveButton.Text = t; saveButton.Size = saveButton.GetPreferredSize(Size.Empty); });
+            Localize("CancelButton", t => { cancelButton.Text = t; cancelButton.Size = cancelButton.GetPreferredSize(Size.Empty); });
+            saveButton.Click += SaveButton_Click;
+            cancelButton.Click += (_, _) => Close();
+            buttons.Controls.AddRange([saveButton, cancelButton]);
+
+            var hint = new Label { Dock = DockStyle.Fill, ForeColor = Theme.TextMuted, Font = Theme.BodySmall, TextAlign = ContentAlignment.MiddleLeft };
+            Localize("ViewSettingsScreenLabel", t => hint.Text = t);
+
+            footer.Controls.Add(hint);
+            footer.Controls.Add(buttons);
+            return footer;
+        }
+
+        private void AddPage(string titleKey, string glyph, string subtitleKey, Action<Panel> build, bool scrollable = true)
+        {
+            var page = new Panel
+            {
+                Dock = DockStyle.Fill,
+                AutoScroll = scrollable,
+                BackColor = Theme.Background,
+                Padding = new Padding(S(32), S(24), S(32), S(24)),
+                Visible = false,
+            };
+            Theme.UseDarkScrollbars(page);
+
+            var title = new Label { Dock = DockStyle.Top, Height = S(42), Font = Theme.PageTitle, ForeColor = Theme.Text };
+            var subtitle = new Label { Dock = DockStyle.Top, Height = S(30), ForeColor = Theme.TextMuted, TextAlign = ContentAlignment.TopLeft };
+            Localize(titleKey, t => title.Text = t);
+            Localize(subtitleKey, t => subtitle.Text = t);
+            Stack(page, title);
+            Stack(page, subtitle);
+            Stack(page, Spacer(8));
+            build(page);
+            contentHost.Controls.Add(page);
+
+            var button = new SidebarButton { Glyph = glyph, Height = S(40) };
+            Localize(titleKey, t => button.Text = t);
+            button.Click += (_, _) => ShowPage(page);
+            // Buttons go between the header (top) and the language panel (bottom)
+            sidebar.Controls.Add(button);
+            sidebar.Controls.SetChildIndex(button, 0);
+            navigation.Add((button, page));
+        }
+
+        private void ShowPage(Panel page)
+        {
+            foreach (var (button, p) in navigation)
+            {
+                button.Selected = p == page;
+                p.Visible = p == page;
+            }
+        }
+
+        private static void Stack(Control parent, Control child)
+        {
+            parent.Controls.Add(child);
+            child.BringToFront();
+        }
+
+        private Panel Spacer(int height) => new() { Dock = DockStyle.Top, Height = S(height), BackColor = Theme.Background };
+
+        private CardPanel NewCard(Panel page, string titleKey)
+        {
+            var card = new CardPanel { Padding = new Padding(S(20), S(10), S(20), S(10)) };
+            var title = new Label { Dock = DockStyle.Top, Height = S(38), Font = Theme.CardTitle, ForeColor = Theme.Text, TextAlign = ContentAlignment.MiddleLeft };
+            Localize(titleKey, t => title.Text = t);
+            Stack(card, title);
+            Stack(page, card);
+            Stack(page, Spacer(16));
+            return card;
+        }
+
+        private TableLayoutPanel AddRow(CardPanel card, string labelKey, Control input, string? helpKey, Image? helpImage = null)
+        {
+            if (card.Controls.Count > 1)
+                Stack(card, new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Theme.Border });
+
+            var row = new TableLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                Height = S(58),
+                ColumnCount = 4,
+                RowCount = 1,
+                BackColor = Theme.Surface,
+                Margin = Padding.Empty,
+            };
+            row.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            row.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            row.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            row.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+
+            var label = new Label
+            {
+                AutoSize = true,
+                MaximumSize = new Size(S(input is ToggleSwitch ? 500 : 280), 0),
+                Anchor = AnchorStyles.Left,
+                ForeColor = Theme.Text,
+                Margin = Padding.Empty,
+            };
+            Localize(labelKey, t => label.Text = t);
+            row.Controls.Add(label, 0, 0);
+
+            if (helpKey != null)
+            {
+                var info = new InfoIcon { HelpKey = helpKey, HelpImage = helpImage, Anchor = AnchorStyles.Left, Margin = new Padding(S(8), 0, 0, 0) };
+                info.Click += (_, _) => ShowHelp(info.HelpKey, info.HelpImage);
+                infoTips.Add((info, helpKey));
+                toolTip.SetToolTip(info, T($"{helpKey}InfoShort"));
+                row.Controls.Add(info, 1, 0);
+            }
+
+            input.Anchor = AnchorStyles.Right;
+            input.Margin = new Padding(S(16), 0, 0, 0);
+            row.Controls.Add(input, 3, 0);
+            Stack(card, row);
+            card.FitHeight();
+            return row;
+        }
+
+        private FlowLayoutPanel Inline(params Control[] controls)
+        {
+            var panel = new FlowLayoutPanel { AutoSize = true, WrapContents = false, BackColor = Theme.Surface, Margin = Padding.Empty };
+            foreach (Control control in controls)
+            {
+                control.Margin = new Padding(S(6), 0, 0, 0);
+                panel.Controls.Add(control);
+            }
+            controls[0].Margin = Padding.Empty;
+            return panel;
+        }
+
+        private Label InlineLabel(string? key = null, string? text = null)
+        {
+            var label = new Label
+            {
+                AutoSize = false,
+                Height = S(34),
+                ForeColor = Theme.TextMuted,
+                TextAlign = ContentAlignment.MiddleLeft,
+            };
+            void SetText(string t)
+            {
+                label.Text = t;
+                label.Width = Math.Max(TextRenderer.MeasureText(t, Theme.Body).Width + S(4), S(24));
+            }
+            if (key != null)
+                Localize(key, SetText);
+            else
+                SetText(text ?? string.Empty);
+            return label;
+        }
+
+        private NumberBox NewNumberBox(decimal min, decimal max, decimal increment, int decimals = 0) => new()
+        {
+            Minimum = min,
+            Maximum = max,
+            Increment = increment,
+            DecimalPlaces = decimals,
+            Size = new Size(S(116), S(34)),
+        };
+
+        private void BuildConnectionPage(Panel page)
+        {
+            CardPanel card = NewCard(page, "CardNightscout");
+            urlTextBox = new ThemedTextBox { Size = new Size(S(340), S(34)) };
+            urlTextBox.Inner.PlaceholderText = "https://...";
+            AddRow(card, "SettingUrl", urlTextBox, "Url", Properties.Resources.information_nightscout_url);
+
+            tokenTextBox = new ThemedTextBox { Size = new Size(S(340), S(34)) };
+            tokenTextBox.Inner.UseSystemPasswordChar = true;
+            tokenTextBox.Inner.Enter += (_, _) => tokenTextBox.Inner.UseSystemPasswordChar = false;
+            tokenTextBox.Inner.Leave += (_, _) => tokenTextBox.Inner.UseSystemPasswordChar = true;
+            AddRow(card, "SettingToken", tokenTextBox, "Token");
+        }
+
+        private void BuildDisplayPage(Panel page)
+        {
+            CardPanel glucoseCard = NewCard(page, "CardGlucose");
+            minTargetBox = NewNumberBox(60, 120, 1);
+            maxTargetBox = NewNumberBox(121, 250, 1);
+            AddRow(glucoseCard, "SettingTarget", Inline(minTargetBox, InlineLabel("SettingTargetTo"), maxTargetBox, InlineLabel(text: "mg/dL")), "Target");
+
+            extrasCard = NewCard(page, "CardWidgetExtras");
+            showIobCobToggle = new ToggleSwitch();
+            AddRow(extrasCard, "SettingShowIobCob", showIobCobToggle, "IobCob");
+
+            batterySegmented = new SegmentedControl();
+            batterySegmented.SetItems(BatteryItems());
+            batterySegmented.SelectedKeyChanged += (_, _) => UpdatePhoneDeviceVisibility();
+            AddRow(extrasCard, "SettingBattery", batterySegmented, "Battery");
+
+            phoneDeviceComboBox = new ThemedComboBox { Width = S(260) };
+            phoneDeviceRow = AddRow(extrasCard, "SettingPhoneDevice", phoneDeviceComboBox, "PhoneDevice");
+
+            CardPanel appearanceCard = NewCard(page, "CardAppearance");
+            opacityBox = NewNumberBox(20, 100, 5);
+            AddRow(appearanceCard, "SettingOpacity", Inline(opacityBox, InlineLabel(text: "%")), "Opacity");
+            programSizeBox = NewNumberBox(0.7m, 5, 0.1m, 1);
+            AddRow(appearanceCard, "SettingProgramSize", Inline(programSizeBox, InlineLabel(text: "x")), "ProgramSize");
+        }
+
+        private void BuildNotificationsPage(Panel page)
+        {
+            CardPanel card = NewCard(page, "NavNotifications");
+            var text = new Label { Dock = DockStyle.Top, Height = S(48), ForeColor = Theme.TextMuted, TextAlign = ContentAlignment.MiddleLeft };
+            Localize("NotificationsComingSoonText", t => text.Text = t);
+            Stack(card, text);
+            card.FitHeight();
+        }
+
+        private void BuildAdvancedPage(Panel page)
+        {
+            CardPanel fetchCard = NewCard(page, "CardDataFetch");
+            refreshIntervalBox = NewNumberBox(10, 60, 5);
+            AddRow(fetchCard, "SettingRefreshInterval", Inline(refreshIntervalBox, InlineLabel("SecondsLabel")), "RefreshInterval");
+            accelerateToggle = new ToggleSwitch();
+            AddRow(fetchCard, "SettingAccelerate", accelerateToggle, "Accelerate");
+
+            CardPanel behaviorCard = NewCard(page, "CardBehavior");
+            forceOnTopToggle = new ToggleSwitch();
+            AddRow(behaviorCard, "SettingForceOnTop", forceOnTopToggle, "ForceOnTop");
+            startupToggle = new ToggleSwitch();
+            AddRow(behaviorCard, "SettingStartup", startupToggle, "Startup");
+        }
+
+        private void BuildLogsPage(Panel page)
+        {
+            var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = S(52), FlowDirection = FlowDirection.RightToLeft, BackColor = Theme.Background, Padding = new Padding(0, S(12), 0, 0) };
+            var clearButton = new FlatButton { ButtonStyle = FlatButtonStyle.Secondary, Margin = new Padding(S(8), 0, 0, 0) };
+            var saveButton = new FlatButton { ButtonStyle = FlatButtonStyle.Secondary, Margin = Padding.Empty };
+            Localize("ClearLogsButton", t => { clearButton.Text = t; clearButton.Size = clearButton.GetPreferredSize(Size.Empty); });
+            Localize("SaveLogsButton", t => { saveButton.Text = t; saveButton.Size = saveButton.GetPreferredSize(Size.Empty); });
+            clearButton.Click += ClearLogsButton_Click;
+            saveButton.Click += SaveLogsButton_Click;
+            buttons.Controls.AddRange([clearButton, saveButton]);
+
+            var frame = new CardPanel { Dock = DockStyle.Fill, Padding = new Padding(S(12)) };
+            logsRichTextBox = new RichTextBox
+            {
+                Dock = DockStyle.Fill,
+                BorderStyle = BorderStyle.None,
+                BackColor = Theme.Surface,
+                ForeColor = Theme.Text,
+                Font = new Font("Consolas", 9.5f),
+                ReadOnly = true,
+            };
+            Theme.UseDarkScrollbars(logsRichTextBox);
+            frame.Controls.Add(logsRichTextBox);
+
+            page.Controls.Add(frame);
+            page.Controls.Add(buttons);
+            frame.BringToFront();
+        }
+
+        private void BuildAboutPage(Panel page)
+        {
+            CardPanel card = NewCard(page, "CardAbout");
+            versionLabel = new Label { Dock = DockStyle.Top, Height = S(28), ForeColor = Theme.TextMuted, TextAlign = ContentAlignment.MiddleLeft };
+            var description = new Label { Dock = DockStyle.Top, Height = S(30), ForeColor = Theme.Text, TextAlign = ContentAlignment.MiddleLeft };
+            var license = new Label { Dock = DockStyle.Top, Height = S(30), ForeColor = Theme.Text, TextAlign = ContentAlignment.MiddleLeft };
+            var link = new LinkLabel
+            {
+                Dock = DockStyle.Top,
+                Height = S(34),
+                TextAlign = ContentAlignment.MiddleLeft,
+                LinkColor = Theme.Accent,
+                ActiveLinkColor = Theme.AccentHover,
+                VisitedLinkColor = Theme.Accent,
+                LinkBehavior = LinkBehavior.HoverUnderline,
+            };
+            var copyright = new Label { Dock = DockStyle.Top, Height = S(28), ForeColor = Theme.TextMuted, Font = Theme.BodySmall, TextAlign = ContentAlignment.MiddleLeft, Text = "Copyright (C) 2026 Rafael Assis" };
+            Localize("AboutDescription", t => description.Text = t);
+            Localize("AboutLicense", t => license.Text = t);
+            Localize("AboutDocumentation", t => link.Text = t);
+            link.LinkClicked += DocLinkLabel_LinkClicked;
+            foreach (Control control in new Control[] { versionLabel, description, license, link, copyright })
+                Stack(card, control);
+            card.FitHeight();
+        }
+
+        #endregion
+
+        private IEnumerable<(string Key, string Text)> BatteryItems() =>
+        [
+            (BatteryDisplay.CellPhone, T("CellPhoneRadioButton")),
+            (BatteryDisplay.Sensor, T("SensorRadioButton")),
+            (BatteryDisplay.Both, T("BothRadioButton")),
+            (BatteryDisplay.None, T("NoneRadioButton")),
+        ];
+
+        private void UpdatePhoneDeviceVisibility()
+        {
+            bool visible = batterySegmented.SelectedKey is BatteryDisplay.CellPhone or BatteryDisplay.Both;
+            if (extrasCard.IsCollapsed(phoneDeviceRow) != visible)
+                return;
+
+            // The separator docked right above the row follows its visibility
+            int index = extrasCard.Controls.GetChildIndex(phoneDeviceRow);
+            if (index + 1 < extrasCard.Controls.Count && extrasCard.Controls[index + 1] is Panel { Height: 1 } separator)
+                extrasCard.SetCollapsed(separator, !visible);
+            extrasCard.SetCollapsed(phoneDeviceRow, !visible);
+        }
+
+        private void RefreshPhoneDevices()
+        {
+            string selected = (phoneDeviceComboBox.SelectedItem as ComboItem)?.Key ?? Properties.Settings.Default.BatteryDeviceUri ?? string.Empty;
+            var items = new List<ComboItem> { new(string.Empty, T("PhoneDeviceAutomatic")) };
+            items.AddRange(nightscoutData.PhoneDevices.Select(d => new ComboItem(d.Uri, d.Name)));
+            if (selected.Length > 0 && items.All(i => i.Key != selected))
+                items.Add(new ComboItem(selected, selected));
+
+            phoneDeviceComboBox.Items.Clear();
+            phoneDeviceComboBox.Items.AddRange([.. items]);
+            phoneDeviceComboBox.SelectedItem = items.First(i => i.Key == selected);
+        }
+
+        private void ShowHelp(string helpKey, Image? image)
+        {
+            using var form = new InformationForm(T($"{helpKey}InfoTitle"), T($"{helpKey}InfoText"), image);
+            form.ShowDialog(this);
+        }
+
+        private static string GetVersion()
+        {
+            Version? version = Assembly.GetExecutingAssembly().GetName().Version;
+            return version == null ? "?" : $"{version.Major}.{version.Minor}.{version.Build}";
+        }
+
+        protected override void OnVisibleChanged(EventArgs e)
+        {
+            base.OnVisibleChanged(e);
+            if (Visible)
+                LoadValues();
+        }
+
+        private void LoadValues()
+        {
+            loadingValues = true;
+            var settings = Properties.Settings.Default;
+            languageComboBox.SelectedItem = Languages.Contains(settings.Language) ? settings.Language : Languages[1];
+            phoneDeviceComboBox.SelectedItem = null;
+            ApplyTexts();
+            urlTextBox.Text = settings.Url;
+            tokenTextBox.Text = settings.Token;
+            minTargetBox.Value = settings.MinTarget;
+            maxTargetBox.Value = settings.MaxTarget;
+            showIobCobToggle.Checked = settings.ShowIobCob;
+            batterySegmented.SelectedKey = string.IsNullOrEmpty(settings.ShowBattery) ? BatteryDisplay.CellPhone : settings.ShowBattery;
+            UpdatePhoneDeviceVisibility();
+            refreshIntervalBox.Value = settings.DataRefreshInterval;
+            opacityBox.Value = settings.Opacity;
+            programSizeBox.Value = settings.ProgramSize;
+            forceOnTopToggle.Checked = settings.ForceAlwaysInFront;
+            accelerateToggle.Checked = settings.SpeedUpDataFetching;
+            startupToggle.Checked = IsInStartup();
+            if (string.IsNullOrWhiteSpace(settings.Url))
+                ShowPage(navigation[0].Page);
+            loadingValues = false;
+        }
+
+        private SettingsSnapshot SnapshotFromSettings()
+        {
+            var s = Properties.Settings.Default;
+            return new(s.Language, s.Url, s.Token, s.MinTarget, s.MaxTarget, s.ShowIobCob, s.ShowBattery, s.BatteryDeviceUri ?? string.Empty,
+                s.DataRefreshInterval, s.Opacity, s.ProgramSize, s.ForceAlwaysInFront, s.SpeedUpDataFetching, IsInStartup());
+        }
+
+        private SettingsSnapshot SnapshotFromForm() =>
+            new(languageComboBox.Text, urlTextBox.Text.Trim(), tokenTextBox.Text.Trim(), minTargetBox.Value, maxTargetBox.Value, showIobCobToggle.Checked,
+                batterySegmented.SelectedKey, (phoneDeviceComboBox.SelectedItem as ComboItem)?.Key ?? string.Empty,
+                refreshIntervalBox.Value, opacityBox.Value, programSizeBox.Value, forceOnTopToggle.Checked, accelerateToggle.Checked, startupToggle.Checked);
 
         public void LogMessage(string message)
         {
-            if (LogsRichTextBox.Text.Length != 0) LogsRichTextBox.AppendText("\n\n");
-            LogsRichTextBox.AppendText(message);
-            LogsRichTextBox.ScrollToCaret();
+            if (logsRichTextBox.Text.Length != 0) logsRichTextBox.AppendText("\n\n");
+            logsRichTextBox.AppendText(message);
+            logsRichTextBox.ScrollToCaret();
         }
 
-        private void InitialSetupValues()
-        {
-            LanguageComboBox.Text = Properties.Settings.Default.Language;
-            NightscoutUrlTextBox.Text = Properties.Settings.Default.Url;
-            TokenTextBox.Text = Properties.Settings.Default.Token;
-            MinTargetNumericUpDown.Value = Properties.Settings.Default.MinTarget;
-            MaxTargetNumericUpDown.Value = Properties.Settings.Default.MaxTarget;
-            ShowIobCobCheckBox.Checked = Properties.Settings.Default.ShowIobCob;
-
-            string radioButtonBatteryName = Properties.Settings.Default.ShowBattery ?? CellPhoneRadioButton.Name;
-            RadioButton radioButtonBattery = BatteryPanel.Controls.OfType<RadioButton>().FirstOrDefault(rb => rb.Name == radioButtonBatteryName) ?? CellPhoneRadioButton;
-            radioButtonBattery.Checked = true;
-
-            DataRefreshNumericUpDown.Value = Properties.Settings.Default.DataRefreshInterval;
-            OpacityNumericUpDown.Value = Properties.Settings.Default.Opacity;
-            ProgramSizeNumericUpDown.Value = Properties.Settings.Default.ProgramSize;
-            ForceAlwaysOnTopCheckBox.Checked = Properties.Settings.Default.ForceAlwaysInFront;
-            AccelerateDataFetchCheckBox.Checked = Properties.Settings.Default.SpeedUpDataFetching;
-            WindowsStartupCheckBox.Checked = IsInStartup();
-        }
-
-        //Coming soon
-        private void FillLastReads()
-        {
-            LastReadsFormsPlot.Reset();
-            int[] glucoseValues = new int[nightscoutData.NsDataLastReads.Count];
-            int[] timeDiff = new int[nightscoutData.NsDataLastReads.Count];
-
-            for (int i = 0; i < glucoseValues.Length; i++)
-            {
-                glucoseValues[i] = int.Parse(nightscoutData.NsDataLastReads[i].Sgv);
-                timeDiff[i] = (int)((DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - nightscoutData.NsDataLastReads[i].Date) / 1000 / 60);
-            }
-            Array.Reverse(timeDiff);
-            Array.Reverse(glucoseValues);
-
-            int[] dataX = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
-            int[] dataY = { 50, 200 };
-
-            int glucoseMaxRange = glucoseValues.Max() + 40 > 200 ? glucoseValues.Max() + 40 : 200;
-            int timeMinRange = timeDiff.Min() - 2 >= 0 ? timeDiff.Min() - 2 : 0;
-            MyScatter = LastReadsFormsPlot.Plot.Add.Scatter(timeDiff, glucoseValues);
-            MyScatter.LineWidth = 2;
-            MyScatter.Smooth = true;
-            MyScatter.MarkerSize = 7;
-
-            LastReadsFormsPlot.Plot.Axes.Bottom.Label.Text = "Tempo (em minutos)";
-            LastReadsFormsPlot.Plot.Axes.Left.Label.Text = "Glicemia (em mg/dl)";
-
-            LastReadsFormsPlot.Plot.Axes.SetLimitsX(timeDiff.Max() + 2, timeMinRange);
-            LastReadsFormsPlot.Plot.Axes.SetLimitsY(50, glucoseMaxRange);
-
-            var hl1 = LastReadsFormsPlot.Plot.Add.HorizontalLine((int)Properties.Settings.Default.MinTarget);
-            hl1.LineWidth = 2;
-            hl1.Color = Colors.Green;
-            hl1.LinePattern = LinePattern.DenselyDashed;
-
-            var hl2 = LastReadsFormsPlot.Plot.Add.HorizontalLine((int)Properties.Settings.Default.MaxTarget);
-            hl2.LineWidth = 2;
-            hl2.Color = Colors.Green;
-            hl2.LinePattern = LinePattern.DenselyDashed;
-
-            MyCrosshair = LastReadsFormsPlot.Plot.Add.Crosshair(0, 0);
-            MyCrosshair.IsVisible = false;
-            MyCrosshair.MarkerShape = MarkerShape.OpenCircle;
-            MyCrosshair.MarkerSize = 15;
-
-            LastReadsFormsPlot.Refresh();
-
-            //LastReadsRichTextBox.Text = "";
-            //foreach (NightscoutDataLastReads nsDataLastReads in nightscoutData.NsDataLastReads)
-            //{
-            //    if (int.Parse(nsDataLastReads.Sgv) >= Properties.Settings.Default.MinTarget && int.Parse(nsDataLastReads.Sgv) <= Properties.Settings.Default.MaxTarget)
-            //    {
-            //        LastReadsRichTextBox.SelectionColor = Color.Green;
-            //    }
-            //    else
-            //    {
-            //        LastReadsRichTextBox.SelectionColor = Color.Yellow;
-            //    }
-            //    LastReadsRichTextBox.AppendText($"{nsDataLastReads.Sgv} {nsDataLastReads.Direction}");
-            //    LastReadsRichTextBox.SelectionColor = Color.Red;
-            //    LastReadsRichTextBox.AppendText($"  {nsDataLastReads.Delta}");
-            //    LastReadsRichTextBox.SelectionColor = SystemColors.ButtonFace;
-            //    LastReadsRichTextBox.AppendText($"  ({nsDataLastReads.TimeDiffLastUpdate})\n");
-            //}
-        }
-
-        //Sets the label text according to the system language
-        private void SetTextControl(Control control)
-        {
-            control.Text = resourceManager.GetString(control.Name);
-        }
-
-        //Adjusts the label position according to the control position (ex.: Text Box)
-        private static void AdjustPositionLabel(System.Windows.Forms.Label label, Control control, int offset = 0)
-        {
-            int textWidth = TextRenderer.MeasureText(label.Text, label.Font).Width;
-            label.Left = control.Left - textWidth + offset;
-            label.Width = textWidth;
-        }
-
-        private static void AdjustPositionControl(Control firstControl, Control secondControl, int offset = 0)
-        {
-            secondControl.Left = firstControl.Right + offset;
-            secondControl.Top = firstControl.Top;
-        }
-
-        private async void SaveButton_Click(object sender, EventArgs e)
+        private async void SaveButton_Click(object? sender, EventArgs e)
         {
             this.Enabled = false;
+            SettingsSnapshot values = SnapshotFromForm();
+            var settings = Properties.Settings.Default;
 
-            Properties.Settings.Default.Language = LanguageComboBox.Text;
-            Properties.Settings.Default.Url = NightscoutUrlTextBox.Text;
-            Properties.Settings.Default.Token = TokenTextBox.Text;
-            Properties.Settings.Default.MinTarget = MinTargetNumericUpDown.Value;
-            Properties.Settings.Default.MaxTarget = MaxTargetNumericUpDown.Value;
-            Properties.Settings.Default.ShowIobCob = ShowIobCobCheckBox.Checked;
-            Properties.Settings.Default.ShowBattery = GetRadioButtonBatteryChecked()?.Name;
-            Properties.Settings.Default.DataRefreshInterval = DataRefreshNumericUpDown.Value;
-            Properties.Settings.Default.Opacity = OpacityNumericUpDown.Value;
-            Properties.Settings.Default.ProgramSize = ProgramSizeNumericUpDown.Value;
-            Properties.Settings.Default.ForceAlwaysInFront = ForceAlwaysOnTopCheckBox.Checked;
-            Properties.Settings.Default.SpeedUpDataFetching = AccelerateDataFetchCheckBox.Checked;
+            settings.Language = values.Language;
+            settings.Url = values.Url;
+            settings.Token = values.Token;
+            settings.MinTarget = values.MinTarget;
+            settings.MaxTarget = values.MaxTarget;
+            settings.ShowIobCob = values.ShowIobCob;
+            settings.ShowBattery = values.Battery;
+            settings.BatteryDeviceUri = values.BatteryDeviceUri;
+            settings.DataRefreshInterval = values.RefreshInterval;
+            settings.Opacity = values.Opacity;
+            settings.ProgramSize = values.ProgramSize;
+            settings.ForceAlwaysInFront = values.ForceAlwaysInFront;
+            settings.SpeedUpDataFetching = values.SpeedUpDataFetching;
 
             try
             {
                 MutexManager.Acquire();
-                Properties.Settings.Default.Save();
+                settings.Save();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"{resourceManager.GetString("MessageBoxSaveSettingsErrorMessage")}: {ex.Message}", resourceManager.GetString("MessageBoxTitleError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"{T("MessageBoxSaveSettingsErrorMessage")}: {ex.Message}", T("MessageBoxTitleError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 LogManager.Log($"Error: {ex.GetType()}: {ex.Message}");
             }
             finally
@@ -260,7 +596,7 @@ namespace GlucoseTaskbar
                 MutexManager.Release();
             }
 
-            AddToStartup(WindowsStartupCheckBox.Checked);
+            AddToStartup(values.Startup);
 
             glucoseTaskbar.SetOpacity();
             glucoseTaskbar.SetProgramSize();
@@ -273,159 +609,77 @@ namespace GlucoseTaskbar
             this.Enabled = true;
         }
 
-        private void LanguageComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        private void LanguageComboBox_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            cultureManager.UpdateCulture(LanguageComboBox.Text);
-            InitialSetupTexts();
-            //FillLastReads();
+            if (loadingValues)
+                return;
+            cultureManager.UpdateCulture(languageComboBox.Text);
+            SuspendLayout();
+            ApplyTexts();
+            ResumeLayout(true);
         }
 
         private void SettingsForm_FormClosed(object sender, FormClosedEventArgs e)
         {
-            cultureManager.UpdateCulture(Properties.Settings.Default.Language); //Returning the culture to the value saved in the config (adjusts the culture if the new one is not saved) 
+            cultureManager.UpdateCulture(Properties.Settings.Default.Language); //Returning the culture to the value saved in the config (adjusts the culture if the new one is not saved)
         }
 
         private void SettingsForm_FormClosing(object sender, FormClosingEventArgs e)
         {
-            //Checking if any data has not been saved
-            if (Properties.Settings.Default.Language != LanguageComboBox.Text ||
-                Properties.Settings.Default.Url != NightscoutUrlTextBox.Text ||
-                Properties.Settings.Default.Token != TokenTextBox.Text ||
-                Properties.Settings.Default.MinTarget != MinTargetNumericUpDown.Value ||
-                Properties.Settings.Default.MaxTarget != MaxTargetNumericUpDown.Value ||
-                Properties.Settings.Default.ShowIobCob != ShowIobCobCheckBox.Checked ||
-                Properties.Settings.Default.ShowBattery != GetRadioButtonBatteryChecked()?.Name ||
-                Properties.Settings.Default.DataRefreshInterval != DataRefreshNumericUpDown.Value ||
-                Properties.Settings.Default.Opacity != OpacityNumericUpDown.Value ||
-                Properties.Settings.Default.ProgramSize != ProgramSizeNumericUpDown.Value ||
-                Properties.Settings.Default.ForceAlwaysInFront != ForceAlwaysOnTopCheckBox.Checked ||
-                Properties.Settings.Default.SpeedUpDataFetching != AccelerateDataFetchCheckBox.Checked ||
-                WindowsStartupCheckBox.Checked != IsInStartup())
+            if (SnapshotFromForm() != SnapshotFromSettings())
             {
-                DialogResult result = MessageBox.Show(resourceManager.GetString("MessageBoxDiscardMessage"), resourceManager.GetString("MessageBoxTitleWarning"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                DialogResult result = MessageBox.Show(T("MessageBoxDiscardMessage"), T("MessageBoxTitleWarning"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (result == DialogResult.No)
-                {
                     e.Cancel = true;
-                }
             }
         }
 
-        private RadioButton? GetRadioButtonBatteryChecked()
+        private void SaveLogsButton_Click(object? sender, EventArgs e)
         {
-            IEnumerable<RadioButton> radioButtonsBattery = BatteryPanel.Controls.OfType<RadioButton>();
-            foreach (var radioButton in radioButtonsBattery)
-            {
-                if (radioButton.Checked)
-                {
-                    return radioButton;
-                }
-            };
-            return null;
-        }
-
-        private void ForceAlwaysOnTopCheckBox_CheckedChanged(object sender, EventArgs e)
-        {
-            if (isFormLoaded && ForceAlwaysOnTopCheckBox.Checked)
-            {
-                MessageBox.Show(resourceManager.GetString("MessageBoxForceAlwaysInFrontMessage"), resourceManager.GetString("MessageBoxTitleInformation"), MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-        }
-
-        private void SaveLogsButton_Click(object sender, EventArgs e)
-        {
-            using SaveFileDialog saveFileDialog = new SaveFileDialog();
-            string dateHour = DateTime.Now.ToString("yyyyMMdd_HHmmss");
-            saveFileDialog.FileName = $"log_{dateHour}.txt";
+            using SaveFileDialog saveFileDialog = new();
+            saveFileDialog.FileName = $"log_{DateTime.Now:yyyyMMdd_HHmmss}.txt";
             saveFileDialog.Filter = "Text files (*.txt)|*.txt|All files (*.*)|*.*";
-            if (saveFileDialog.ShowDialog() == DialogResult.OK)
-            {
-                File.WriteAllText(saveFileDialog.FileName, LogsRichTextBox.Text);
-            }
+            if (saveFileDialog.ShowDialog(this) == DialogResult.OK)
+                File.WriteAllText(saveFileDialog.FileName, logsRichTextBox.Text);
         }
 
-        private void ClearLogsButton_Click(object sender, EventArgs e)
+        private void ClearLogsButton_Click(object? sender, EventArgs e)
         {
-            LogsRichTextBox.Clear();
+            logsRichTextBox.Clear();
         }
 
         public static void AddToStartup(bool enable)
         {
             string appName = "Glucose Taskbar";
-            string exePath = Application.ExecutablePath;
-            string value = $"\"{exePath}\"";
+            string value = $"\"{Application.ExecutablePath}\"";
 
             using RegistryKey? rk = Registry.CurrentUser.OpenSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", true);
-            if (rk != null)
-            {
-                if (enable)
-                {
-                    rk.SetValue(appName, value);
-                }
-                else
-                {
-                    rk.DeleteValue(appName, false);
-                }
-            }
+            if (rk == null)
+                return;
+            if (enable)
+                rk.SetValue(appName, value);
+            else
+                rk.DeleteValue(appName, false);
         }
 
         public static bool IsInStartup()
         {
-            string appName = "Glucose Taskbar";
-            string exePath = Application.ExecutablePath;
-
-            using RegistryKey? rk = Registry.CurrentUser.OpenSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", true);
-            if (rk != null)
-            {
-                return rk.GetValue(appName) is string registryValue && registryValue.Equals($"\"{exePath}\"", StringComparison.OrdinalIgnoreCase);
-            }
-
-            return false;
+            using RegistryKey? rk = Registry.CurrentUser.OpenSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", false);
+            return rk?.GetValue("Glucose Taskbar") is string registryValue
+                && registryValue.Equals($"\"{Application.ExecutablePath}\"", StringComparison.OrdinalIgnoreCase);
         }
 
-        private void LastReadsFormsPlot_MouseMove(object sender, MouseEventArgs e)
+        private void DocLinkLabel_LinkClicked(object? sender, LinkLabelLinkClickedEventArgs e)
         {
-            // determine where the mouse is and get the nearest point
-            Pixel mousePixel = new(e.Location.X, e.Location.Y);
-            Coordinates mouseLocation = LastReadsFormsPlot.Plot.GetCoordinates(mousePixel);
-            DataPoint nearest = MyScatter.Data.GetNearest(mouseLocation, LastReadsFormsPlot.Plot.LastRender);
-
-            // place the crosshair over the highlighted point
-            if (nearest.IsReal)
-            {
-                MyCrosshair.IsVisible = true;
-                MyCrosshair.Position = nearest.Coordinates;
-                LastReadsFormsPlot.Refresh();
-                Text = $"Selected Index={nearest.Index}, X={nearest.X:0.##}, Y={nearest.Y:0.##}";
-            }
-
-            // hide the crosshair when no point is selected
-            if (!nearest.IsReal && MyCrosshair.IsVisible)
-            {
-                MyCrosshair.IsVisible = false;
-                LastReadsFormsPlot.Refresh();
-                Text = $"No point selected";
-            }
-        }
-
-        private void DocLinkLabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            string url = "https://github.com/RafaelBomfim128/GlucoseTaskbar";
-
             try
             {
-                Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+                Process.Start(new ProcessStartInfo(DocumentationUrl) { UseShellExecute = true });
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"{resourceManager.GetString("OpenLinkDocError")}: {ex.Message}", resourceManager.GetString("MessageBoxTitleError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"{T("OpenLinkDocError")}: {ex.Message}", T("MessageBoxTitleError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 LogManager.Log($"Error: {ex.GetType()}: {ex.Message}");
             }
-        }
-
-        private void InformationUrlPictureBox_Click(object sender, EventArgs e)
-        {
-            this.informationForm = new InformationForm(resourceManager.GetString("InformationUrlTitle") ?? String.Empty, resourceManager.GetString("InformationUrlDescription") ?? String.Empty, Properties.Resources.information_nightscout_url);
-            informationForm.ShowDialog();
         }
     }
 }

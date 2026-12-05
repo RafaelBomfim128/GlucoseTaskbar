@@ -308,26 +308,26 @@ namespace GlucoseTaskbar
             x += margin;
 
             string battery = Properties.Settings.Default.ShowBattery;
-            if (battery == settingsForm.SensorRadioButton.Name && SensorBatteryPictureBox != null)
+            if (battery == BatteryDisplay.Sensor && SensorBatteryPictureBox != null)
             {
                 SensorBatteryPictureBox.Location = new Point(x, 0);
                 this.Controls.Remove(CellPhoneBatteryPictureBox);
                 this.Controls.Add(SensorBatteryPictureBox);
             }
-            else if (battery == settingsForm.CellPhoneRadioButton.Name && CellPhoneBatteryPictureBox != null)
+            else if (battery == BatteryDisplay.CellPhone && CellPhoneBatteryPictureBox != null)
             {
                 CellPhoneBatteryPictureBox.Location = new Point(x, 0);
                 this.Controls.Remove(SensorBatteryPictureBox);
                 this.Controls.Add(CellPhoneBatteryPictureBox);
             }
-            else if (battery == settingsForm.BothRadioButton.Name && SensorBatteryPictureBox != null && CellPhoneBatteryPictureBox != null)
+            else if (battery == BatteryDisplay.Both && SensorBatteryPictureBox != null && CellPhoneBatteryPictureBox != null)
             {
                 SensorBatteryPictureBox.Location = new Point(x, 0);
                 CellPhoneBatteryPictureBox.Location = new Point(x + SensorBatteryPictureBox.Width, 0);
                 this.Controls.Add(SensorBatteryPictureBox);
                 this.Controls.Add(CellPhoneBatteryPictureBox);
             }
-            else if (battery == settingsForm.NoneRadioButton.Name)
+            else if (battery == BatteryDisplay.None)
             {
                 this.Controls.Remove(SensorBatteryPictureBox);
                 this.Controls.Remove(CellPhoneBatteryPictureBox);

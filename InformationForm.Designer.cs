@@ -50,7 +50,7 @@
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.Manual;
             Text = "Information - Glucose Taskbar";
-            Load += InformationForm_Load;
+
             ResumeLayout(false);
         }
 

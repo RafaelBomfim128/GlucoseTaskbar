@@ -307,10 +307,10 @@
     <value>Information</value>
   </data>
   <data name="IobTip" xml:space="preserve">
-    <value>Insulina ativa</value>
+    <value>Insulin on board</value>
   </data>
   <data name="CobTip" xml:space="preserve">
-    <value>Carboidratos ativos</value>
+    <value>Carbs on board</value>
   </data>
   <data name="ShowIobCobCheckBox" xml:space="preserve">
     <value>Show Insulin and Carbs on board (IOB / COB)?</value>
@@ -323,5 +323,260 @@
   </data>
   <data name="RefreshGlucoseDataInvalidUrl" xml:space="preserve">
     <value>The Nightscout URL is invalid. Check the address in the settings (e.g. https://mynightscout.herokuapp.com).</value>
+  </data>
+  <data name="NavConnection" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="NavDisplay" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="NavNotifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="NavAdvanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="NavLogs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="NavAbout" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="PageConnectionSubtitle" xml:space="preserve">
+    <value>How Glucose Taskbar reaches your Nightscout.</value>
+  </data>
+  <data name="PageDisplaySubtitle" xml:space="preserve">
+    <value>What the widget shows and how it looks on screen.</value>
+  </data>
+  <data name="PageNotificationsSubtitle" xml:space="preserve">
+    <value>Glucose, stale data and battery alerts.</value>
+  </data>
+  <data name="PageAdvancedSubtitle" xml:space="preserve">
+    <value>Data refresh and program behavior.</value>
+  </data>
+  <data name="PageLogsSubtitle" xml:space="preserve">
+    <value>Technical messages, useful when reporting problems.</value>
+  </data>
+  <data name="PageAboutSubtitle" xml:space="preserve">
+    <value>About this program.</value>
+  </data>
+  <data name="CardNightscout" xml:space="preserve">
+    <value>Nightscout</value>
+  </data>
+  <data name="CardGlucose" xml:space="preserve">
+    <value>Glucose</value>
+  </data>
+  <data name="CardWidgetExtras" xml:space="preserve">
+    <value>Extra information</value>
+  </data>
+  <data name="CardAppearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="CardDataFetch" xml:space="preserve">
+    <value>Data fetching</value>
+  </data>
+  <data name="CardBehavior" xml:space="preserve">
+    <value>Behavior</value>
+  </data>
+  <data name="CardAbout" xml:space="preserve">
+    <value>Glucose Taskbar</value>
+  </data>
+  <data name="SettingUrl" xml:space="preserve">
+    <value>Nightscout URL</value>
+  </data>
+  <data name="SettingToken" xml:space="preserve">
+    <value>Token or API Secret</value>
+  </data>
+  <data name="SettingTarget" xml:space="preserve">
+    <value>Target range</value>
+  </data>
+  <data name="SettingTargetTo" xml:space="preserve">
+    <value>to</value>
+  </data>
+  <data name="SettingShowIobCob" xml:space="preserve">
+    <value>Show insulin and carbs on board (IOB/COB)</value>
+  </data>
+  <data name="SettingBattery" xml:space="preserve">
+    <value>Battery shown</value>
+  </data>
+  <data name="SettingPhoneDevice" xml:space="preserve">
+    <value>Phone shown</value>
+  </data>
+  <data name="SettingOpacity" xml:space="preserve">
+    <value>Opacity</value>
+  </data>
+  <data name="SettingProgramSize" xml:space="preserve">
+    <value>Program size</value>
+  </data>
+  <data name="SettingRefreshInterval" xml:space="preserve">
+    <value>Refresh interval</value>
+  </data>
+  <data name="SettingAccelerate" xml:space="preserve">
+    <value>Fetch faster when glucose changes quickly</value>
+  </data>
+  <data name="SettingForceOnTop" xml:space="preserve">
+    <value>Force always on top, including over the taskbar</value>
+  </data>
+  <data name="SettingStartup" xml:space="preserve">
+    <value>Open when Windows starts</value>
+  </data>
+  <data name="SettingLanguage" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="PhoneDeviceAutomatic" xml:space="preserve">
+    <value>Automatic (main phone)</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="AboutVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Shows your Nightscout glucose next to the Windows taskbar.</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Free and open source software, licensed under GPL-3.0.</value>
+  </data>
+  <data name="AboutDocumentation" xml:space="preserve">
+    <value>Documentation and source code on GitHub</value>
+  </data>
+  <data name="NotificationsComingSoonText" xml:space="preserve">
+    <value>Coming soon: high/low glucose, stale data, battery and sensor change alerts.</value>
+  </data>
+  <data name="UrlInfoTitle" xml:space="preserve">
+    <value>What goes in "Nightscout URL"?</value>
+  </data>
+  <data name="UrlInfoShort" xml:space="preserve">
+    <value>Your Nightscout site address, for example: https://mynightscout.fly.dev</value>
+  </data>
+  <data name="UrlInfoText" xml:space="preserve">
+    <value>It is the same address you open in the browser to see your Nightscout, usually starting with "https://". Copy it from the browser address bar, as in the example below.
+
+There is no need to include the token or parts like "/api/...": the token has its own field, right below.</value>
+  </data>
+  <data name="TokenInfoTitle" xml:space="preserve">
+    <value>Token or API Secret</value>
+  </data>
+  <data name="TokenInfoShort" xml:space="preserve">
+    <value>Only needed if your Nightscout requires login to show data.</value>
+  </data>
+  <data name="TokenInfoText" xml:space="preserve">
+    <value>If your Nightscout is protected (it does not show glucose without logging in), enter here an access token with read permission ("readable" role), created in Nightscout's "Admin tools", or your API Secret.
+
+A token is the recommended option: it can only read data and can be deleted at any time. If your Nightscout is open, leave this field empty.
+
+The value is saved only on this computer and is sent only to your Nightscout.</value>
+  </data>
+  <data name="TargetInfoTitle" xml:space="preserve">
+    <value>Target range</value>
+  </data>
+  <data name="TargetInfoShort" xml:space="preserve">
+    <value>Glucose inside this range is shown in green; outside it, in yellow.</value>
+  </data>
+  <data name="TargetInfoText" xml:space="preserve">
+    <value>Set the minimum and maximum values, in mg/dL, of your target range (usually agreed with your doctor).
+
+Readings inside the range are shown in green on the widget; below or above it, in yellow.</value>
+  </data>
+  <data name="IobCobInfoTitle" xml:space="preserve">
+    <value>Insulin and carbs on board (IOB/COB)</value>
+  </data>
+  <data name="IobCobInfoShort" xml:space="preserve">
+    <value>Shows on the widget the insulin (U) and carbs (g) still active, as calculated by Nightscout.</value>
+  </data>
+  <data name="IobCobInfoText" xml:space="preserve">
+    <value>IOB (insulin on board) is the insulin still acting in the body. COB (carbs on board) are the carbs still being absorbed.
+
+The values are calculated by Nightscout from logged treatments (boluses and carbs) or sent by your loop system (AndroidAPS, Loop, Trio etc.). If you do not log insulin or carbs, the values stay at zero.
+
+When the data sent by the loop is older than 15 minutes, it is shown struck through.</value>
+  </data>
+  <data name="BatteryInfoTitle" xml:space="preserve">
+    <value>Battery shown</value>
+  </data>
+  <data name="BatteryInfoShort" xml:space="preserve">
+    <value>Choose which battery the widget shows: phone, transmitter, both or none.</value>
+  </data>
+  <data name="BatteryInfoText" xml:space="preserve">
+    <value>Phone: battery of the phone that sends data to Nightscout (xDrip, AndroidAPS, Juggluco etc.).
+
+Transmitter: battery of an external transmitter such as MiaoMiao or Bubble, for those who still use one. Most current sensors have built-in Bluetooth and no transmitter; in that case, choose "Phone".
+
+When the battery information is older than 15 minutes, the icon is shown as outdated.</value>
+  </data>
+  <data name="PhoneDeviceInfoTitle" xml:space="preserve">
+    <value>Phone shown</value>
+  </data>
+  <data name="PhoneDeviceInfoShort" xml:space="preserve">
+    <value>Which phone to use when more than one sends data to Nightscout.</value>
+  </data>
+  <data name="PhoneDeviceInfoText" xml:space="preserve">
+    <value>If more than one phone sends information to your Nightscout (for example, a main phone and a follower), the battery could keep switching between them.
+
+In Automatic mode, the program finds the main phone (the one that receives the sensor readings first) and always keeps the same one. If you prefer, pick the device from the list, which shows the phones found in the last refresh.
+
+Tip: in the follower phone's app you can also turn off sending the battery to Nightscout.</value>
+  </data>
+  <data name="OpacityInfoTitle" xml:space="preserve">
+    <value>Opacity</value>
+  </data>
+  <data name="OpacityInfoShort" xml:space="preserve">
+    <value>100% makes the widget fully visible; lower values let you see what is behind it.</value>
+  </data>
+  <data name="OpacityInfoText" xml:space="preserve">
+    <value>Controls how visible the widget is. At 100% it is fully opaque; at lower values it becomes translucent, letting you see what is behind it. The minimum is 20%.</value>
+  </data>
+  <data name="ProgramSizeInfoTitle" xml:space="preserve">
+    <value>Program size</value>
+  </data>
+  <data name="ProgramSizeInfoShort" xml:space="preserve">
+    <value>Makes the widget bigger or smaller (1.0 = normal size).</value>
+  </data>
+  <data name="ProgramSizeInfoText" xml:space="preserve">
+    <value>Scale of the glucose widget. 1.0 is the default size; 1.5 makes it 50% bigger and 0.8 makes it 20% smaller. Useful on high resolution screens or for a more discreet widget.</value>
+  </data>
+  <data name="RefreshIntervalInfoTitle" xml:space="preserve">
+    <value>Refresh interval</value>
+  </data>
+  <data name="RefreshIntervalInfoShort" xml:space="preserve">
+    <value>How often, in seconds, the program checks Nightscout.</value>
+  </data>
+  <data name="RefreshIntervalInfoText" xml:space="preserve">
+    <value>Sets how often the program checks Nightscout.
+
+It does not change how often the sensor reads: the sensor and the phone app decide when a new reading reaches Nightscout (usually every 1 or 5 minutes). Lower values show a new reading sooner, using a little more network.</value>
+  </data>
+  <data name="AccelerateInfoTitle" xml:space="preserve">
+    <value>Fetch faster</value>
+  </data>
+  <data name="AccelerateInfoShort" xml:space="preserve">
+    <value>Checks Nightscout every 10 seconds while glucose rises or falls quickly.</value>
+  </data>
+  <data name="AccelerateInfoText" xml:space="preserve">
+    <value>When the arrow shows a fast rise or fall (↑, ⇈, ↓, ⇊), the program checks Nightscout every 10 seconds instead of the configured interval, so you see changes as soon as possible. It goes back to normal when glucose stabilizes.</value>
+  </data>
+  <data name="ForceOnTopInfoTitle" xml:space="preserve">
+    <value>Force always on top</value>
+  </data>
+  <data name="ForceOnTopInfoShort" xml:space="preserve">
+    <value>Keeps the widget above everything, including the taskbar and windowed games.</value>
+  </data>
+  <data name="ForceOnTopInfoText" xml:space="preserve">
+    <value>By default the widget already stays above most windows, but the taskbar and some programs can cover it.
+
+With this option the program keeps enforcing that it stays in front, allowing you to place it over the taskbar and keeping it visible in windowed or borderless fullscreen games. Games in exclusive fullscreen may still cover the widget.</value>
+  </data>
+  <data name="StartupInfoTitle" xml:space="preserve">
+    <value>Open when Windows starts</value>
+  </data>
+  <data name="StartupInfoShort" xml:space="preserve">
+    <value>Opens Glucose Taskbar automatically when you sign in to Windows.</value>
+  </data>
+  <data name="StartupInfoText" xml:space="preserve">
+    <value>When enabled, the program opens by itself when you sign in to Windows, so your glucose shows up without opening it manually.</value>
+  </data>
+  <data name="InformationOkButton" xml:space="preserve">
+    <value>Got it</value>
   </data>
 </root>
