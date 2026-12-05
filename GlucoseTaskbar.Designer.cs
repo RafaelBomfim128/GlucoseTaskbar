@@ -195,7 +195,7 @@
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
-            ClientSize = new Size(130, 40);
+            ClientSize = new Size(110, 40);
             Controls.Add(DeltaLabel);
             Controls.Add(LastUpdateLabel);
             Controls.Add(GlucoseValueLabel);
@@ -213,6 +213,8 @@
             TopMost = true;
             Load += GlucoseTaskbar_LoadAsync;
             LocationChanged += GlucoseTaskbar_LocationChanged;
+            ControlAdded += GlucoseTaskbar_ControlAdded;
+            ControlRemoved += GlucoseTaskbar_ControlRemoved;
             MouseDown += GlucoseTaskbar_MouseDown;
             MenuContextMenuStrip.ResumeLayout(false);
             ResumeLayout(false);

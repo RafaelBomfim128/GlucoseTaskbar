@@ -40,6 +40,7 @@ namespace GlucoseTaskbar
     public partial class SettingsForm : Form
     {
         readonly GlucoseTaskbar glucoseTaskbar;
+        InformationForm informationForm;
         readonly NightscoutData nightscoutData;
         readonly CultureManager cultureManager;
         readonly ResourceManager resourceManager;
@@ -79,6 +80,7 @@ namespace GlucoseTaskbar
             AdjustPositionLabel(TokenLabel, TokenTextBox);
             SetTextControl(TargetGlucoseLabel);
             AdjustPositionLabel(TargetGlucoseLabel, MinTargetNumericUpDown);
+            SetTextControl(ShowIobCobCheckBox);
             SetTextControl(TechnicalSettingsLabel);
             SetTextControl(DataRefreshLabel);
             AdjustPositionLabel(DataRefreshLabel, DataRefreshNumericUpDown);
@@ -125,6 +127,7 @@ namespace GlucoseTaskbar
             TokenTextBox.Text = Properties.Settings.Default.Token;
             MinTargetNumericUpDown.Value = Properties.Settings.Default.MinTarget;
             MaxTargetNumericUpDown.Value = Properties.Settings.Default.MaxTarget;
+            ShowIobCobCheckBox.Checked = Properties.Settings.Default.ShowIobCob;
 
             string radioButtonBatteryName = Properties.Settings.Default.ShowBattery ?? SensorRadioButton.Name;
             RadioButton radioButtonBattery = BatteryPanel.Controls.OfType<RadioButton>().FirstOrDefault(rb => rb.Name == radioButtonBatteryName) ?? SensorRadioButton;
@@ -234,6 +237,7 @@ namespace GlucoseTaskbar
             Properties.Settings.Default.Token = TokenTextBox.Text;
             Properties.Settings.Default.MinTarget = MinTargetNumericUpDown.Value;
             Properties.Settings.Default.MaxTarget = MaxTargetNumericUpDown.Value;
+            Properties.Settings.Default.ShowIobCob = ShowIobCobCheckBox.Checked;
             Properties.Settings.Default.ShowBattery = GetRadioButtonBatteryChecked()?.Name;
             Properties.Settings.Default.DataRefreshInterval = DataRefreshNumericUpDown.Value;
             Properties.Settings.Default.Opacity = OpacityNumericUpDown.Value;
@@ -289,6 +293,7 @@ namespace GlucoseTaskbar
                 Properties.Settings.Default.Token != TokenTextBox.Text ||
                 Properties.Settings.Default.MinTarget != MinTargetNumericUpDown.Value ||
                 Properties.Settings.Default.MaxTarget != MaxTargetNumericUpDown.Value ||
+                Properties.Settings.Default.ShowIobCob != ShowIobCobCheckBox.Checked ||
                 Properties.Settings.Default.ShowBattery != GetRadioButtonBatteryChecked()?.Name ||
                 Properties.Settings.Default.DataRefreshInterval != DataRefreshNumericUpDown.Value ||
                 Properties.Settings.Default.Opacity != OpacityNumericUpDown.Value ||
@@ -415,6 +420,12 @@ namespace GlucoseTaskbar
                 MessageBox.Show($"{resourceManager.GetString("OpenLinkDocError")}: {ex.Message}", resourceManager.GetString("MessageBoxTitleError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 LogManager.Log($"Error: {ex.GetType()}: {ex.Message}");
             }
+        }
+
+        private void InformationUrlPictureBox_Click(object sender, EventArgs e)
+        {
+            this.informationForm = new InformationForm(resourceManager.GetString("InformationUrlTitle") ?? String.Empty, resourceManager.GetString("InformationUrlDescription") ?? String.Empty, Properties.Resources.information_nightscout_url);
+            informationForm.ShowDialog();
         }
     }
 }

@@ -214,5 +214,17 @@ namespace GlucoseTaskbar.Properties {
                 this["IsUpgradeRequired"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool ShowIobCob {
+            get {
+                return ((bool)(this["ShowIobCob"]));
+            }
+            set {
+                this["ShowIobCob"] = value;
+            }
+        }
     }
 }

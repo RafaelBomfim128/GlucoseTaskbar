@@ -306,4 +306,19 @@
   <data name="MessageBoxTitleInformation" xml:space="preserve">
     <value>Informação</value>
   </data>
+  <data name="IobTip" xml:space="preserve">
+    <value>Insulin on board</value>
+  </data>
+  <data name="CobTip" xml:space="preserve">
+    <value>Carbs on board</value>
+  </data>
+  <data name="ShowIobCobCheckBox" xml:space="preserve">
+    <value>Exibir insulina e carboidratos ativos?</value>
+  </data>
+  <data name="InformationUrlTitle" xml:space="preserve">
+    <value>O que devo preencher no campo "URL"?</value>
+  </data>
+  <data name="InformationUrlDescription" xml:space="preserve">
+    <value>O campo "URL" deve ser preenchido com a URL do seu Nightscout, geralmente iniciado em "https://". Veja imagem abaixo como um exemplo de onde conseguir este valor.</value>
+  </data>
 </root>

@@ -59,6 +59,12 @@
             TechnicalSettingsLabel = new Label();
             DataRefreshLabel = new Label();
             MainTabPage = new TabPage();
+            InformationTargetPictureBox = new PictureBox();
+            InformationTokenPictureBox = new PictureBox();
+            InformationUrlPictureBox = new PictureBox();
+            InformationBatteryPictureBox = new PictureBox();
+            InformationIobCobPictureBox = new PictureBox();
+            ShowIobCobCheckBox = new CheckBox();
             BatteryPanel = new Panel();
             NoneRadioButton = new RadioButton();
             BothRadioButton = new RadioButton();
@@ -86,6 +92,11 @@
             ((System.ComponentModel.ISupportInitialize)OpacityNumericUpDown).BeginInit();
             ((System.ComponentModel.ISupportInitialize)DataRefreshNumericUpDown).BeginInit();
             MainTabPage.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)InformationTargetPictureBox).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)InformationTokenPictureBox).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)InformationUrlPictureBox).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)InformationBatteryPictureBox).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)InformationIobCobPictureBox).BeginInit();
             BatteryPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)MaxTargetNumericUpDown).BeginInit();
             ((System.ComponentModel.ISupportInitialize)MinTargetNumericUpDown).BeginInit();
@@ -421,6 +432,12 @@
             // MainTabPage
             // 
             MainTabPage.BackColor = Color.White;
+            MainTabPage.Controls.Add(InformationTargetPictureBox);
+            MainTabPage.Controls.Add(InformationTokenPictureBox);
+            MainTabPage.Controls.Add(InformationUrlPictureBox);
+            MainTabPage.Controls.Add(InformationBatteryPictureBox);
+            MainTabPage.Controls.Add(InformationIobCobPictureBox);
+            MainTabPage.Controls.Add(ShowIobCobCheckBox);
             MainTabPage.Controls.Add(BatteryPanel);
             MainTabPage.Controls.Add(ShowBatteryLabel);
             MainTabPage.Controls.Add(MaxTargetNumericUpDown);
@@ -438,6 +455,72 @@
             MainTabPage.TabIndex = 0;
             MainTabPage.Text = "Main";
             // 
+            // InformationTargetPictureBox
+            // 
+            InformationTargetPictureBox.Cursor = Cursors.Help;
+            InformationTargetPictureBox.Image = Properties.Resources.information;
+            InformationTargetPictureBox.Location = new Point(295, 162);
+            InformationTargetPictureBox.Name = "InformationTargetPictureBox";
+            InformationTargetPictureBox.Size = new Size(16, 16);
+            InformationTargetPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+            InformationTargetPictureBox.TabIndex = 27;
+            InformationTargetPictureBox.TabStop = false;
+            // 
+            // InformationTokenPictureBox
+            // 
+            InformationTokenPictureBox.Cursor = Cursors.Help;
+            InformationTokenPictureBox.Image = Properties.Resources.information;
+            InformationTokenPictureBox.Location = new Point(537, 115);
+            InformationTokenPictureBox.Name = "InformationTokenPictureBox";
+            InformationTokenPictureBox.Size = new Size(16, 16);
+            InformationTokenPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+            InformationTokenPictureBox.TabIndex = 26;
+            InformationTokenPictureBox.TabStop = false;
+            // 
+            // InformationUrlPictureBox
+            // 
+            InformationUrlPictureBox.Cursor = Cursors.Help;
+            InformationUrlPictureBox.Image = Properties.Resources.information;
+            InformationUrlPictureBox.Location = new Point(537, 81);
+            InformationUrlPictureBox.Name = "InformationUrlPictureBox";
+            InformationUrlPictureBox.Size = new Size(16, 16);
+            InformationUrlPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+            InformationUrlPictureBox.TabIndex = 25;
+            InformationUrlPictureBox.TabStop = false;
+            InformationUrlPictureBox.Click += InformationUrlPictureBox_Click;
+            // 
+            // InformationBatteryPictureBox
+            // 
+            InformationBatteryPictureBox.Cursor = Cursors.Help;
+            InformationBatteryPictureBox.Image = Properties.Resources.information;
+            InformationBatteryPictureBox.Location = new Point(381, 255);
+            InformationBatteryPictureBox.Name = "InformationBatteryPictureBox";
+            InformationBatteryPictureBox.Size = new Size(16, 16);
+            InformationBatteryPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+            InformationBatteryPictureBox.TabIndex = 24;
+            InformationBatteryPictureBox.TabStop = false;
+            // 
+            // InformationIobCobPictureBox
+            // 
+            InformationIobCobPictureBox.Cursor = Cursors.Help;
+            InformationIobCobPictureBox.Image = Properties.Resources.information;
+            InformationIobCobPictureBox.Location = new Point(748, 162);
+            InformationIobCobPictureBox.Name = "InformationIobCobPictureBox";
+            InformationIobCobPictureBox.Size = new Size(16, 16);
+            InformationIobCobPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+            InformationIobCobPictureBox.TabIndex = 23;
+            InformationIobCobPictureBox.TabStop = false;
+            // 
+            // ShowIobCobCheckBox
+            // 
+            ShowIobCobCheckBox.AutoSize = true;
+            ShowIobCobCheckBox.Location = new Point(389, 158);
+            ShowIobCobCheckBox.Name = "ShowIobCobCheckBox";
+            ShowIobCobCheckBox.Size = new Size(359, 24);
+            ShowIobCobCheckBox.TabIndex = 22;
+            ShowIobCobCheckBox.Text = "Show Insulin and Carbs on board (IOB / COB)?";
+            ShowIobCobCheckBox.UseVisualStyleBackColor = true;
+            // 
             // BatteryPanel
             // 
             BatteryPanel.BorderStyle = BorderStyle.FixedSingle;
@@ -445,7 +528,7 @@
             BatteryPanel.Controls.Add(BothRadioButton);
             BatteryPanel.Controls.Add(CellPhoneRadioButton);
             BatteryPanel.Controls.Add(SensorRadioButton);
-            BatteryPanel.Location = new Point(175, 206);
+            BatteryPanel.Location = new Point(175, 202);
             BatteryPanel.Name = "BatteryPanel";
             BatteryPanel.Size = new Size(200, 125);
             BatteryPanel.TabIndex = 18;
@@ -486,16 +569,16 @@
             SensorRadioButton.Checked = true;
             SensorRadioButton.Location = new Point(3, 3);
             SensorRadioButton.Name = "SensorRadioButton";
-            SensorRadioButton.Size = new Size(78, 24);
+            SensorRadioButton.Size = new Size(107, 24);
             SensorRadioButton.TabIndex = 15;
             SensorRadioButton.TabStop = true;
-            SensorRadioButton.Text = "Sensor";
+            SensorRadioButton.Text = "Transmitter";
             SensorRadioButton.UseVisualStyleBackColor = true;
             // 
             // ShowBatteryLabel
             // 
             ShowBatteryLabel.AutoSize = true;
-            ShowBatteryLabel.Location = new Point(58, 239);
+            ShowBatteryLabel.Location = new Point(58, 235);
             ShowBatteryLabel.Margin = new Padding(4, 0, 4, 0);
             ShowBatteryLabel.Name = "ShowBatteryLabel";
             ShowBatteryLabel.Size = new Size(110, 20);
@@ -669,6 +752,11 @@
             ((System.ComponentModel.ISupportInitialize)DataRefreshNumericUpDown).EndInit();
             MainTabPage.ResumeLayout(false);
             MainTabPage.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)InformationTargetPictureBox).EndInit();
+            ((System.ComponentModel.ISupportInitialize)InformationTokenPictureBox).EndInit();
+            ((System.ComponentModel.ISupportInitialize)InformationUrlPictureBox).EndInit();
+            ((System.ComponentModel.ISupportInitialize)InformationBatteryPictureBox).EndInit();
+            ((System.ComponentModel.ISupportInitialize)InformationIobCobPictureBox).EndInit();
             BatteryPanel.ResumeLayout(false);
             BatteryPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)MaxTargetNumericUpDown).EndInit();
@@ -729,5 +817,11 @@
         private LinkLabel DocLinkLabel;
         private Label LatestReadsLabel;
         private Label label4;
+        private CheckBox ShowIobCobCheckBox;
+        private PictureBox InformationIobCobPictureBox;
+        private PictureBox InformationTargetPictureBox;
+        private PictureBox InformationTokenPictureBox;
+        private PictureBox InformationUrlPictureBox;
+        private PictureBox InformationBatteryPictureBox;
     }
 }

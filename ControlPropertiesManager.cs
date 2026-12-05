@@ -81,5 +81,101 @@ namespace GlucoseTaskbar
                 }
             }
         }
+
+        /// <summary>
+        /// Finds the visible control with the greatest X position inside the Form.
+        /// </summary>
+        public static Control? FindRightMostVisibleControl(Form form)
+        {
+            Control? rightMostControl = null;
+            int maxX = int.MinValue;
+
+            TraverseControls(form);
+
+            return rightMostControl;
+
+            void TraverseControls(Control parent)
+            {
+                foreach (Control control in parent.Controls)
+                {
+                    //if (!control.Visible)
+                    //    continue;
+
+                    int controlRight = GetControlRightRelativeToForm(form, control);
+
+                    if (controlRight > maxX)
+                    {
+                        maxX = controlRight;
+                        rightMostControl = control;
+                    }
+
+                    if (control.HasChildren)
+                    {
+                        TraverseControls(control);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Returns the control (from the provided list) that is the farthest to the right
+        /// inside the given Form. Only considers visible controls that are actually
+        /// contained in the Form.
+        /// </summary>
+        public static Control? GetRightMostControl(Form mainForm, Control[] controls)
+        {
+            Control? rightMostControl = null;
+            int maxRight = int.MinValue;
+
+            foreach (Control control in controls)
+            {
+                if (control == null)
+                    continue;
+
+                bool isControlContainedInform = false;
+                Control? current = control;
+
+                while (current != null)
+                {
+                    if (current == mainForm)
+                        isControlContainedInform = true;
+
+                    current = current.Parent;
+                }
+
+                if (!isControlContainedInform)
+                    continue;
+
+                int controlRight = GetControlRightRelativeToForm(mainForm, control);
+
+                if (controlRight > maxRight)
+                {
+                    maxRight = controlRight;
+                    rightMostControl = control;
+                }
+            }
+
+            return rightMostControl;
+        }
+
+        public static void AdjustWidthFormSize(Form form, int margin = 0)
+        {
+            Control? rightMostControl = FindRightMostVisibleControl(form);
+            if (rightMostControl != null)
+            {
+                form.Size = new Size(rightMostControl.Right + margin, form.Height);
+            }
+        }
+
+        /// <summary>
+        /// Gets the right edge (X + Width) of a control relative to the Form.
+        /// </summary>
+        private static int GetControlRightRelativeToForm(Form form, Control control)
+        {
+            Point screenPosition = control.PointToScreen(Point.Empty);
+            Point formPosition = form.PointToClient(screenPosition);
+
+            return formPosition.X + control.Width;
+        }
     }
 }

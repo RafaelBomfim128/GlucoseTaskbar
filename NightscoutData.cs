@@ -126,9 +126,27 @@ namespace GlucoseTaskbar
         public Uploader? Min { get; set; }
     }
 
+    internal class Iob
+    {
+        [JsonProperty]
+        public string? Display { get; set; }
+        [JsonProperty]
+        public long? Mills { get; set; }
+    }
+
+    internal class Cob
+    {
+        [JsonProperty]
+        public string? Display { get; set; }
+        [JsonProperty]
+        public long? Mills { get; set; }
+    }
+
     internal class Root
     {
         public Upbat? Upbat { get; set; }
+        public Iob? Iob { get; set; }
+        public Cob? Cob { get; set; }
     }
 
     public class NightscoutDataLastReads
@@ -155,6 +173,8 @@ namespace GlucoseTaskbar
         public bool OldDataGlucose { get; set; } = false;
         public int SensorBattery { get; set; } = -1;
         public int CellPhoneBattery { get; set; } = -1;
+        public string Iob { get; set; } = "N/A";
+        public string Cob { get; set; } = "N/A";
         public bool OldDataBatterySensor { get; set; } = false;
         public bool OldDataBatteryCellPhone { get; set; } = false;
         public bool GlucoseChangingQuickly {  get; set; } = false;
@@ -204,16 +224,17 @@ namespace GlucoseTaskbar
         public async Task<bool> RefreshGlucoseData(bool showError = false)
         {
             HttpClient httpClient = new();
-            string? urlEntries = $"{Properties.Settings.Default.Url}";
             string? token = Properties.Settings.Default.Token;
+            string? urlBase = $"{Properties.Settings.Default.Url}";
+            string? urlEntries = "";
             string? urlProperties = "";
-            if (urlEntries.Trim() != String.Empty)
+            if (urlBase.Trim() != String.Empty)
             {
-                urlEntries = urlEntries.Trim();
-                if (urlEntries.Substring(0, 7) != "http://" && urlEntries.Substring(0, 8) != "https://") urlEntries = $"https://{urlEntries}";
-                if (urlEntries.Substring(urlEntries.Length - 1, 1) != "/") urlEntries += "/";
-                urlProperties = $"{urlEntries}api/v2/properties/upbat,sage";
-                urlEntries += "api/v1/entries.json?find[type]=sgv&count=11";
+                urlBase = urlBase.Trim();
+                if (urlBase.Substring(0, 7) != "http://" && urlBase.Substring(0, 8) != "https://") urlBase = $"https://{urlBase}";
+                if (urlBase.Substring(urlBase.Length - 1, 1) != "/") urlBase += "/";
+                urlEntries = $"{urlBase}api/v1/entries.json?find[type]=sgv&count=11";
+                urlProperties = $"{urlBase}api/v2/properties/upbat,sage,iob,cob";
             }
             if (token.Trim() != String.Empty)
             {
@@ -260,6 +281,8 @@ namespace GlucoseTaskbar
                 this.NsDataLastReads[0].TimeDiffLastUpdate = "N/A";
                 this.CellPhoneBattery = -1;
                 this.SensorBattery = -1;
+                this.Iob = "N/A";
+                this.Cob = "N/A";
 
                 return false;
             }
@@ -277,6 +300,8 @@ namespace GlucoseTaskbar
                 this.NsDataLastReads[0].TimeDiffLastUpdate = "N/A";
                 this.CellPhoneBattery = -1;
                 this.SensorBattery = -1;
+                this.Iob = "N/A";
+                this.Cob = "N/A";
 
                 return false;
             }
@@ -321,57 +346,66 @@ namespace GlucoseTaskbar
                     }
 
                     SetGlucoseChangingQuickly();
-
-
                     Root? root = JsonConvert.DeserializeObject<Root>(responseProperties);
 
                     int latestPhoneBatteryValue = root?.Upbat?.Devices?
                         .SelectMany(d => d.Value?.Statuses ?? Enumerable.Empty<Status>())
                         .Where(s => s?.Uploader?.Type == "PHONE")
-                        .OrderByDescending(s => s?.CreatedAt)
+                        .OrderByDescending(s => s?.Mills)
                         .Select(s => s?.Uploader?.Value)
                         .FirstOrDefault() ?? -1;
 
                     long latestPhoneBatteryCreatedAt = root?.Upbat?.Devices?
                         .SelectMany(d => d.Value?.Statuses ?? Enumerable.Empty<Status>())
                         .Where(s => s?.Uploader?.Type == "PHONE")
-                        .OrderByDescending(s => s?.CreatedAt)
+                        .OrderByDescending(s => s?.Mills)
                         .Select(s => s?.Mills)
                         .FirstOrDefault() ?? -1;
 
                     int latestSensorBatteryValue = root?.Upbat?.Devices?
                         .SelectMany(d => d.Value?.Statuses ?? Enumerable.Empty<Status>())
                         .Where(s => s?.Uploader?.Type == "BRIDGE")
-                        .OrderByDescending(s => s?.CreatedAt)
+                        .OrderByDescending(s => s?.Mills)
                         .Select(s => s?.Uploader?.Value)
                         .FirstOrDefault() ?? -1;
 
                     long latestSensorBatteryCreatedAt = root?.Upbat?.Devices?
                         .SelectMany(d => d.Value?.Statuses ?? Enumerable.Empty<Status>())
                         .Where(s => s?.Uploader?.Type == "BRIDGE")
-                        .OrderByDescending(s => s?.CreatedAt)
+                        .OrderByDescending(s => s?.Mills)
                         .Select(s => s?.Mills)
                         .FirstOrDefault() ?? -1;
 
+                    string latestIobValue = root?.Iob?.Display ?? "N/A";
+                    string latestCobValue = root?.Cob?.Display ?? "N/A";
 
-                    Debug.WriteLine(latestPhoneBatteryValue);
-                    Debug.WriteLine(latestSensorBatteryValue);
                     this.CellPhoneBattery = latestPhoneBatteryValue;
                     this.SensorBattery = latestSensorBatteryValue;
+                    this.Iob = latestIobValue;
+                    this.Cob = latestCobValue;
 
                     long timeDiffCellPhone = (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - latestPhoneBatteryCreatedAt) / 1000 / 60;
                     long timeDiffSensor = (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - latestSensorBatteryCreatedAt) / 1000 / 60;
+
                     this.OldDataBatteryCellPhone = timeDiffCellPhone >= oldDataTime;
                     this.OldDataBatterySensor = timeDiffSensor >= oldDataTime;
                 }
                 else
                 {
                     LogManager.Log("The data list is empty or the JSON was not deserialized correctly in nsFieldsFull.");
+                    this.CellPhoneBattery = -1;
+                    this.SensorBattery = -1;
+                    this.Iob = "N/A";
+                    this.Cob = "N/A";
                 }
             }
             catch (Exception ex)
             {
                 LogManager.Log($"Error: {ex.GetType()}: {ex.Message}");
+                this.CellPhoneBattery = -1;
+                this.SensorBattery = -1;
+                this.Iob = "N/A";
+                this.Cob = "N/A";
             }
 
             return requestSuccess;
