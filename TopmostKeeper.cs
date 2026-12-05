@@ -112,9 +112,10 @@ namespace GlucoseTaskbar
         {
             if (!IsWindowVisible(hwnd))
                 return true;
-            var className = new System.Text.StringBuilder(32);
+            var className = new System.Text.StringBuilder(128);
             GetClassName(hwnd, className, className.Capacity);
-            if (className.ToString() == "tooltips_class32")
+            // WinForms superclasses the native tooltip: "WindowsForms10.tooltips_class32.app..."
+            if (className.ToString().Contains("tooltips_class32", StringComparison.Ordinal))
                 SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER);
             return true;
         }
