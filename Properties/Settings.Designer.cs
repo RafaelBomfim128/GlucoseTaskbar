@@ -85,7 +85,7 @@ namespace GlucoseTaskbar.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("BothRadioButton")]
+        [global::System.Configuration.DefaultSettingValueAttribute("CellPhoneRadioButton")]
         public string ShowBattery {
             get {
                 return ((string)(this["ShowBattery"]));
@@ -224,6 +224,18 @@ namespace GlucoseTaskbar.Properties {
             }
             set {
                 this["ShowIobCob"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string BatteryDeviceUri {
+            get {
+                return ((string)(this["BatteryDeviceUri"]));
+            }
+            set {
+                this["BatteryDeviceUri"] = value;
             }
         }
     }

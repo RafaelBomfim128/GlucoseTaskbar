@@ -255,32 +255,12 @@ namespace GlucoseTaskbar
             FillBattery();
             FillIobCob();
 
-            if (oldData)
-            {
-                GlucoseValueLabel.Font = new System.Drawing.Font(GlucoseValueLabel.Font, GlucoseValueLabel.Font.Style | FontStyle.Strikeout);
-                DeltaLabel.Font = new System.Drawing.Font(DeltaLabel.Font, DeltaLabel.Font.Style | FontStyle.Strikeout);
-                if (IobLabel != null)
-                {
-                    IobLabel.Font = new System.Drawing.Font(IobLabel.Font, IobLabel.Font.Style | FontStyle.Strikeout);
-                }
-
-                if (CobLabel != null)
-                {
-                    CobLabel.Font = new System.Drawing.Font(CobLabel.Font, CobLabel.Font.Style | FontStyle.Strikeout);
-                }
-            }
-            else
-            {
-                GlucoseValueLabel.Font = new System.Drawing.Font(GlucoseValueLabel.Font, GlucoseValueLabel.Font.Style & ~FontStyle.Strikeout);
-                DeltaLabel.Font = new System.Drawing.Font(DeltaLabel.Font, DeltaLabel.Font.Style & ~FontStyle.Strikeout);
-                if (IobLabel != null)
-                {
-                    IobLabel.Font = new System.Drawing.Font(IobLabel.Font, IobLabel.Font.Style & ~FontStyle.Strikeout);
-                }
-                if (CobLabel != null) {
-                    CobLabel.Font = new System.Drawing.Font(CobLabel.Font, CobLabel.Font.Style & ~FontStyle.Strikeout);
-                }
-            }
+            SetStrikeout(GlucoseValueLabel, oldData);
+            SetStrikeout(DeltaLabel, oldData);
+            if (IobLabel != null)
+                SetStrikeout(IobLabel, oldData || nsData.OldDataIob);
+            if (CobLabel != null)
+                SetStrikeout(CobLabel, oldData || nsData.OldDataCob);
 
             if (SensorBatteryPictureBox != null)
                 TipsToolTip.SetToolTip(SensorBatteryPictureBox, resourceManager.GetString("SensorBatteryPictureBoxTip") + $": {nsData.SensorBattery}%");
@@ -289,6 +269,14 @@ namespace GlucoseTaskbar
                 TipsToolTip.SetToolTip(CellPhoneBatteryPictureBox, resourceManager.GetString("CellPhoneBatteryPictureBoxTip") + $": {nsData.CellPhoneBattery}%");
         }
 
+
+        private static void SetStrikeout(Label label, bool strikeout)
+        {
+            if (label.Font.Strikeout == strikeout)
+                return;
+            FontStyle style = strikeout ? label.Font.Style | FontStyle.Strikeout : label.Font.Style & ~FontStyle.Strikeout;
+            label.Font = new System.Drawing.Font(label.Font, style);
+        }
 
         private void FillBattery()
         {
@@ -352,8 +340,8 @@ namespace GlucoseTaskbar
         {
             if (IobLabel == null || CobLabel == null || IobPictureBox == null || CobPictureBox == null)
                 return;
-            IobLabel.Text = $"{nsData.Iob:F2} U";
-            CobLabel.Text = $"{nsData.Cob} g";
+            IobLabel.Text = nsData.Iob is decimal iob ? $"{iob.ToString("0.00", CultureInfo.CurrentCulture)} U" : "— U";
+            CobLabel.Text = nsData.Cob is decimal cob ? $"{cob.ToString("0", CultureInfo.CurrentCulture)} g" : "— g";
             decimal scale = Properties.Settings.Default.ProgramSize;
             int margin = (int)(5 * dpiScale * (float)scale);
 
@@ -372,11 +360,11 @@ namespace GlucoseTaskbar
                 ControlPropertiesManager.GetRightMostControl(this, [.. controlsToCompare])?.Right ?? 0; xPictureBox += margin;
 
             IobPictureBox.Location = new Point(xPictureBox, 0);
-            CobPictureBox.Location = new Point(xPictureBox, 19);
+            CobPictureBox.Location = new Point(xPictureBox, IobPictureBox.Bottom);
 
             int xLabel = IobPictureBox.Right + margin;
             IobLabel.Location = new Point(xLabel, 0);
-            CobLabel.Location = new Point(xLabel, 19);
+            CobLabel.Location = new Point(xLabel, IobPictureBox.Bottom);
 
             bool showIobCob = Properties.Settings.Default.ShowIobCob;
             if (showIobCob)

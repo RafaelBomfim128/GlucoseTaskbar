@@ -321,4 +321,7 @@
   <data name="InformationUrlDescription" xml:space="preserve">
     <value>The "URL" field should be filled with the URL of your Nightscout, usually starting with "https://". See the image below for an example of where to find this value.</value>
   </data>
+  <data name="RefreshGlucoseDataInvalidUrl" xml:space="preserve">
+    <value>The Nightscout URL is invalid. Check the address in the settings (e.g. https://mynightscout.herokuapp.com).</value>
+  </data>
 </root>

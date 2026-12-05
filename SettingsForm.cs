@@ -129,8 +129,8 @@ namespace GlucoseTaskbar
             MaxTargetNumericUpDown.Value = Properties.Settings.Default.MaxTarget;
             ShowIobCobCheckBox.Checked = Properties.Settings.Default.ShowIobCob;
 
-            string radioButtonBatteryName = Properties.Settings.Default.ShowBattery ?? SensorRadioButton.Name;
-            RadioButton radioButtonBattery = BatteryPanel.Controls.OfType<RadioButton>().FirstOrDefault(rb => rb.Name == radioButtonBatteryName) ?? SensorRadioButton;
+            string radioButtonBatteryName = Properties.Settings.Default.ShowBattery ?? CellPhoneRadioButton.Name;
+            RadioButton radioButtonBattery = BatteryPanel.Controls.OfType<RadioButton>().FirstOrDefault(rb => rb.Name == radioButtonBatteryName) ?? CellPhoneRadioButton;
             radioButtonBattery.Checked = true;
 
             DataRefreshNumericUpDown.Value = Properties.Settings.Default.DataRefreshInterval;

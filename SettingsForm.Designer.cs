@@ -557,21 +557,21 @@
             // 
             CellPhoneRadioButton.AutoSize = true;
             CellPhoneRadioButton.Location = new Point(3, 33);
+            CellPhoneRadioButton.Checked = true;
             CellPhoneRadioButton.Name = "CellPhoneRadioButton";
             CellPhoneRadioButton.Size = new Size(102, 24);
             CellPhoneRadioButton.TabIndex = 16;
+            CellPhoneRadioButton.TabStop = true;
             CellPhoneRadioButton.Text = "Cell phone";
             CellPhoneRadioButton.UseVisualStyleBackColor = true;
             // 
             // SensorRadioButton
             // 
             SensorRadioButton.AutoSize = true;
-            SensorRadioButton.Checked = true;
             SensorRadioButton.Location = new Point(3, 3);
             SensorRadioButton.Name = "SensorRadioButton";
             SensorRadioButton.Size = new Size(107, 24);
             SensorRadioButton.TabIndex = 15;
-            SensorRadioButton.TabStop = true;
             SensorRadioButton.Text = "Transmitter";
             SensorRadioButton.UseVisualStyleBackColor = true;
             // 
