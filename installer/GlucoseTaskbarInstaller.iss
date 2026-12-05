@@ -88,3 +88,58 @@ Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChang
 
 [UninstallRun]
 Filename: "{cmd}"; Parameters: "/C ""taskkill /im glucosetaskbar.exe /f /t"""; Flags: runhidden; RunOnceId: "StopGlucoseTaskbar"
+
+[Code]
+const
+  UninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{7C40F2DC-8810-4458-B50F-B2B346F4F232}_is1';
+  RunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
+  RunValue = 'Glucose Taskbar';
+
+var
+  OldAppDir: String;
+
+{ Up to 1.1.0 the installer ran in 32-bit mode: Program Files (x86) and the 32-bit uninstall key.
+  Setup in 64-bit mode doesn't see that install, so it is uninstalled first instead of staying side by side. }
+procedure RemoveOld32BitInstall();
+var
+  Uninstaller: String;
+  ResultCode, Waited: Integer;
+begin
+  if not IsWin64 then
+    Exit;
+  if not RegQueryStringValue(HKLM32, UninstallKey, 'UninstallString', Uninstaller) then
+    Exit;
+  RegQueryStringValue(HKLM32, UninstallKey, 'InstallLocation', OldAppDir);
+  Uninstaller := RemoveQuotes(Uninstaller);
+  if not FileExists(Uninstaller) then
+    Exit;
+  Log('Removing the previous 32-bit install: ' + Uninstaller);
+  if not Exec(Uninstaller, '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+    Log('Could not start the previous uninstaller: ' + SysErrorMessage(ResultCode));
+  { The uninstaller may hand over to a copy of itself, so wait until its entry is gone }
+  Waited := 0;
+  while RegKeyExists(HKLM32, UninstallKey) and (Waited < 20000) do
+  begin
+    Sleep(250);
+    Waited := Waited + 250;
+  end;
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  RemoveOld32BitInstall();
+  Result := '';
+end;
+
+{ The old uninstaller leaves the "start with Windows" value pointing at the removed exe.
+  When the startup task is selected the [Registry] entry replaces it; otherwise it is removed. }
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Value: String;
+begin
+  if (CurStep <> ssPostInstall) or (OldAppDir = '') or WizardIsTaskSelected('startup') then
+    Exit;
+  if RegQueryStringValue(HKCU, RunKey, RunValue, Value)
+    and (Pos(Lowercase(RemoveBackslash(OldAppDir)), Lowercase(Value)) > 0) then
+    RegDeleteValue(HKCU, RunKey, RunValue);
+end;
