@@ -45,6 +45,7 @@ namespace GlucoseTaskbar
         readonly float dpiScale;
         readonly ToolStripMenuItem LatestReadsToolStripMenuItem = new();
         readonly AlertManager alertManager;
+        readonly TopmostKeeper topmostKeeper;
         LatestReadsForm? latestReadsForm;
         long lastLeftClickTicks;
         Point lastLeftClickPosition;
@@ -75,6 +76,9 @@ namespace GlucoseTaskbar
             dpiScale = DeviceDpi / 96f;
             InitializeComponent();
             InitializeOtherComponents();
+            // Paused while the context menu is open, so the widget doesn't cover it
+            topmostKeeper = new TopmostKeeper(this, () => MenuContextMenuStrip.Visible);
+            FormClosed += (_, _) => topmostKeeper.Dispose();
         }
 
         private async void GlucoseTaskbar_LoadAsync(object sender, EventArgs e)
@@ -93,7 +97,7 @@ namespace GlucoseTaskbar
             this.TopLevel = true;
             this.TopMost = true;
             this.BringToFront();
-            SetForceAlwaysInFrontTimer();
+            SetForceAlwaysInFront();
         }
 
         private void SetContextMenuTexts()
@@ -490,9 +494,9 @@ namespace GlucoseTaskbar
             this.Opacity = (double)Properties.Settings.Default.Opacity / 100;
         }
 
-        public void SetForceAlwaysInFrontTimer()
+        public void SetForceAlwaysInFront()
         {
-            ForceAlwaysInFrontTimer.Enabled = Properties.Settings.Default.ForceAlwaysInFront;
+            topmostKeeper.Enabled = Properties.Settings.Default.ForceAlwaysInFront;
         }
 
         //Set the form position. If the position is not defined, set the form above the time and date
@@ -637,11 +641,6 @@ namespace GlucoseTaskbar
         private async void DataFetchTimer_Tick(object sender, EventArgs e)
         {
             await RefreshGlucoseData();
-        }
-
-        private void ForceAlwaysInFrontTimer_Tick(object sender, EventArgs e)
-        {
-            this.BringToFront();
         }
 
         private void SettingsToolStripMenuItem_Click(object sender, EventArgs e)

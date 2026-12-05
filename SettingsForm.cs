@@ -799,7 +799,7 @@ namespace GlucoseTaskbar
             glucoseTaskbar.SetOpacity();
             glucoseTaskbar.SetProgramSize();
             glucoseTaskbar.FixPosition();
-            glucoseTaskbar.SetForceAlwaysInFrontTimer();
+            glucoseTaskbar.SetForceAlwaysInFront();
 
             if (await glucoseTaskbar.RefreshGlucoseData(true))
                 this.Close();

@@ -47,7 +47,6 @@
             RestoreCustomPositionToolStripMenuItem = new ToolStripMenuItem();
             ExitToolStripMenuItem = new ToolStripMenuItem();
             TipsToolTip = new ToolTip(components);
-            ForceAlwaysInFrontTimer = new System.Windows.Forms.Timer(components);
             toolStripMenuItem6 = new ToolStripMenuItem();
             MenuContextMenuStrip.SuspendLayout();
             SuspendLayout();
@@ -179,11 +178,6 @@
             // 
             TipsToolTip.AutomaticDelay = 750;
             // 
-            // ForceAlwaysInFrontTimer
-            // 
-            ForceAlwaysInFrontTimer.Interval = 200;
-            ForceAlwaysInFrontTimer.Tick += ForceAlwaysInFrontTimer_Tick;
-            // 
             // toolStripMenuItem6
             // 
             toolStripMenuItem6.Name = "toolStripMenuItem6";
@@ -231,7 +225,6 @@
         private ContextMenuStrip MenuContextMenuStrip;
         private ToolStripMenuItem SettingsToolStripMenuItem;
         private ToolTip TipsToolTip;
-        private System.Windows.Forms.Timer ForceAlwaysInFrontTimer;
         private ToolStripMenuItem LockPositionToolStripMenuItem;
         private ToolStripMenuItem MoveToToolStripMenuItem;
         private ToolStripMenuItem BottomLeftCornerToolStripMenuItem;
