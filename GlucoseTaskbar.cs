@@ -37,9 +37,9 @@ namespace GlucoseTaskbar
         readonly ControlPropertiesManager controlPropertiesManager;
         BatteryIcon? SensorBatteryIcon;
         BatteryIcon? CellPhoneBatteryIcon;
-        PictureBox? IobPictureBox;
+        IobCobIcon? IobIcon;
         Label? IobLabel;
-        PictureBox? CobPictureBox;
+        IobCobIcon? CobIcon;
         Label? CobLabel;
         Label? SettingsOpenLabel;
         readonly float dpiScale;
@@ -162,16 +162,19 @@ namespace GlucoseTaskbar
 
         private void SetTooltipsTexts()
         {
+            TipsToolTip.SetToolTip(GlucoseValueLabel, resourceManager.GetString("GlucoseValueLabelTip"));
+            TipsToolTip.SetToolTip(DeltaLabel, resourceManager.GetString("DeltaLabelTip"));
+            TipsToolTip.SetToolTip(LastUpdateLabel, resourceManager.GetString("LastUpdateLabelTip"));
             SetBatteryTooltips();
 
-            if (IobPictureBox != null)
-                TipsToolTip.SetToolTip(IobPictureBox, resourceManager.GetString("IobTip"));
+            if (IobIcon != null)
+                TipsToolTip.SetToolTip(IobIcon, resourceManager.GetString("IobTip"));
 
             if (IobLabel != null)
                 TipsToolTip.SetToolTip(IobLabel, resourceManager.GetString("IobTip"));
 
-            if (CobPictureBox != null)
-                TipsToolTip.SetToolTip(CobPictureBox, resourceManager.GetString("CobTip"));
+            if (CobIcon != null)
+                TipsToolTip.SetToolTip(CobIcon, resourceManager.GetString("CobTip"));
 
             if (CobLabel != null)
                 TipsToolTip.SetToolTip(CobLabel, resourceManager.GetString("CobTip"));
@@ -181,15 +184,7 @@ namespace GlucoseTaskbar
         {
             SensorBatteryIcon = new BatteryIcon { Size = new Size((int)(19 * dpiScale), (int)(36 * dpiScale)) };
             CellPhoneBatteryIcon = new BatteryIcon { Size = new Size((int)(19 * dpiScale), (int)(36 * dpiScale)) };
-            IobPictureBox = new PictureBox()
-            {
-                Size = new Size(
-                    (int)(19 * dpiScale),
-                    (int)(19 * dpiScale)
-                ),
-                Image = Properties.Resources.insulin_on_board,
-                SizeMode = PictureBoxSizeMode.Zoom,
-            };
+            IobIcon = new IobCobIcon { Kind = IobCobKind.Insulin, Size = new Size((int)(19 * dpiScale), (int)(19 * dpiScale)) };
             IobLabel = new Label()
             {
                 Text = "0,00 U",
@@ -197,15 +192,7 @@ namespace GlucoseTaskbar
                 ForeColor = Color.White,
                 AutoSize = true
             };
-            CobPictureBox = new PictureBox()
-            {
-                Size = new Size(
-                    (int)(19 * dpiScale),
-                    (int)(19 * dpiScale)
-                ),
-                Image = Properties.Resources.carbs_on_board,
-                SizeMode = PictureBoxSizeMode.StretchImage,
-            };
+            CobIcon = new IobCobIcon { Kind = IobCobKind.Carbs, Size = new Size((int)(19 * dpiScale), (int)(19 * dpiScale)) };
             CobLabel = new Label()
             {
                 Text = "0 g",
@@ -238,18 +225,18 @@ namespace GlucoseTaskbar
             this.Controls.Add(SettingsOpenLabel);
             AttachMouseDownEventToControls(SensorBatteryIcon);
             AttachMouseDownEventToControls(CellPhoneBatteryIcon);
-            AttachMouseDownEventToControls(IobPictureBox);
+            AttachMouseDownEventToControls(IobIcon);
             AttachMouseDownEventToControls(IobLabel);
-            AttachMouseDownEventToControls(CobPictureBox);
+            AttachMouseDownEventToControls(CobIcon);
             AttachMouseDownEventToControls(CobLabel);
             AttachMouseDownEventToControls(SettingsOpenLabel);
             controlPropertiesManager.StoreOriginalProperties(this);
             controlPropertiesManager.StoreOriginalProperties(SettingsOpenLabel);
             controlPropertiesManager.StoreOriginalProperties(SensorBatteryIcon);
             controlPropertiesManager.StoreOriginalProperties(CellPhoneBatteryIcon);
-            controlPropertiesManager.StoreOriginalProperties(IobPictureBox);
+            controlPropertiesManager.StoreOriginalProperties(IobIcon);
             controlPropertiesManager.StoreOriginalProperties(IobLabel);
-            controlPropertiesManager.StoreOriginalProperties(CobPictureBox);
+            controlPropertiesManager.StoreOriginalProperties(CobIcon);
             controlPropertiesManager.StoreOriginalProperties(CobLabel);
             SetProgramSize();
         }
@@ -370,7 +357,7 @@ namespace GlucoseTaskbar
 
         private void FillIobCob()
         {
-            if (IobLabel == null || CobLabel == null || IobPictureBox == null || CobPictureBox == null)
+            if (IobLabel == null || CobLabel == null || IobIcon == null || CobIcon == null)
                 return;
             IobLabel.Text = nsData.Iob is decimal iob ? $"{iob.ToString("0.00", CultureInfo.CurrentCulture)} U" : "— U";
             CobLabel.Text = nsData.Cob is decimal cob ? $"{cob.ToString("0", CultureInfo.CurrentCulture)} g" : "— g";
@@ -391,25 +378,25 @@ namespace GlucoseTaskbar
             int xPictureBox =
                 ControlPropertiesManager.GetRightMostControl(this, [.. controlsToCompare])?.Right ?? 0; xPictureBox += margin;
 
-            IobPictureBox.Location = new Point(xPictureBox, 0);
-            CobPictureBox.Location = new Point(xPictureBox, IobPictureBox.Bottom);
+            IobIcon.Location = new Point(xPictureBox, 0);
+            CobIcon.Location = new Point(xPictureBox, IobIcon.Bottom);
 
-            int xLabel = IobPictureBox.Right + margin;
+            int xLabel = IobIcon.Right + margin;
             IobLabel.Location = new Point(xLabel, 0);
-            CobLabel.Location = new Point(xLabel, IobPictureBox.Bottom);
+            CobLabel.Location = new Point(xLabel, IobIcon.Bottom);
 
             bool showIobCob = Properties.Settings.Default.ShowIobCob;
             if (showIobCob)
             {
-                this.Controls.Add(IobPictureBox);
-                this.Controls.Add(CobPictureBox);
+                this.Controls.Add(IobIcon);
+                this.Controls.Add(CobIcon);
                 this.Controls.Add(IobLabel);
                 this.Controls.Add(CobLabel);
             }
             else
             {
-                this.Controls.Remove(IobPictureBox);
-                this.Controls.Remove(CobPictureBox);
+                this.Controls.Remove(IobIcon);
+                this.Controls.Remove(CobIcon);
                 this.Controls.Remove(IobLabel);
                 this.Controls.Remove(CobLabel);
             }
@@ -477,7 +464,7 @@ namespace GlucoseTaskbar
             }
 
             // Controls that are only added when their setting is on are scaled too, so they are ready when shown
-            foreach (Control? control in new Control?[] { SensorBatteryIcon, CellPhoneBatteryIcon, IobPictureBox, IobLabel, CobPictureBox, CobLabel })
+            foreach (Control? control in new Control?[] { SensorBatteryIcon, CellPhoneBatteryIcon, IobIcon, IobLabel, CobIcon, CobLabel })
             {
                 if (control == null || Controls.Contains(control))
                     continue;

@@ -128,8 +128,9 @@ namespace GlucoseTaskbar.UI
             var toolTip = new ToolTip { OwnerDraw = true, InitialDelay = 300, AutoPopDelay = 20000, ReshowDelay = 100 };
             toolTip.Popup += (_, e) =>
             {
-                Size text = TextRenderer.MeasureText(toolTip.GetToolTip(e.AssociatedControl!), BodySmall, new Size(360, 0), TextFormatFlags.WordBreak);
-                e.ToolTipSize = new Size(text.Width + 20, text.Height + 14);
+                Control control = e.AssociatedControl!;
+                Size text = TextRenderer.MeasureText(toolTip.GetToolTip(control), BodySmall, new Size(Scale(control, 360), 0), TextFormatFlags.WordBreak);
+                e.ToolTipSize = new Size(text.Width + Scale(control, 20), text.Height + Scale(control, 14));
             };
             toolTip.Draw += (_, e) =>
             {
@@ -137,7 +138,7 @@ namespace GlucoseTaskbar.UI
                     e.Graphics.FillRectangle(background, e.Bounds);
                 using (var border = new Pen(Border))
                     e.Graphics.DrawRectangle(border, 0, 0, e.Bounds.Width - 1, e.Bounds.Height - 1);
-                var textBounds = Rectangle.Inflate(e.Bounds, -10, -7);
+                var textBounds = Rectangle.Inflate(e.Bounds, -Scale(e.AssociatedControl!, 10), -Scale(e.AssociatedControl!, 7));
                 TextRenderer.DrawText(e.Graphics, e.ToolTipText, BodySmall, textBounds, Text, TextFormatFlags.WordBreak | TextFormatFlags.Left);
             };
             return toolTip;

@@ -30,9 +30,24 @@ namespace GlucoseTaskbar
         [DllImport("user32.dll", SetLastError = true)]
         private static extern bool SetWindowPos(IntPtr hwnd, IntPtr insertAfter, int x, int y, int cx, int cy, uint flags);
 
+        private delegate bool EnumWindowsProc(IntPtr hwnd, IntPtr lParam);
+
+        [DllImport("user32.dll")]
+        private static extern bool EnumThreadWindows(uint threadId, EnumWindowsProc callback, IntPtr lParam);
+
+        [DllImport("kernel32.dll")]
+        private static extern uint GetCurrentThreadId();
+
+        [DllImport("user32.dll")]
+        private static extern bool IsWindowVisible(IntPtr hwnd);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern int GetClassName(IntPtr hwnd, System.Text.StringBuilder className, int maxCount);
+
         private readonly Form form;
         private readonly Func<bool> paused;
         private readonly WinEventProc callback;
+        private readonly EnumWindowsProc raiseTooltip;
         private readonly System.Windows.Forms.Timer fallbackTimer = new() { Interval = 500 };
         // The shell may raise the taskbar right after the foreground event, so the window is raised again shortly after
         private readonly System.Windows.Forms.Timer followUpTimer = new() { Interval = 150 };
@@ -43,6 +58,7 @@ namespace GlucoseTaskbar
             this.form = form;
             this.paused = paused;
             callback = OnForegroundChanged;
+            raiseTooltip = RaiseIfTooltip;
             fallbackTimer.Tick += (_, _) => Raise();
             followUpTimer.Tick += (_, _) =>
             {
@@ -88,6 +104,19 @@ namespace GlucoseTaskbar
             if (!form.IsHandleCreated || !form.Visible || paused())
                 return;
             SetWindowPos(form.Handle, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER);
+            // A tooltip being shown would otherwise end up behind the widget
+            EnumThreadWindows(GetCurrentThreadId(), raiseTooltip, IntPtr.Zero);
+        }
+
+        private static bool RaiseIfTooltip(IntPtr hwnd, IntPtr lParam)
+        {
+            if (!IsWindowVisible(hwnd))
+                return true;
+            var className = new System.Text.StringBuilder(32);
+            GetClassName(hwnd, className, className.Capacity);
+            if (className.ToString() == "tooltips_class32")
+                SetWindowPos(hwnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOOWNERZORDER);
+            return true;
         }
 
         public void Dispose()
