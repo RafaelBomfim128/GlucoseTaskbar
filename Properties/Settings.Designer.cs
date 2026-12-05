@@ -250,5 +250,245 @@ namespace GlucoseTaskbar.Properties {
                 this["LatestReadsHours"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool AlertUrgentLowEnabled {
+            get {
+                return ((bool)(this["AlertUrgentLowEnabled"]));
+            }
+            set {
+                this["AlertUrgentLowEnabled"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("55")]
+        public int AlertUrgentLowValue {
+            get {
+                return ((int)(this["AlertUrgentLowValue"]));
+            }
+            set {
+                this["AlertUrgentLowValue"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool AlertLowEnabled {
+            get {
+                return ((bool)(this["AlertLowEnabled"]));
+            }
+            set {
+                this["AlertLowEnabled"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("70")]
+        public int AlertLowValue {
+            get {
+                return ((int)(this["AlertLowValue"]));
+            }
+            set {
+                this["AlertLowValue"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool AlertHighEnabled {
+            get {
+                return ((bool)(this["AlertHighEnabled"]));
+            }
+            set {
+                this["AlertHighEnabled"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("250")]
+        public int AlertHighValue {
+            get {
+                return ((int)(this["AlertHighValue"]));
+            }
+            set {
+                this["AlertHighValue"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool AlertNoDataEnabled {
+            get {
+                return ((bool)(this["AlertNoDataEnabled"]));
+            }
+            set {
+                this["AlertNoDataEnabled"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("20")]
+        public int AlertNoDataMinutes {
+            get {
+                return ((int)(this["AlertNoDataMinutes"]));
+            }
+            set {
+                this["AlertNoDataMinutes"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool AlertPhoneBatteryEnabled {
+            get {
+                return ((bool)(this["AlertPhoneBatteryEnabled"]));
+            }
+            set {
+                this["AlertPhoneBatteryEnabled"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("20")]
+        public int AlertPhoneBatteryValue {
+            get {
+                return ((int)(this["AlertPhoneBatteryValue"]));
+            }
+            set {
+                this["AlertPhoneBatteryValue"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool AlertSensorBatteryEnabled {
+            get {
+                return ((bool)(this["AlertSensorBatteryEnabled"]));
+            }
+            set {
+                this["AlertSensorBatteryEnabled"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("20")]
+        public int AlertSensorBatteryValue {
+            get {
+                return ((int)(this["AlertSensorBatteryValue"]));
+            }
+            set {
+                this["AlertSensorBatteryValue"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool AlertSound {
+            get {
+                return ((bool)(this["AlertSound"]));
+            }
+            set {
+                this["AlertSound"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool SensorReminderEnabled {
+            get {
+                return ((bool)(this["SensorReminderEnabled"]));
+            }
+            set {
+                this["SensorReminderEnabled"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("14")]
+        public decimal SensorDurationDays {
+            get {
+                return ((decimal)(this["SensorDurationDays"]));
+            }
+            set {
+                this["SensorDurationDays"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("24")]
+        public int SensorReminderFirstHours {
+            get {
+                return ((int)(this["SensorReminderFirstHours"]));
+            }
+            set {
+                this["SensorReminderFirstHours"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public int SensorReminderSecondHours {
+            get {
+                return ((int)(this["SensorReminderSecondHours"]));
+            }
+            set {
+                this["SensorReminderSecondHours"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SensorManualStartMills {
+            get {
+                return ((string)(this["SensorManualStartMills"]));
+            }
+            set {
+                this["SensorManualStartMills"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SensorManualBaseMills {
+            get {
+                return ((string)(this["SensorManualBaseMills"]));
+            }
+            set {
+                this["SensorManualBaseMills"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string SensorReminderDismissedKey {
+            get {
+                return ((string)(this["SensorReminderDismissedKey"]));
+            }
+            set {
+                this["SensorReminderDismissedKey"] = value;
+            }
+        }
     }
 }

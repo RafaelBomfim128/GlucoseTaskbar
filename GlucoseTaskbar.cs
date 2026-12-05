@@ -44,6 +44,7 @@ namespace GlucoseTaskbar
         Label? SettingsOpenLabel;
         readonly float dpiScale;
         readonly ToolStripMenuItem LatestReadsToolStripMenuItem = new();
+        readonly AlertManager alertManager;
         LatestReadsForm? latestReadsForm;
         long lastLeftClickTicks;
         Point lastLeftClickPosition;
@@ -68,6 +69,7 @@ namespace GlucoseTaskbar
 
             resourceManager = new("GlucoseTaskbar.Resources", typeof(Program).Assembly);
             nsData = new NightscoutData();
+            alertManager = new AlertManager(this, nsData);
             settingsForm = new(this, nsData);
             controlPropertiesManager = new ControlPropertiesManager(this);
             dpiScale = DeviceDpi / 96f;
@@ -559,6 +561,8 @@ namespace GlucoseTaskbar
                 AttachMouseDownEventToControls(childControl);
             }
         }
+
+        internal AlertManager Alerts => alertManager;
 
         private void OpenLatestReadsForm()
         {

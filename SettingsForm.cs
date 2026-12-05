@@ -15,6 +15,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 using System.Diagnostics;
+using System.Globalization;
 using System.Reflection;
 using System.Resources;
 using GlucoseTaskbar.UI;
@@ -34,7 +35,15 @@ namespace GlucoseTaskbar
 
         private sealed record SettingsSnapshot(string Language, string Url, string Token, decimal MinTarget, decimal MaxTarget,
             bool ShowIobCob, string? Battery, string BatteryDeviceUri, decimal RefreshInterval, decimal Opacity,
-            decimal ProgramSize, bool ForceAlwaysInFront, bool SpeedUpDataFetching, bool Startup);
+            decimal ProgramSize, bool ForceAlwaysInFront, bool SpeedUpDataFetching, bool Startup, AlertConfig Alerts, string ManualSensorStart);
+
+        private static readonly (decimal Days, string Name)[] SensorPresets =
+        [
+            (14m, "Libre 2 / Libre 3"),
+            (15m, "Libre 2 Plus / Libre 3 Plus"),
+            (10m, "Dexcom G6"),
+            (10.5m, "Dexcom G7"),
+        ];
 
         readonly GlucoseTaskbar glucoseTaskbar;
         readonly NightscoutData nightscoutData;
@@ -64,6 +73,16 @@ namespace GlucoseTaskbar
         ToggleSwitch forceOnTopToggle = null!;
         ToggleSwitch startupToggle = null!;
         RichTextBox logsRichTextBox = null!;
+        ToggleSwitch urgentLowToggle = null!, lowToggle = null!, highToggle = null!, noDataToggle = null!;
+        ToggleSwitch phoneBatteryToggle = null!, sensorBatteryToggle = null!, soundToggle = null!, sensorReminderToggle = null!;
+        NumberBox urgentLowBox = null!, lowBox = null!, highBox = null!, noDataBox = null!;
+        NumberBox phoneBatteryBox = null!, sensorBatteryBox = null!, sensorDaysBox = null!, firstLeadBox = null!, secondLeadBox = null!;
+        ThemedComboBox sensorPresetComboBox = null!;
+        ThemedTextBox sensorStartTextBox = null!;
+        Label sensorStatusLabel = null!;
+        long? sensorStartTextMs;
+        bool syncingSensorPreset;
+        Panel notificationsPage = null!;
         Label versionLabel = null!;
         bool loadingValues;
 
@@ -77,6 +96,7 @@ namespace GlucoseTaskbar
             BuildLayout();
             Theme.ApplyWindowChrome(this);
             LogManager.LogEvent += LogMessage;
+            Disposed += (_, _) => LogManager.LogEvent -= LogMessage;
         }
 
         private int S(int value) => Theme.Scale(this, value);
@@ -98,6 +118,11 @@ namespace GlucoseTaskbar
             versionLabel.Text = string.Format(T("AboutVersion"), GetVersion());
             batterySegmented.SetItems(BatteryItems());
             RefreshPhoneDevices();
+            long? manualStart = sensorStartTextMs;
+            RefreshSensorPresets();
+            if (manualStart.HasValue)
+                sensorStartTextBox.Text = AlertManager.FormatDate(manualStart.Value);
+            UpdateSensorStatus();
         }
 
         #region Layout
@@ -115,12 +140,12 @@ namespace GlucoseTaskbar
             Controls.Add(BuildFooter());
             Controls.Add(BuildSidebar());
 
-            AddPage("NavConnection", "", "PageConnectionSubtitle", BuildConnectionPage);
-            AddPage("NavDisplay", "", "PageDisplaySubtitle", BuildDisplayPage);
-            AddPage("NavNotifications", "", "PageNotificationsSubtitle", BuildNotificationsPage);
-            AddPage("NavAdvanced", "", "PageAdvancedSubtitle", BuildAdvancedPage);
-            AddPage("NavLogs", "", "PageLogsSubtitle", BuildLogsPage, scrollable: false);
-            AddPage("NavAbout", "", "PageAboutSubtitle", BuildAboutPage);
+            AddPage("NavConnection", "\uE774", "PageConnectionSubtitle", BuildConnectionPage);
+            AddPage("NavDisplay", "\uE7F4", "PageDisplaySubtitle", BuildDisplayPage);
+            AddPage("NavNotifications", "\uEA8F", "PageNotificationsSubtitle", BuildNotificationsPage);
+            AddPage("NavAdvanced", "\uE713", "PageAdvancedSubtitle", BuildAdvancedPage);
+            AddPage("NavLogs", "\uE9D9", "PageLogsSubtitle", BuildLogsPage, scrollable: false);
+            AddPage("NavAbout", "\uE946", "PageAboutSubtitle", BuildAboutPage);
 
             Localize("SettingsForm", t => Text = t);
             ShowPage(navigation[0].Page);
@@ -385,11 +410,163 @@ namespace GlucoseTaskbar
 
         private void BuildNotificationsPage(Panel page)
         {
-            CardPanel card = NewCard(page, "NavNotifications");
-            var text = new Label { Dock = DockStyle.Top, Height = S(48), ForeColor = Theme.TextMuted, TextAlign = ContentAlignment.MiddleLeft };
-            Localize("NotificationsComingSoonText", t => text.Text = t);
-            Stack(card, text);
-            card.FitHeight();
+            notificationsPage = page;
+            CardPanel glucoseCard = NewCard(page, "CardGlucoseAlerts");
+            (urgentLowToggle, urgentLowBox) = AddAlertRow(glucoseCard, "AlertUrgentLow", 40, 70, 1, "mg/dL");
+            (lowToggle, lowBox) = AddAlertRow(glucoseCard, "AlertLow", 55, 120, 1, "mg/dL");
+            (highToggle, highBox) = AddAlertRow(glucoseCard, "AlertHigh", 120, 400, 5, "mg/dL");
+
+            CardPanel deviceCard = NewCard(page, "CardDeviceAlerts");
+            (noDataToggle, noDataBox) = AddAlertRow(deviceCard, "AlertNoData", 10, 120, 5, "min");
+            (phoneBatteryToggle, phoneBatteryBox) = AddAlertRow(deviceCard, "AlertPhoneBattery", 5, 50, 5, "%");
+            (sensorBatteryToggle, sensorBatteryBox) = AddAlertRow(deviceCard, "AlertSensorBattery", 5, 50, 5, "%");
+
+            CardPanel sensorCard = NewCard(page, "CardSensorChange");
+            sensorReminderToggle = new ToggleSwitch();
+            AddRow(sensorCard, "SettingSensorReminder", sensorReminderToggle, "SensorReminder");
+
+            sensorPresetComboBox = new ThemedComboBox { Width = S(250) };
+            sensorPresetComboBox.SelectedIndexChanged += (_, _) =>
+            {
+                if (syncingSensorPreset || sensorPresetComboBox.SelectedItem is not ComboItem { Key.Length: > 0 } item)
+                    return;
+                sensorDaysBox.Value = decimal.Parse(item.Key, CultureInfo.InvariantCulture);
+            };
+            sensorDaysBox = NewNumberBox(1, 30, 0.5m, 1);
+            sensorDaysBox.ValueChanged += (_, _) => { SyncSensorPreset(); UpdateSensorStatus(); };
+            AddRow(sensorCard, "SettingSensorDuration", Inline(sensorPresetComboBox, sensorDaysBox, InlineLabel("DaysLabel")), "SensorDuration");
+
+            firstLeadBox = NewNumberBox(0, 72, 1);
+            secondLeadBox = NewNumberBox(0, 24, 1);
+            AddRow(sensorCard, "SettingSensorLead", Inline(firstLeadBox, InlineLabel("SensorLeadAnd"), secondLeadBox, InlineLabel("SensorLeadHours")), "SensorReminderLead");
+
+            sensorStartTextBox = new ThemedTextBox { Size = new Size(S(190), S(34)) };
+            Localize("SensorStartPlaceholder", t => sensorStartTextBox.Inner.PlaceholderText = t);
+            sensorStartTextBox.Inner.TextChanged += (_, _) => UpdateSensorStatus();
+            var nowButton = new FlatButton { ButtonStyle = FlatButtonStyle.Secondary };
+            Localize("SensorStartNowButton", t => { nowButton.Text = t; nowButton.Size = new Size(TextRenderer.MeasureText(t, Theme.Body).Width + S(28), S(34)); });
+            nowButton.Click += (_, _) => sensorStartTextBox.Text = AlertManager.FormatDate(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+            AddRow(sensorCard, "SettingSensorStart", Inline(sensorStartTextBox, nowButton), "SensorStart");
+
+            sensorStatusLabel = new Label { Dock = DockStyle.Top, Height = S(66), ForeColor = Theme.TextMuted, Font = Theme.BodySmall, Padding = new Padding(0, S(2), 0, S(8)) };
+            Stack(sensorCard, sensorStatusLabel);
+            sensorCard.FitHeight();
+
+            CardPanel optionsCard = NewCard(page, "CardAlertOptions");
+            soundToggle = new ToggleSwitch();
+            AddRow(optionsCard, "SettingAlertSound", soundToggle, "AlertSound");
+            var testButton = new FlatButton { ButtonStyle = FlatButtonStyle.Secondary };
+            Localize("AlertTestButton", t => { testButton.Text = t; testButton.Size = testButton.GetPreferredSize(Size.Empty); });
+            testButton.Click += (_, _) => glucoseTaskbar.Alerts.ShowTest(soundToggle.Checked);
+            AddRow(optionsCard, "SettingAlertTest", testButton, null);
+        }
+
+        private (ToggleSwitch, NumberBox) AddAlertRow(CardPanel card, string key, decimal min, decimal max, decimal increment, string unit)
+        {
+            var toggle = new ToggleSwitch();
+            NumberBox box = NewNumberBox(min, max, increment);
+            Label unitLabel = InlineLabel(text: unit);
+            // Same width for every unit, so the boxes line up across rows
+            unitLabel.Width = Math.Max(unitLabel.Width, TextRenderer.MeasureText("mg/dL", Theme.Body).Width + S(4));
+            FlowLayoutPanel input = Inline(box, unitLabel, toggle);
+            toggle.Margin = new Padding(S(16), (box.Height - toggle.Height) / 2, 0, 0);
+            AddRow(card, $"Setting{key}", input, key);
+            return (toggle, box);
+        }
+
+        private void SyncSensorPreset()
+        {
+            syncingSensorPreset = true;
+            string key = SensorPresets.Any(p => p.Days == sensorDaysBox.Value) ? sensorDaysBox.Value.ToString(CultureInfo.InvariantCulture) : string.Empty;
+            sensorPresetComboBox.SelectedItem = sensorPresetComboBox.Items.Cast<ComboItem>().FirstOrDefault(i => i.Key == key);
+            syncingSensorPreset = false;
+        }
+
+        private void RefreshSensorPresets()
+        {
+            syncingSensorPreset = true;
+            sensorPresetComboBox.Items.Clear();
+            foreach (var (days, name) in SensorPresets)
+                sensorPresetComboBox.Items.Add(new ComboItem(days.ToString(CultureInfo.InvariantCulture),
+                    $"{name} ({string.Format(CultureInfo.CurrentCulture, T("SensorPresetDays"), days)})"));
+            sensorPresetComboBox.Items.Add(new ComboItem(string.Empty, T("SensorPresetCustom")));
+            syncingSensorPreset = false;
+            SyncSensorPreset();
+        }
+
+        private static bool TryParseLocalDate(string text, out long ms)
+        {
+            ms = 0;
+            if (!DateTime.TryParse(text, CultureInfo.CurrentCulture, DateTimeStyles.AssumeLocal | DateTimeStyles.AllowWhiteSpaces, out DateTime date))
+                return false;
+            ms = new DateTimeOffset(date).ToUnixTimeMilliseconds();
+            return true;
+        }
+
+        private void UpdateSensorStatus()
+        {
+            string text = sensorStartTextBox.Text.Trim();
+            bool invalid = text.Length > 0 && !TryParseLocalDate(text, out _);
+            sensorStartTextMs = text.Length > 0 && TryParseLocalDate(text, out long parsed) ? parsed : null;
+
+            var lines = new List<string>();
+            SensorAge? detected = nightscoutData.Sensor;
+            lines.Add(detected == null
+                ? T("SensorStatusNotFound")
+                : string.Format(CultureInfo.CurrentCulture, T("SensorStatusDetected"), AlertManager.FormatDate(detected.StartMills), detected.EventType));
+
+            long? start = sensorStartTextMs ?? detected?.StartMills;
+            if (invalid)
+                lines.Add(string.Format(CultureInfo.CurrentCulture, T("SensorStatusInvalid"), AlertManager.FormatDate(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())));
+            else if (sensorStartTextMs.HasValue)
+                lines.Add(string.Format(CultureInfo.CurrentCulture, T("SensorStatusManual"), AlertManager.FormatDate(sensorStartTextMs.Value)));
+
+            if (start.HasValue && !invalid)
+            {
+                long end = start.Value + (long)(sensorDaysBox.Value * 24 * 3600 * 1000);
+                long remaining = end - DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                lines.Add(remaining > 0
+                    ? string.Format(CultureInfo.CurrentCulture, T("SensorStatusEnd"), AlertManager.FormatDate(end), AlertManager.FormatRemaining(remaining))
+                    : string.Format(CultureInfo.CurrentCulture, T("SensorStatusEnded"), AlertManager.FormatDate(end)));
+            }
+            else if (!start.HasValue)
+                lines.Add(T("SensorStatusNoStart"));
+
+            sensorStatusLabel.ForeColor = invalid ? Theme.Danger : Theme.TextMuted;
+            sensorStatusLabel.Text = string.Join(Environment.NewLine, lines);
+        }
+
+        private AlertConfig AlertConfigFromForm() => new(
+            urgentLowToggle.Checked, (int)urgentLowBox.Value,
+            lowToggle.Checked, (int)lowBox.Value,
+            highToggle.Checked, (int)highBox.Value,
+            noDataToggle.Checked, (int)noDataBox.Value,
+            phoneBatteryToggle.Checked, (int)phoneBatteryBox.Value,
+            sensorBatteryToggle.Checked, (int)sensorBatteryBox.Value,
+            sensorReminderToggle.Checked, sensorDaysBox.Value, (int)firstLeadBox.Value, (int)secondLeadBox.Value,
+            soundToggle.Checked);
+
+        private void LoadAlertValues(AlertConfig c)
+        {
+            (urgentLowToggle.Checked, urgentLowBox.Value) = (c.UrgentLowEnabled, c.UrgentLow);
+            (lowToggle.Checked, lowBox.Value) = (c.LowEnabled, c.Low);
+            (highToggle.Checked, highBox.Value) = (c.HighEnabled, c.High);
+            (noDataToggle.Checked, noDataBox.Value) = (c.NoDataEnabled, c.NoDataMinutes);
+            (phoneBatteryToggle.Checked, phoneBatteryBox.Value) = (c.PhoneBatteryEnabled, c.PhoneBattery);
+            (sensorBatteryToggle.Checked, sensorBatteryBox.Value) = (c.SensorBatteryEnabled, c.SensorBattery);
+            sensorReminderToggle.Checked = c.SensorReminderEnabled;
+            sensorDaysBox.Value = c.SensorDurationDays;
+            firstLeadBox.Value = c.FirstReminderHours;
+            secondLeadBox.Value = c.SecondReminderHours;
+            soundToggle.Checked = c.Sound;
+            sensorStartTextBox.Text = ManualSensorStartText();
+            UpdateSensorStatus();
+        }
+
+        private string ManualSensorStartText()
+        {
+            long? manual = SensorStart.ManualIfActive(nightscoutData.Sensor, Properties.Settings.Default);
+            return manual.HasValue ? AlertManager.FormatDate(manual.Value) : string.Empty;
         }
 
         private void BuildAdvancedPage(Panel page)
@@ -537,6 +714,7 @@ namespace GlucoseTaskbar
             forceOnTopToggle.Checked = settings.ForceAlwaysInFront;
             accelerateToggle.Checked = settings.SpeedUpDataFetching;
             startupToggle.Checked = IsInStartup();
+            LoadAlertValues(AlertConfig.Load(settings));
             if (string.IsNullOrWhiteSpace(settings.Url))
                 ShowPage(navigation[0].Page);
             loadingValues = false;
@@ -546,13 +724,15 @@ namespace GlucoseTaskbar
         {
             var s = Properties.Settings.Default;
             return new(s.Language, s.Url, s.Token, s.MinTarget, s.MaxTarget, s.ShowIobCob, s.ShowBattery, s.BatteryDeviceUri ?? string.Empty,
-                s.DataRefreshInterval, s.Opacity, s.ProgramSize, s.ForceAlwaysInFront, s.SpeedUpDataFetching, IsInStartup());
+                s.DataRefreshInterval, s.Opacity, s.ProgramSize, s.ForceAlwaysInFront, s.SpeedUpDataFetching, IsInStartup(),
+                AlertConfig.Load(s), ManualSensorStartText());
         }
 
         private SettingsSnapshot SnapshotFromForm() =>
             new(languageComboBox.Text, urlTextBox.Text.Trim(), tokenTextBox.Text.Trim(), minTargetBox.Value, maxTargetBox.Value, showIobCobToggle.Checked,
                 batterySegmented.SelectedKey, (phoneDeviceComboBox.SelectedItem as ComboItem)?.Key ?? string.Empty,
-                refreshIntervalBox.Value, opacityBox.Value, programSizeBox.Value, forceOnTopToggle.Checked, accelerateToggle.Checked, startupToggle.Checked);
+                refreshIntervalBox.Value, opacityBox.Value, programSizeBox.Value, forceOnTopToggle.Checked, accelerateToggle.Checked, startupToggle.Checked,
+                AlertConfigFromForm(), sensorStartTextBox.Text.Trim());
 
         public void LogMessage(string message)
         {
@@ -563,9 +743,27 @@ namespace GlucoseTaskbar
 
         private async void SaveButton_Click(object? sender, EventArgs e)
         {
-            this.Enabled = false;
             SettingsSnapshot values = SnapshotFromForm();
             var settings = Properties.Settings.Default;
+            long manualStart = 0;
+            if (values.ManualSensorStart.Length > 0 && !TryParseLocalDate(values.ManualSensorStart, out manualStart))
+            {
+                ShowPage(notificationsPage);
+                MessageBox.Show(string.Format(CultureInfo.CurrentCulture, T("SensorStartInvalidMessage"), AlertManager.FormatDate(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())),
+                    T("MessageBoxTitleWarning"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                sensorStartTextBox.Inner.Focus();
+                return;
+            }
+            this.Enabled = false;
+
+            // Only touch the override when the text changed, so its reference to the Nightscout event is kept
+            if (values.ManualSensorStart != ManualSensorStartText())
+            {
+                bool hasManual = values.ManualSensorStart.Length > 0;
+                settings.SensorManualStartMills = hasManual ? SensorStart.FormatMills(manualStart) : string.Empty;
+                settings.SensorManualBaseMills = hasManual ? SensorStart.FormatMills(nightscoutData.Sensor?.StartMills) : string.Empty;
+            }
+            values.Alerts.Save(settings);
 
             settings.Language = values.Language;
             settings.Url = values.Url;

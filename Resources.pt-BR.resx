@@ -349,7 +349,7 @@
     <value>O que aparece no widget e como ele fica na tela.</value>
   </data>
   <data name="PageNotificationsSubtitle" xml:space="preserve">
-    <value>Alertas de glicemia, de dados atrasados e de bateria.</value>
+    <value>Avisos que aparecem ao lado do widget. Todos vêm desligados: ative os que quiser.</value>
   </data>
   <data name="PageAdvancedSubtitle" xml:space="preserve">
     <value>Atualização dos dados e comportamento do programa.</value>
@@ -440,9 +440,6 @@
   </data>
   <data name="AboutDocumentation" xml:space="preserve">
     <value>Documentação e código-fonte no GitHub</value>
-  </data>
-  <data name="NotificationsComingSoonText" xml:space="preserve">
-    <value>Em breve: alertas de glicemia alta/baixa, dados atrasados, bateria e troca de sensor.</value>
   </data>
   <data name="UrlInfoTitle" xml:space="preserve">
     <value>O que preencher em "URL do Nightscout"?</value>
@@ -608,5 +605,265 @@ Com esta opção, o programa reforça constantemente que deve ficar na frente, p
   </data>
   <data name="LatestReadsStats" xml:space="preserve">
     <value>No alvo: {0}%   ·   Abaixo: {1}%   ·   Acima: {2}%   ·   Média: {3} mg/dL   ·   Mín: {4}   ·   Máx: {5}   ·   {6} leituras</value>
+  </data>
+  <data name="CardGlucoseAlerts" xml:space="preserve">
+    <value>Alertas de glicemia</value>
+  </data>
+  <data name="CardDeviceAlerts" xml:space="preserve">
+    <value>Dados e baterias</value>
+  </data>
+  <data name="CardSensorChange" xml:space="preserve">
+    <value>Troca de sensor</value>
+  </data>
+  <data name="CardAlertOptions" xml:space="preserve">
+    <value>Opções</value>
+  </data>
+  <data name="SettingAlertUrgentLow" xml:space="preserve">
+    <value>Baixa urgente abaixo de</value>
+  </data>
+  <data name="SettingAlertLow" xml:space="preserve">
+    <value>Baixa abaixo de</value>
+  </data>
+  <data name="SettingAlertHigh" xml:space="preserve">
+    <value>Alta acima de</value>
+  </data>
+  <data name="SettingAlertNoData" xml:space="preserve">
+    <value>Sem novas leituras há</value>
+  </data>
+  <data name="SettingAlertPhoneBattery" xml:space="preserve">
+    <value>Bateria do celular abaixo de</value>
+  </data>
+  <data name="SettingAlertSensorBattery" xml:space="preserve">
+    <value>Bateria do transmissor abaixo de</value>
+  </data>
+  <data name="SettingAlertSound" xml:space="preserve">
+    <value>Tocar som nos alertas</value>
+  </data>
+  <data name="SettingAlertTest" xml:space="preserve">
+    <value>Ver como um alerta aparece</value>
+  </data>
+  <data name="SettingSensorReminder" xml:space="preserve">
+    <value>Lembrete de troca de sensor</value>
+  </data>
+  <data name="SettingSensorDuration" xml:space="preserve">
+    <value>Duração do sensor</value>
+  </data>
+  <data name="SettingSensorLead" xml:space="preserve">
+    <value>Avisar antes do fim</value>
+  </data>
+  <data name="SettingSensorStart" xml:space="preserve">
+    <value>Início do sensor</value>
+  </data>
+  <data name="AlertTestButton" xml:space="preserve">
+    <value>Testar</value>
+  </data>
+  <data name="SensorStartNowButton" xml:space="preserve">
+    <value>Agora</value>
+  </data>
+  <data name="SensorStartPlaceholder" xml:space="preserve">
+    <value>Automático (Nightscout)</value>
+  </data>
+  <data name="SensorLeadAnd" xml:space="preserve">
+    <value>h e</value>
+  </data>
+  <data name="SensorLeadHours" xml:space="preserve">
+    <value>h antes</value>
+  </data>
+  <data name="SensorPresetCustom" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="SensorPresetDays" xml:space="preserve">
+    <value>{0} dias</value>
+  </data>
+  <data name="DaysLabel" xml:space="preserve">
+    <value>dias</value>
+  </data>
+  <data name="SensorStatusDetected" xml:space="preserve">
+    <value>Nightscout: sensor iniciado em {0} ({1}).</value>
+  </data>
+  <data name="SensorStatusNotFound" xml:space="preserve">
+    <value>Nightscout: nenhum início de sensor encontrado.</value>
+  </data>
+  <data name="SensorStatusManual" xml:space="preserve">
+    <value>Usando a data informada: {0}.</value>
+  </data>
+  <data name="SensorStatusInvalid" xml:space="preserve">
+    <value>Data inválida. Exemplo: {0}</value>
+  </data>
+  <data name="SensorStatusEnd" xml:space="preserve">
+    <value>Fim previsto: {0} (daqui a {1}).</value>
+  </data>
+  <data name="SensorStatusEnded" xml:space="preserve">
+    <value>Fim previsto: {0} (já passou).</value>
+  </data>
+  <data name="SensorStatusNoStart" xml:space="preserve">
+    <value>Informe quando o sensor foi iniciado para receber o lembrete.</value>
+  </data>
+  <data name="SensorStartInvalidMessage" xml:space="preserve">
+    <value>A data de início do sensor é inválida. Use o formato {0} ou deixe o campo vazio para usar o Nightscout.</value>
+  </data>
+  <data name="AlertSnoozeLabel" xml:space="preserve">
+    <value>Adiar:</value>
+  </data>
+  <data name="AlertDismiss" xml:space="preserve">
+    <value>Dispensar</value>
+  </data>
+  <data name="AlertUrgentLowTitle" xml:space="preserve">
+    <value>Glicemia muito baixa</value>
+  </data>
+  <data name="AlertLowTitle" xml:space="preserve">
+    <value>Glicemia baixa</value>
+  </data>
+  <data name="AlertHighTitle" xml:space="preserve">
+    <value>Glicemia alta</value>
+  </data>
+  <data name="AlertNoDataTitle" xml:space="preserve">
+    <value>Sem leituras recentes</value>
+  </data>
+  <data name="AlertNoDataMessage" xml:space="preserve">
+    <value>Nenhuma leitura nova há {0} min.</value>
+  </data>
+  <data name="AlertNoDataNeverMessage" xml:space="preserve">
+    <value>Nenhuma leitura recebida desde que o programa abriu.</value>
+  </data>
+  <data name="AlertPhoneBatteryTitle" xml:space="preserve">
+    <value>Bateria do celular baixa</value>
+  </data>
+  <data name="AlertSensorBatteryTitle" xml:space="preserve">
+    <value>Bateria do transmissor baixa</value>
+  </data>
+  <data name="AlertBatteryMessage" xml:space="preserve">
+    <value>{0}% restante.</value>
+  </data>
+  <data name="AlertSensorSoonTitle" xml:space="preserve">
+    <value>Troca de sensor chegando</value>
+  </data>
+  <data name="AlertSensorSoonMessage" xml:space="preserve">
+    <value>O sensor termina daqui a {0} ({1}).</value>
+  </data>
+  <data name="AlertSensorExpiredTitle" xml:space="preserve">
+    <value>Sensor expirado</value>
+  </data>
+  <data name="AlertSensorExpiredMessage" xml:space="preserve">
+    <value>O sensor terminou em {0}. Hora de trocar.</value>
+  </data>
+  <data name="AlertTestTitle" xml:space="preserve">
+    <value>Alerta de teste</value>
+  </data>
+  <data name="AlertTestMessage" xml:space="preserve">
+    <value>É assim que os alertas aparecem. Eles não tiram o foco do que você está fazendo.</value>
+  </data>
+  <data name="AlertUrgentLowInfoTitle" xml:space="preserve">
+    <value>Baixa urgente</value>
+  </data>
+  <data name="AlertUrgentLowInfoShort" xml:space="preserve">
+    <value>Alerta com som repetido quando a glicemia fica abaixo deste valor.</value>
+  </data>
+  <data name="AlertUrgentLowInfoText" xml:space="preserve">
+    <value>Mostra um alerta vermelho quando a glicemia fica abaixo deste valor. Se o som estiver ligado, ele se repete a cada 10 segundos.
+
+Este alerta só pode ser adiado por 15 minutos, nunca dispensado: ele volta enquanto a glicemia continuar baixa. Quando ele está ativo, o alerta de baixa comum não aparece.</value>
+  </data>
+  <data name="AlertLowInfoTitle" xml:space="preserve">
+    <value>Baixa</value>
+  </data>
+  <data name="AlertLowInfoShort" xml:space="preserve">
+    <value>Alerta quando a glicemia fica abaixo deste valor.</value>
+  </data>
+  <data name="AlertLowInfoText" xml:space="preserve">
+    <value>Mostra um alerta quando a glicemia fica abaixo deste valor. Você pode adiar (15 min, 30 min ou 1 h) ou dispensar.
+
+Dispensar vale só para este episódio: o alerta volta a funcionar depois que a glicemia sobe 5 mg/dL acima do limite.</value>
+  </data>
+  <data name="AlertHighInfoTitle" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="AlertHighInfoShort" xml:space="preserve">
+    <value>Alerta quando a glicemia fica acima deste valor.</value>
+  </data>
+  <data name="AlertHighInfoText" xml:space="preserve">
+    <value>Mostra um alerta quando a glicemia fica acima deste valor. Você pode adiar ou dispensar.
+
+Dispensar vale só para este episódio: o alerta volta a funcionar depois que a glicemia cai 5 mg/dL abaixo do limite.</value>
+  </data>
+  <data name="AlertNoDataInfoTitle" xml:space="preserve">
+    <value>Sem novas leituras</value>
+  </data>
+  <data name="AlertNoDataInfoShort" xml:space="preserve">
+    <value>Alerta quando o Nightscout fica este tempo sem leituras novas.</value>
+  </data>
+  <data name="AlertNoDataInfoText" xml:space="preserve">
+    <value>Avisa quando a última leitura recebida tem mais que este tempo. Pode indicar sensor desconectado, celular sem internet ou Nightscout fora do ar.</value>
+  </data>
+  <data name="AlertPhoneBatteryInfoTitle" xml:space="preserve">
+    <value>Bateria do celular</value>
+  </data>
+  <data name="AlertPhoneBatteryInfoShort" xml:space="preserve">
+    <value>Alerta quando a bateria do celular fica abaixo deste valor.</value>
+  </data>
+  <data name="AlertPhoneBatteryInfoText" xml:space="preserve">
+    <value>Usa o mesmo celular escolhido em Exibição &gt; Celular exibido. Só funciona se o app do celular (xDrip, AndroidAPS etc.) envia a bateria ao Nightscout.</value>
+  </data>
+  <data name="AlertSensorBatteryInfoTitle" xml:space="preserve">
+    <value>Bateria do transmissor</value>
+  </data>
+  <data name="AlertSensorBatteryInfoShort" xml:space="preserve">
+    <value>Alerta quando a bateria do transmissor fica abaixo deste valor.</value>
+  </data>
+  <data name="AlertSensorBatteryInfoText" xml:space="preserve">
+    <value>Para transmissores como MiaoMiao ou Bubble, quando o app envia a bateria deles ao Nightscout.</value>
+  </data>
+  <data name="AlertSoundInfoTitle" xml:space="preserve">
+    <value>Som dos alertas</value>
+  </data>
+  <data name="AlertSoundInfoShort" xml:space="preserve">
+    <value>Toca um som do Windows quando um alerta aparece.</value>
+  </data>
+  <data name="AlertSoundInfoText" xml:space="preserve">
+    <value>Toca um som do Windows quando um alerta aparece. Na baixa urgente, o som se repete até você adiar o alerta.
+
+O volume é o do Windows: se o computador estiver no mudo, o alerta aparece sem som.</value>
+  </data>
+  <data name="SensorReminderInfoTitle" xml:space="preserve">
+    <value>Lembrete de troca de sensor</value>
+  </data>
+  <data name="SensorReminderInfoShort" xml:space="preserve">
+    <value>Avisa quando o sensor estiver perto do fim.</value>
+  </data>
+  <data name="SensorReminderInfoText" xml:space="preserve">
+    <value>Calcula o fim do sensor a partir do início registrado no Nightscout ("Sensor Start" ou "Sensor Change") e da duração escolhida. Avisa nos momentos que você definir e de novo quando o sensor expirar.
+
+Cada aviso aparece uma vez por sensor. Um sensor novo registrado no Nightscout recomeça os avisos.</value>
+  </data>
+  <data name="SensorDurationInfoTitle" xml:space="preserve">
+    <value>Duração do sensor</value>
+  </data>
+  <data name="SensorDurationInfoShort" xml:space="preserve">
+    <value>Quantos dias o seu sensor dura.</value>
+  </data>
+  <data name="SensorDurationInfoText" xml:space="preserve">
+    <value>Escolha o seu sensor na lista ou digite a duração em dias. Para sensores que não estão na lista, use "Personalizado".</value>
+  </data>
+  <data name="SensorReminderLeadInfoTitle" xml:space="preserve">
+    <value>Quando avisar</value>
+  </data>
+  <data name="SensorReminderLeadInfoShort" xml:space="preserve">
+    <value>Dois avisos antes do fim do sensor. Use 0 para desligar um deles.</value>
+  </data>
+  <data name="SensorReminderLeadInfoText" xml:space="preserve">
+    <value>Por padrão, avisa 24 horas antes do fim (para dar tempo de separar um sensor novo) e 2 horas antes. Use 0 para desligar qualquer um dos dois. O aviso de sensor expirado sempre aparece.</value>
+  </data>
+  <data name="SensorStartInfoTitle" xml:space="preserve">
+    <value>Início do sensor</value>
+  </data>
+  <data name="SensorStartInfoShort" xml:space="preserve">
+    <value>Deixe vazio para usar o Nightscout, ou informe a data se ela estiver errada lá.</value>
+  </data>
+  <data name="SensorStartInfoText" xml:space="preserve">
+    <value>Normalmente fica vazio: o programa usa o início registrado no Nightscout.
+
+Alguns apps registram uma data enganosa. Por exemplo, ao parar e iniciar o sensor de novo no xDrip, ele registra um início com data de 24 horas antes, e a idade do sensor parece ter voltado para 1 dia. Nesses casos, informe aqui quando o sensor foi realmente colocado (ou clique em "Agora" se acabou de colocar).
+
+A data informada vale até o Nightscout registrar outro início de sensor; aí o programa volta a usar o Nightscout.</value>
   </data>
 </root>

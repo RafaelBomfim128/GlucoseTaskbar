@@ -97,6 +97,23 @@ namespace GlucoseTaskbar.UI
                 form.HandleCreated += (_, _) => Apply();
         }
 
+        // Windows 11 draws its own 1px frame around rounded windows
+        public static void SetBorderColor(Form form, Color color)
+        {
+            void Apply()
+            {
+                if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000))
+                    return;
+                int value = ColorTranslator.ToWin32(color);
+                DwmSetWindowAttribute(form.Handle, DWMWA_BORDER_COLOR, ref value, sizeof(int));
+            }
+
+            if (form.IsHandleCreated)
+                Apply();
+            else
+                form.HandleCreated += (_, _) => Apply();
+        }
+
         // Dark scrollbars for scrollable controls (Windows 10 1809+)
         public static void UseDarkScrollbars(Control control)
         {
@@ -134,6 +151,7 @@ namespace GlucoseTaskbar.UI
 
         private const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
         private const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
+        private const int DWMWA_BORDER_COLOR = 34;
         private const int DWMWA_CAPTION_COLOR = 35;
         private const int DWMWCP_ROUND = 2;
 
