@@ -1,0 +1,136 @@
+# Builds the installer on GitHub-hosted runners (required by SignPath Foundation) and creates a draft release.
+# Trigger: push a tag matching the <Version> in GlucoseTaskbar.csproj, e.g. v1.2.0.
+# Signing runs only when the SIGNPATH_API_TOKEN secret exists; until then the installer is unsigned.
+# Setup: docs/release-and-signing.md
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      SIGNING_ENABLED: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (dotnet msbuild GlucoseTaskbar.csproj -getProperty:Version).Trim()
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match <Version>$version</Version> in GlucoseTaskbar.csproj"
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Test
+        run: dotnet test tests/GlucoseTaskbar.Tests -c Release
+
+      - name: Publish
+        shell: pwsh
+        run: ./installer/build.ps1 -Step Publish -Version ${{ steps.version.outputs.version }}
+
+      # Only the project's own binaries are signed; the .NET runtime files are already signed by Microsoft
+      - name: Collect files to sign
+        if: env.SIGNING_ENABLED == 'true'
+        shell: pwsh
+        run: |
+          $stage = New-Item -ItemType Directory bin/to-sign -Force
+          Copy-Item bin/publish/GlucoseTaskbar.exe, bin/publish/GlucoseTaskbar.dll $stage
+          Get-ChildItem bin/publish -Directory | ForEach-Object {
+            $resources = Join-Path $_.FullName 'GlucoseTaskbar.resources.dll'
+            if (Test-Path $resources) {
+              $target = New-Item -ItemType Directory (Join-Path $stage $_.Name) -Force
+              Copy-Item $resources $target
+            }
+          }
+
+      - name: Upload app files to sign
+        if: env.SIGNING_ENABLED == 'true'
+        id: upload-app
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-unsigned
+          path: bin/to-sign
+
+      - name: Sign app files
+        if: env.SIGNING_ENABLED == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: app
+          github-artifact-id: ${{ steps.upload-app.outputs.artifact-id }}
+          wait-for-completion: true
+          # Every release is approved by hand in SignPath
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: bin/signed
+
+      - name: Use signed app files
+        if: env.SIGNING_ENABLED == 'true'
+        shell: pwsh
+        run: Copy-Item bin/signed/* bin/publish -Recurse -Force
+
+      - name: Build installer
+        shell: pwsh
+        run: ./installer/build.ps1 -Step Installer -Version ${{ steps.version.outputs.version }}
+
+      - name: Upload installer to sign
+        if: env.SIGNING_ENABLED == 'true'
+        id: upload-installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: installer-unsigned
+          path: installer/Output/GlucoseTaskbarInstaller-${{ steps.version.outputs.version }}.exe
+
+      - name: Sign installer
+        if: env.SIGNING_ENABLED == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: installer
+          github-artifact-id: ${{ steps.upload-installer.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: installer/Signed
+
+      - name: Pick final installer
+        id: installer
+        shell: pwsh
+        run: |
+          $name = "GlucoseTaskbarInstaller-${{ steps.version.outputs.version }}.exe"
+          $path = if ($env:SIGNING_ENABLED -eq 'true') { "installer/Signed/$name" } else { "installer/Output/$name" }
+          if (-not (Test-Path $path)) { throw "Installer not found: $path" }
+          "path=$path" >> $env:GITHUB_OUTPUT
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: installer
+          path: ${{ steps.installer.outputs.path }}
+
+      - name: Create draft release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME "${{ steps.installer.outputs.path }}" `
+            --draft --verify-tag --generate-notes --title "Glucose Taskbar ${{ steps.version.outputs.version }}"
