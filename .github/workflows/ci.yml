@@ -20,3 +20,7 @@ jobs:
 
       - name: Build and test
         run: dotnet test tests/GlucoseTaskbar.Tests -c Release
+
+      # The Microsoft Store build compiles the packaged-only code (MSIX), which the tests don't cover
+      - name: Build Microsoft Store variant
+        run: dotnet build GlucoseTaskbar.csproj -c Release -p:MsixBuild=true -p:BaseIntermediateOutputPath=obj\msix\

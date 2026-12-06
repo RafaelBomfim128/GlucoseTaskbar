@@ -866,4 +866,19 @@ Alguns apps registram uma data enganosa. Por exemplo, ao parar e iniciar o senso
 
 A data informada vale até o Nightscout registrar outro início de sensor; aí o programa volta a usar o Nightscout.</value>
   </data>
+  <data name="StartupBlockedByUserMessage" xml:space="preserve">
+    <value>O Windows está com a abertura automática do Glucose Taskbar desativada. Para ativá-la, use Configurações &gt; Aplicativos &gt; Inicialização.
+
+Deseja abrir essa tela agora?</value>
+  </data>
+  <data name="StartupBlockedByPolicyMessage" xml:space="preserve">
+    <value>A abertura automática do Glucose Taskbar é controlada por uma política do Windows (administrador) e não pode ser alterada pelo programa.</value>
+  </data>
+  <data name="ClassicInstallFoundMessage" xml:space="preserve">
+    <value>O Glucose Taskbar também está instalado pelo instalador do GitHub. Para não ficarem dois programas abertos, deseja desinstalar aquela versão agora?
+
+Suas configurações já foram copiadas para esta versão. O Windows vai pedir permissão de administrador.
+
+Se escolher Não, esta pergunta não aparece de novo.</value>
+  </data>
 </root>

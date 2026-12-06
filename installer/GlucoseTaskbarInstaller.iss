@@ -58,6 +58,10 @@ SignedUninstaller=yes
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
 
+[CustomMessages]
+english.StoreVersionFound=Glucose Taskbar is also installed from the Microsoft Store. To avoid having two copies open, that version will be uninstalled. Your settings are kept.%n%nUninstall the Microsoft Store version?
+brazilianportuguese.StoreVersionFound=O Glucose Taskbar também está instalado pela Microsoft Store. Para não ficarem dois programas abertos, aquela versão será desinstalada. Suas configurações são mantidas.%n%nDesinstalar a versão da Microsoft Store?
+
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "startup"; Description: "{cm:AutoStartProgram,{#MyAppName}}"; GroupDescription: "{cm:AutoStartProgramGroupDescription}"
@@ -125,9 +129,43 @@ begin
   end;
 end;
 
+#ifdef MsixIdentityName
+function RunPowerShellAsUser(const Command: String): Integer;
+var
+  ResultCode: Integer;
+begin
+  if not ExecAsOriginalUser(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+    '-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "' + Command + '"',
+    '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+    ResultCode := -1;
+  Result := ResultCode;
+end;
+
+{ The Microsoft Store version is installed per user, so it is looked up and removed as the signed-in user,
+  not as the administrator running setup. Removing the package deletes its private data folder, so any
+  settings Windows kept there are copied to the regular folder first, where the app imports them. }
+procedure RemoveStoreVersion();
+begin
+  if RunPowerShellAsUser('if (Get-AppxPackage -Name ''{#MsixIdentityName}'') { exit 1 } else { exit 0 }') <> 1 then
+    Exit;
+  if SuppressibleMsgBox(CustomMessage('StoreVersionFound'), mbConfirmation, MB_YESNO, IDYES) <> IDYES then
+    Exit;
+  Log('Removing the Microsoft Store version');
+  RunPowerShellAsUser(
+    '$p = Get-AppxPackage -Name ''{#MsixIdentityName}''; ' +
+    '$src = Join-Path $env:LOCALAPPDATA (''Packages\'' + $p.PackageFamilyName + ''\LocalCache\Local\GlucoseTaskbar''); ' +
+    'if (Test-Path $src) { $dst = Join-Path $env:LOCALAPPDATA ''GlucoseTaskbar''; ' +
+    'New-Item -ItemType Directory $dst -Force | Out-Null; Copy-Item (Join-Path $src ''*'') $dst -Recurse -Force }; ' +
+    'Remove-AppxPackage -Package $p.PackageFullName');
+end;
+#endif
+
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   RemoveOld32BitInstall();
+#ifdef MsixIdentityName
+  RemoveStoreVersion();
+#endif
   Result := '';
 end;
 
