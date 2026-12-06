@@ -33,7 +33,7 @@ Em breve o programa também estará disponível na Microsoft Store.
 
 ### Aviso do Windows SmartScreen
 
-O projeto está em processo de assinatura digital gratuita pela [SignPath Foundation](https://signpath.org) (veja a [política de assinatura de código](#política-de-assinatura-de-código-code-signing-policy)). Enquanto uma versão não estiver assinada, o Windows pode exibir um aviso ao executar o instalador.
+O instalador do GitHub ainda não tem assinatura digital, então o Windows pode exibir um aviso ao executá-lo. A versão da Microsoft Store, que estará disponível em breve, não mostra esse aviso.
 
 **Apenas se o aviso aparecer**, faça os seguintes passos:
 

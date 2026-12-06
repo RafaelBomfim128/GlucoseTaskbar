@@ -866,4 +866,19 @@ Some apps record a misleading date. For example, stopping and starting the senso
 
 The date you enter is used until Nightscout records another sensor start; then the program goes back to Nightscout.</value>
   </data>
+  <data name="StartupBlockedByUserMessage" xml:space="preserve">
+    <value>Windows has automatic startup turned off for Glucose Taskbar. To turn it on, go to Settings &gt; Apps &gt; Startup.
+
+Do you want to open that page now?</value>
+  </data>
+  <data name="StartupBlockedByPolicyMessage" xml:space="preserve">
+    <value>Automatic startup for Glucose Taskbar is controlled by a Windows policy (administrator) and can&apos;t be changed by the program.</value>
+  </data>
+  <data name="ClassicInstallFoundMessage" xml:space="preserve">
+    <value>Glucose Taskbar is also installed from the GitHub installer. To avoid having two copies open, do you want to uninstall that version now?
+
+Your settings have already been copied to this version. Windows will ask for administrator permission.
+
+If you choose No, this question won&apos;t appear again.</value>
+  </data>
 </root>

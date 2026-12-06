@@ -19,7 +19,6 @@ using System.Globalization;
 using System.Reflection;
 using System.Resources;
 using GlucoseTaskbar.UI;
-using Microsoft.Win32;
 
 namespace GlucoseTaskbar
 {
@@ -713,7 +712,7 @@ namespace GlucoseTaskbar
             programSizeBox.Value = settings.ProgramSize;
             forceOnTopToggle.Checked = settings.ForceAlwaysInFront;
             accelerateToggle.Checked = settings.SpeedUpDataFetching;
-            startupToggle.Checked = IsInStartup();
+            startupToggle.Checked = StartupManager.IsEnabled();
             LoadAlertValues(AlertConfig.Load(settings));
             if (string.IsNullOrWhiteSpace(settings.Url))
                 ShowPage(navigation[0].Page);
@@ -724,7 +723,7 @@ namespace GlucoseTaskbar
         {
             var s = Properties.Settings.Default;
             return new(s.Language, s.Url, s.Token, s.MinTarget, s.MaxTarget, s.ShowIobCob, s.ShowBattery, s.BatteryDeviceUri ?? string.Empty,
-                s.DataRefreshInterval, s.Opacity, s.ProgramSize, s.ForceAlwaysInFront, s.SpeedUpDataFetching, IsInStartup(),
+                s.DataRefreshInterval, s.Opacity, s.ProgramSize, s.ForceAlwaysInFront, s.SpeedUpDataFetching, StartupManager.IsEnabled(),
                 AlertConfig.Load(s), ManualSensorStartText());
         }
 
@@ -794,7 +793,8 @@ namespace GlucoseTaskbar
                 MutexManager.Release();
             }
 
-            AddToStartup(values.Startup);
+            if (values.Startup != StartupManager.IsEnabled())
+                ReportStartupResult(await StartupManager.SetEnabledAsync(values.Startup));
 
             glucoseTaskbar.SetOpacity();
             glucoseTaskbar.SetProgramSize();
@@ -846,25 +846,17 @@ namespace GlucoseTaskbar
             logsRichTextBox.Clear();
         }
 
-        public static void AddToStartup(bool enable)
+        private void ReportStartupResult(StartupResult result)
         {
-            string appName = "Glucose Taskbar";
-            string value = $"\"{Application.ExecutablePath}\"";
-
-            using RegistryKey? rk = Registry.CurrentUser.OpenSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", true);
-            if (rk == null)
-                return;
-            if (enable)
-                rk.SetValue(appName, value);
-            else
-                rk.DeleteValue(appName, false);
-        }
-
-        public static bool IsInStartup()
-        {
-            using RegistryKey? rk = Registry.CurrentUser.OpenSubKey("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", false);
-            return rk?.GetValue("Glucose Taskbar") is string registryValue
-                && registryValue.Equals($"\"{Application.ExecutablePath}\"", StringComparison.OrdinalIgnoreCase);
+            if (result == StartupResult.BlockedByPolicy)
+            {
+                MessageBox.Show(this, T("StartupBlockedByPolicyMessage"), T("MessageBoxTitleWarning"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            else if (result == StartupResult.BlockedByUser
+                && MessageBox.Show(this, T("StartupBlockedByUserMessage"), T("MessageBoxTitleWarning"), MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+            {
+                StartupManager.OpenWindowsStartupSettings();
+            }
         }
 
         private void DocLinkLabel_LinkClicked(object? sender, LinkLabelLinkClickedEventArgs e)

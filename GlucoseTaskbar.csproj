@@ -18,7 +18,15 @@
     <ApplicationIcon>Resources\GlucoseTaskbarIcon.ico</ApplicationIcon>
     <SignAssembly>True</SignAssembly>
     <Copyright>Rafael Assis</Copyright>
-    <DefaultItemExcludes>$(DefaultItemExcludes);tests\**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests\**;installer\**;obj\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <!-- Microsoft Store (MSIX) build: -p:MsixBuild=true. Adds the Windows APIs used by the package's startup task;
+       the regular build stays without them so the installer doesn't carry the extra DLLs. -->
+  <PropertyGroup Condition="'$(MsixBuild)' == 'true'">
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <DefineConstants>$(DefineConstants);MSIX</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>

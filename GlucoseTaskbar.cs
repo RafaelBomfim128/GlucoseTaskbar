@@ -145,6 +145,7 @@ namespace GlucoseTaskbar
             this.TopMost = true;
             this.BringToFront();
             SetForceAlwaysInFront();
+            BeginInvoke(() => ClassicInstall.OfferRemoval(this, key => resourceManager.GetString(key) ?? key));
         }
 
         private void SetContextMenuTexts()

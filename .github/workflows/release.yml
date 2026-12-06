@@ -1,6 +1,7 @@
 # Builds the installer on GitHub-hosted runners (required by SignPath Foundation) and creates a draft release.
 # Trigger: push a tag matching the <Version> in GlucoseTaskbar.csproj, e.g. v1.2.0.
 # Signing runs only when the SIGNPATH_API_TOKEN secret exists; until then the installer is unsigned.
+# The Microsoft Store package (MSIX) is built only when the MSIX_IDENTITY_NAME variable exists.
 # Setup: docs/release-and-signing.md
 name: Release
 
@@ -87,6 +88,9 @@ jobs:
 
       - name: Build installer
         shell: pwsh
+        env:
+          # Lets the installer find and remove the Microsoft Store version
+          MSIX_IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME }}
         run: ./installer/build.ps1 -Step Installer -Version ${{ steps.version.outputs.version }}
 
       - name: Upload installer to sign
@@ -125,6 +129,24 @@ jobs:
         with:
           name: installer
           path: ${{ steps.installer.outputs.path }}
+
+      # Microsoft Store package. The Store signs it, so it stays out of SignPath and out of the public release.
+      # Download it from the run's artifacts and upload it in Partner Center (docs/microsoft-store.md).
+      - name: Build Microsoft Store package
+        if: vars.MSIX_IDENTITY_NAME != ''
+        shell: pwsh
+        env:
+          MSIX_IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME }}
+          MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER }}
+          MSIX_PUBLISHER_DISPLAY_NAME: ${{ vars.MSIX_PUBLISHER_DISPLAY_NAME }}
+        run: ./installer/build.ps1 -Step Msix -Version ${{ steps.version.outputs.version }}
+
+      - name: Upload Microsoft Store package
+        if: vars.MSIX_IDENTITY_NAME != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: msix
+          path: installer/Output/GlucoseTaskbar-${{ steps.version.outputs.version }}-x64.msix
 
       - name: Create draft release
         if: github.ref_type == 'tag'

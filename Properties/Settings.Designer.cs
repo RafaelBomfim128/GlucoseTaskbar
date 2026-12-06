@@ -218,6 +218,18 @@ namespace GlucoseTaskbar.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool SkipClassicInstallCheck {
+            get {
+                return ((bool)(this["SkipClassicInstallCheck"]));
+            }
+            set {
+                this["SkipClassicInstallCheck"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
         public bool ShowIobCob {
             get {
                 return ((bool)(this["ShowIobCob"]));

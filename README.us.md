@@ -33,7 +33,7 @@ The program will also be available on the Microsoft Store soon.
 
 ### Windows SmartScreen Warning
 
-The project is applying for free code signing from the [SignPath Foundation](https://signpath.org) (see the [code signing policy](#code-signing-policy)). While a version is not signed, Windows may show a warning when running the installer.
+The GitHub installer is not digitally signed yet, so Windows may show a warning when you run it. The Microsoft Store version, coming soon, does not show this warning.
 
 **Only if the warning appears**, follow these steps:
 
