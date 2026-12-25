@@ -13,7 +13,7 @@ O instalador do GitHub (Inno Setup) continua existindo. Os dois são gerados a p
 
 ## Pré-requisitos
 
-- **Conta individual** no [Partner Center](https://partner.microsoft.com/dashboard). Confira na criação se há taxa no seu país.
+- **Conta individual** de desenvolvedor, gratuita. Cadastre-se por https://storedeveloper.microsoft.com com uma conta Microsoft pessoal; entrar direto pelo Partner Center leva ao fluxo antigo. Depois, tudo é feito no [Partner Center](https://partner.microsoft.com/dashboard).
 - **Política de privacidade** pública: [privacy.md](privacy.md), pela URL
   `https://github.com/RafaelBomfim128/GlucoseTaskbar/blob/main/docs/privacy.md`
 
@@ -24,7 +24,7 @@ O instalador do GitHub (Inno Setup) continua existindo. Os dois são gerados a p
    - `Package/Identity/Name` (ex.: `12345RafaelAssis.GlucoseTaskbar`)
    - `Package/Identity/Publisher` (ex.: `CN=XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX`)
    - `Package/Properties/PublisherDisplayName`
-3. No GitHub, em *Settings > Secrets and variables > Actions > Variables*, crie:
+3. No GitHub, em *Settings > Secrets and variables > Actions*, aba **Variables** (não *Secrets*, que o workflow não lê), crie:
    - `MSIX_IDENTITY_NAME`
    - `MSIX_PUBLISHER`
    - `MSIX_PUBLISHER_DISPLAY_NAME`
@@ -73,16 +73,15 @@ Gere uma versão nova (tag `v*`), baixe o artefato **msix** e crie uma nova subm
 
 ### Capturas de tela
 
-Use as imagens de [images/](images/) (todas geradas com dados fictícios):
+Use as imagens de [images/store/](images/store/), nesta ordem. Têm 1366×768, o mínimo da Store para desktop, e só dados fictícios.
 
 | pt-BR | en-US |
 |---|---|
-| `settings-display-pt.png` | `settings-display-en.png` |
-| `settings-notifications-pt.png` | `settings-notifications-en.png` |
-| `latest-readings-pt.png` | `latest-readings-en.png` |
-| `alert-pt.png` | `alert-en.png` |
-
-A Store pede no mínimo 1366×768 ou maior para capturas de desktop. Se recusar o tamanho, centralize a imagem sobre um fundo escuro com essa dimensão.
+| `store-1-widget-pt.png` | `store-1-widget-en.png` |
+| `store-2-latest-readings-pt.png` | `store-2-latest-readings-en.png` |
+| `store-3-alert-pt.png` | `store-3-alert-en.png` |
+| `store-4-notifications-pt.png` | `store-4-notifications-en.png` |
+| `store-5-display-pt.png` | `store-5-display-en.png` |
 
 ## Textos da listagem: português (Brasil)
 
@@ -113,8 +112,8 @@ Aviso: o Glucose Taskbar não é um dispositivo médico e não substitui o seu m
 
 **Palavras-chave:** glicemia, diabetes, Nightscout, xDrip, AndroidAPS, CGM, Libre
 
-**Novidades desta versão:**
-Novas configurações com tema escuro, janela de últimas leituras com gráfico, alertas de glicemia, dados atrasados, bateria e troca de sensor, suporte melhor ao AndroidAPS e instalador que já inclui o .NET.
+**Novidades desta versão** (deixe em branco na primeira submissão)**:**
+Novas configurações com tema escuro, janela de últimas leituras com gráfico, alertas de glicemia, dados atrasados, bateria e troca de sensor, e suporte melhor ao AndroidAPS.
 
 ## Store listing text: English (United States)
 
@@ -145,8 +144,8 @@ Disclaimer: Glucose Taskbar is not a medical device and does not replace your me
 
 **Keywords:** glucose, diabetes, Nightscout, xDrip, AndroidAPS, CGM, Libre
 
-**What's new in this version:**
-Redesigned dark settings, latest readings window with a chart, alerts for glucose, stale data, battery and sensor change, better AndroidAPS support, and an installer that already includes .NET.
+**What's new in this version** (leave blank in the first submission)**:**
+Redesigned dark settings, latest readings window with a chart, alerts for glucose, stale data, battery and sensor change, and better AndroidAPS support.
 
 ## Depois (opcional)
 
