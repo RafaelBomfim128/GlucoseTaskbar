@@ -141,3 +141,7 @@ _ReSharper.*
 !/packages/*/lib/*.dll
 !/packages/*/lib/*/*.dll
 installer/.tools
+
+# Local notes and helpers for Claude Code (private, never commit)
+CLAUDE.local.md
+.local/
