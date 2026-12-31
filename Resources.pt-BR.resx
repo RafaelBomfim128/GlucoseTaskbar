@@ -562,7 +562,9 @@ Isso não muda a frequência de leitura do sensor: o sensor e o app do celular �
   <data name="ForceOnTopInfoText" xml:space="preserve">
     <value>Por padrão, o widget já fica por cima da maioria das janelas, mas a barra de tarefas e alguns programas podem cobri-lo.
 
-Com esta opção, o programa reforça constantemente que deve ficar na frente, permitindo colocá-lo em cima da barra de tarefas e mantendo-o visível em jogos no modo janela ou tela cheia sem bordas. Jogos em tela cheia exclusiva ainda podem cobrir o widget.</value>
+Com esta opção, o programa reforça constantemente que deve ficar na frente, permitindo colocá-lo em cima da barra de tarefas e mantendo-o visível em jogos no modo janela ou tela cheia sem bordas. Jogos em tela cheia exclusiva ainda podem cobrir o widget.
+
+Enquanto você usa um jogo ou outro programa em tela cheia, o widget não responde ao mouse: os cliques passam por ele e chegam ao jogo.</value>
   </data>
   <data name="StartupInfoTitle" xml:space="preserve">
     <value>Abrir ao iniciar o Windows</value>

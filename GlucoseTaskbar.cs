@@ -49,6 +49,8 @@ namespace GlucoseTaskbar
         LatestReadsForm? latestReadsForm;
         long lastLeftClickTicks;
         Point lastLeftClickPosition;
+        readonly System.Windows.Forms.Timer clickThroughTimer = new() { Interval = 500 };
+        bool clickThrough;
 
         //Importing native Windows functions to allow draggin the Form
         private const int WM_NCLBUTTONDOWN = 0xA1;
@@ -61,8 +63,9 @@ namespace GlucoseTaskbar
 
         private const int WS_EX_TOOLWINDOW = 0x00000080;
         private const int WS_EX_NOACTIVATE = 0x08000000;
-        private const int WS_CAPTION = 0x00C00000;
-        private const int GWL_STYLE = -16;
+        private const int WS_EX_LAYERED = 0x00080000;
+        private const int WS_EX_TRANSPARENT = 0x00000020;
+        private const uint LWA_ALPHA = 0x2;
 
         [DllImport("user32.dll")]
         private static extern IntPtr GetForegroundWindow();
@@ -77,16 +80,7 @@ namespace GlucoseTaskbar
         private static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint processId);
 
         [DllImport("user32.dll")]
-        private static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
-
-        [DllImport("user32.dll")]
-        private static extern int GetWindowLong(IntPtr hwnd, int index);
-
-        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
-        private static extern int GetClassName(IntPtr hwnd, System.Text.StringBuilder className, int maxCount);
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct RECT { public int Left, Top, Right, Bottom; }
+        private static extern bool SetLayeredWindowAttributes(IntPtr hwnd, uint colorKey, byte alpha, uint flags);
 
         // Tool window: kept out of Alt+Tab. No-activate: clicking or dragging the widget doesn't take focus from a game.
         protected override CreateParams CreateParams
@@ -95,6 +89,9 @@ namespace GlucoseTaskbar
             {
                 CreateParams cp = base.CreateParams;
                 cp.ExStyle |= WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
+                // Both are needed for the clicks to reach a window of another process
+                if (clickThrough)
+                    cp.ExStyle |= WS_EX_LAYERED | WS_EX_TRANSPARENT;
                 return cp;
             }
         }
@@ -125,7 +122,13 @@ namespace GlucoseTaskbar
             InitializeOtherComponents();
             // Paused while the context menu is open, so the widget doesn't cover it
             topmostKeeper = new TopmostKeeper(this, () => MenuContextMenuStrip.Visible);
-            FormClosed += (_, _) => topmostKeeper.Dispose();
+            clickThroughTimer.Tick += (_, _) => UpdateClickThrough();
+            clickThroughTimer.Start();
+            FormClosed += (_, _) =>
+            {
+                topmostKeeper.Dispose();
+                clickThroughTimer.Dispose();
+            };
         }
 
         private async void GlucoseTaskbar_LoadAsync(object sender, EventArgs e)
@@ -217,7 +220,7 @@ namespace GlucoseTaskbar
             MenuContextMenuStrip.Closed += MenuContextMenuStrip_Closed;
             // Tooltips also show while another app is active, except over a full-screen app
             TipsToolTip.ShowAlways = true;
-            TipsToolTip.Popup += (_, e) => e.Cancel = IsOtherAppFullScreen();
+            TipsToolTip.Popup += (_, e) => e.Cancel = FullScreenApp.IsUnder(Bounds);
             LatestReadsToolStripMenuItem.Click += (_, _) => OpenLatestReadsForm();
             MenuContextMenuStrip.Items.Insert(0, LatestReadsToolStripMenuItem);
             SetTooltipsTexts();
@@ -597,8 +600,28 @@ namespace GlucoseTaskbar
             return isDouble;
         }
 
+        // While a full-screen app is in use under the widget (a game, a video), the mouse goes through the widget
+        // and reaches that app, so an accidental click doesn't open a window, open the menu or move the widget
+        private bool UpdateClickThrough()
+        {
+            bool value = FullScreenApp.IsUnder(Bounds);
+            if (value != clickThrough)
+            {
+                clickThrough = value;
+                UpdateStyles();
+                // At 100% opacity WinForms doesn't set the attributes, and a layered window without them isn't drawn
+                if (value && Opacity >= 1)
+                    SetLayeredWindowAttributes(Handle, 0, byte.MaxValue, LWA_ALPHA);
+            }
+            return value;
+        }
+
         private void GlucoseTaskbar_MouseDown(object sender, MouseEventArgs e)
         {
+            // A click right after the game opens may arrive before the timer notices it
+            if (UpdateClickThrough())
+                return;
+
             if (e.Button == MouseButtons.Left && IsDoubleClick(Cursor.Position))
             {
                 OpenLatestReadsForm();
@@ -643,22 +666,6 @@ namespace GlucoseTaskbar
                 return false;
             GetWindowThreadProcessId(hwnd, out uint processId);
             return processId == (uint)Environment.ProcessId;
-        }
-
-        // A borderless window covering the whole monitor (game, full-screen video): the widget may be hidden behind it
-        private static bool IsOtherAppFullScreen()
-        {
-            IntPtr hwnd = GetForegroundWindow();
-            if (hwnd == IntPtr.Zero || IsOwnWindow(hwnd) || !GetWindowRect(hwnd, out RECT rect))
-                return false;
-            var className = new System.Text.StringBuilder(64);
-            GetClassName(hwnd, className, className.Capacity);
-            if (className.ToString() is "Progman" or "WorkerW" or "Shell_TrayWnd" or "Shell_SecondaryTrayWnd")
-                return false;
-            if ((GetWindowLong(hwnd, GWL_STYLE) & WS_CAPTION) == WS_CAPTION)
-                return false;
-            Rectangle bounds = Screen.FromHandle(hwnd).Bounds;
-            return rect.Left <= bounds.Left && rect.Top <= bounds.Top && rect.Right >= bounds.Right && rect.Bottom >= bounds.Bottom;
         }
 
         private void GlucoseTaskbar_LocationChanged(object sender, EventArgs e)
