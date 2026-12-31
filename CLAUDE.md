@@ -23,6 +23,7 @@ Widget WinForms (`net10.0-windows`, C#) que mostra a glicemia do Nightscout ao l
 | `LatestReadsForm.cs` | Janela "Últimas leituras" |
 | `AlertManager.cs`, `AlertForm.cs` | Regras dos alertas e o cartão exibido |
 | `TopmostKeeper.cs` | "Forçar sempre na frente" |
+| `FullScreenApp.cs` | Detecta jogo ou app em tela cheia; nele os cliques atravessam o widget |
 | `StartupManager.cs` | Abrir com o Windows: chave `Run` no instalador, `StartupTask` na Store |
 | `ClassicInstall.cs` | Versão da Store oferece remover a do instalador |
 | `SettingsMigration.cs` | Copia as configurações de outra instalação |

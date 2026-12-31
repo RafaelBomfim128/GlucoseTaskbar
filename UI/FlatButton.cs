@@ -1,5 +1,5 @@
 // Glucose Taskbar - Program for glucose monitoring
-// Copyright (C) 2026 Rafael Assis
+// Copyright (C) 2027 Rafael Assis
 // Licensed under the GNU General Public License v3.0 or later. See LICENSE.
 
 namespace GlucoseTaskbar.UI

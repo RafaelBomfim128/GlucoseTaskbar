@@ -562,7 +562,9 @@ It does not change how often the sensor reads: the sensor and the phone app deci
   <data name="ForceOnTopInfoText" xml:space="preserve">
     <value>By default the widget already stays above most windows, but the taskbar and some programs can cover it.
 
-With this option the program keeps enforcing that it stays in front, allowing you to place it over the taskbar and keeping it visible in windowed or borderless fullscreen games. Games in exclusive fullscreen may still cover the widget.</value>
+With this option the program keeps enforcing that it stays in front, allowing you to place it over the taskbar and keeping it visible in windowed or borderless fullscreen games. Games in exclusive fullscreen may still cover the widget.
+
+While you use a game or another program in full screen, the widget doesn't respond to the mouse: clicks go through it and reach the game.</value>
   </data>
   <data name="StartupInfoTitle" xml:space="preserve">
     <value>Open when Windows starts</value>

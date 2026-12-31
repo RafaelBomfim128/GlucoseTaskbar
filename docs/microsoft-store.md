@@ -2,6 +2,8 @@
 
 Guia do mantenedor para publicar o Glucose Taskbar na Microsoft Store como pacote **MSIX**. A própria Store assina o pacote, então não é preciso certificado de assinatura. Quem instala pela Store não vê o aviso do SmartScreen e recebe as atualizações automaticamente.
 
+**Página do app:** https://apps.microsoft.com/detail/9PLXLMTH2788 (publicado em dezembro de 2026, a partir da versão 1.2.2).
+
 O instalador do GitHub (Inno Setup) continua existindo. Os dois são gerados a partir do mesmo código.
 
 ## Diferenças da versão da Store
@@ -58,18 +60,53 @@ O pacote só instala depois de assinado, mas dá para registrar a pasta gerada s
 
 ## Primeira submissão
 
-1. **Pricing and availability:** gratuito; todos os mercados, ou só Brasil e EUA para começar.
-2. **Properties:** categoria *Health & fitness*. Informe a URL da política de privacidade e do site (o repositório). Em suporte, use a página de issues.
-3. **Age ratings:** responda o questionário IARC. O app não tem conteúdo gerado por usuários, compras, chat nem compartilhamento de localização; o resultado esperado é classificação livre.
-4. **Packages:** envie o `.msix`. Família de dispositivos: *Windows 10/11 Desktop*.
-5. **Store listings:** preencha pt-BR e en-US com os textos abaixo e as capturas de tela.
-6. **Submission options:** o pacote usa a capacidade restrita `runFullTrust`, que pede uma justificativa. Sugestão:
-   > Glucose Taskbar is a Windows Forms desktop app packaged as MSIX. It needs full trust to show a small always-on-top widget next to the taskbar and to read the user's own Nightscout server over HTTPS.
-7. Envie para certificação. Costuma levar de alguns dias a uma semana.
+Já foi feita; fica como referência do que está preenchido no Partner Center.
+
+1. **Pacotes:** o `.msix`, só para *Windows 10/11 Desktop*. O aviso sobre `runFullTrust` é esperado.
+2. **Preço e disponibilidade:** todos os mercados, preço base gratuito, sem avaliação.
+3. **Propriedades:** categoria *Saúde e fitness*. Acessa informações pessoais: **sim** (glicemia), com a URL da política de privacidade. Site: o repositório. Suporte: a página de issues. Nas declarações, só "instalar em unidades alternativas" marcada; o backup no OneDrive fica desmarcado, porque as configurações guardam o token.
+4. **Classificações etárias:** questionário IARC com todas as respostas "não". Resultado: livre.
+5. **Listagens da Store:** pt-BR e en-US, com os textos, capturas e logotipos abaixo.
+6. **Opções de envio:** publicar assim que passar na certificação, com a justificativa abaixo. As observações para certificação ficam em outra página, *Informações Adicionais de Teste*.
+
+### Justificativa do `runFullTrust`
+
+```text
+Glucose Taskbar is a classic Windows desktop app (Windows Forms, .NET 10) packaged as MSIX. Its entry point is Windows.FullTrustApplication, so it cannot run without runFullTrust.
+
+How the capability is used:
+- To run the Windows Forms process that shows a small always-on-top widget next to the taskbar. It uses Win32 window APIs to position the widget and keep it visible, without taking focus from other apps.
+- To store the user's settings in their local profile.
+- To detect a previous copy of this same app installed with our older installer (from GitHub) and, only if the user agrees, start its uninstaller, so that two copies do not run at the same time. Windows shows its normal administrator prompt.
+
+The app itself runs with standard user rights. It installs no drivers or services. Its data connection is only to the Nightscout server address entered by the user, to read glucose data.
+```
+
+### Observações para certificação
+
+```text
+Glucose Taskbar is a viewer for people who already run their own Nightscout server (open source glucose monitoring, https://nightscout.github.io). There is no account or sign-in for the app itself.
+
+On first launch the Settings window opens, because no Nightscout address is configured. Without a server, the widget shows no readings; this is expected.
+
+What can be tested without a server: all Settings pages, the language selector, and Settings > Notifications > "Test alert", which shows a sample alert. Right-click the widget to open its menu; "Exit (close program)" closes the app.
+
+If a GitHub installer version of the app is present, the app offers to uninstall it.
+
+The app is read-only, is not a medical device, and connects only to the address entered by the user.
+```
 
 ## Atualizações
 
-Gere uma versão nova (tag `v*`), baixe o artefato **msix** e crie uma nova submissão no Partner Center trocando só o pacote. A versão precisa ser maior que a anterior.
+1. Gere uma versão nova (tag `v*`) e baixe o artefato **msix** da execução do workflow "Release". A versão precisa ser maior que a anterior.
+2. No Partner Center, na página do app, inicie uma atualização. A nova submissão já vem preenchida com os dados da anterior.
+3. Em *Pacotes*, envie o novo `.msix`. O pacote anterior fica redundante e pode ser removido.
+4. Em *Listagens da Store*, atualize as "Novidades desta versão" em pt-BR e en-US.
+5. Envie para certificação. Segundo a Microsoft, leva até três dias úteis.
+
+Quem instalou pela Store recebe a atualização automaticamente. A Microsoft não documenta o que acontece quando o app está aberto, e o widget costuma ficar sempre aberto: a atualização pode esperar o programa fechar ou o Windows reiniciar. Quem instalou pelo GitHub precisa baixar o novo instalador; o programa não avisa sobre versões novas.
+
+## Imagens e dados da listagem
 
 ### Capturas de tela
 
@@ -83,6 +120,25 @@ Use as imagens de [images/store/](images/store/), nesta ordem. Têm 1366×768, o
 | `store-4-notifications-pt.png` | `store-4-notifications-en.png` |
 | `store-5-display-pt.png` | `store-5-display-en.png` |
 
+### Logotipos
+
+Os mesmos nos dois idiomas, também em [images/store/](images/store/):
+
+| Quadro no Partner Center | Arquivo |
+|---|---|
+| Arte de pôster 9:16 | `store-poster-1440x2160.png` |
+| Arte de caixa 1:1 | `store-box-2160x2160.png` |
+| Ícone do bloco 1:1 (300 × 300) | `store-logo-300.png` |
+
+### Informações adicionais
+
+Iguais nos dois idiomas. Copyright: `© 2027 Rafael Assis`. Desenvolvido por: `Rafael Assis`. Termos adicionais de licença:
+
+```text
+Glucose Taskbar is free software licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later). License: https://github.com/RafaelBomfim128/GlucoseTaskbar/blob/main/LICENSE
+Source code: https://github.com/RafaelBomfim128/GlucoseTaskbar
+```
+
 ## Textos da listagem: português (Brasil)
 
 **Nome:** Glucose Taskbar
@@ -93,6 +149,8 @@ Sua glicemia do Nightscout sempre visível ao lado da barra de tarefas do Window
 **Descrição:**
 
 O Glucose Taskbar mostra a sua glicemia em tempo real num pequeno widget ao lado da barra de tarefas, com seta de tendência, variação, tempo desde a última leitura, IOB, COB e bateria do celular ou do transmissor. Os dados vêm do seu próprio Nightscout, alimentado por xDrip+, AndroidAPS e outros apps compatíveis.
+
+É necessário ter um Nightscout configurado para usar o programa.
 
 Dê dois cliques no widget para abrir as últimas leituras, com gráfico e lista. Ative alertas de glicemia alta, baixa e baixa urgente, de dados atrasados, de bateria fraca e o lembrete de troca de sensor. Os alertas aparecem sem tirar o foco do que você está fazendo.
 
@@ -110,10 +168,10 @@ Aviso: o Glucose Taskbar não é um dispositivo médico e não substitui o seu m
 - Tema escuro, transparência e tamanho ajustáveis
 - Português e inglês
 
-**Palavras-chave:** glicemia, diabetes, Nightscout, xDrip, AndroidAPS, CGM, Libre
+**Palavras-chave:** glicemia, diabetes, Nightscout, xDrip, AndroidAPS, CGM, GlucoseTaskbar
 
-**Novidades desta versão** (deixe em branco na primeira submissão)**:**
-Novas configurações com tema escuro, janela de últimas leituras com gráfico, alertas de glicemia, dados atrasados, bateria e troca de sensor, e suporte melhor ao AndroidAPS.
+**Novidades desta versão** (em branco na primeira submissão; atualize a cada versão)**:**
+Em jogos, vídeos e outros programas em tela cheia, o widget não responde mais ao mouse: os cliques passam por ele e chegam ao jogo, sem abrir as últimas leituras nem o menu.
 
 ## Store listing text: English (United States)
 
@@ -125,6 +183,8 @@ Your Nightscout glucose, always visible next to the Windows taskbar.
 **Description:**
 
 Glucose Taskbar shows your glucose in real time in a small widget next to the taskbar, with the trend arrow, delta, time since the last reading, IOB, COB and phone or transmitter battery. Data comes from your own Nightscout, fed by xDrip+, AndroidAPS and other compatible apps.
+
+You need a working Nightscout site to use this app.
 
 Double-click the widget to open your latest readings, with a chart and a list. Turn on alerts for high, low and urgent low glucose, stale data, low battery and a sensor change reminder. Alerts appear without taking focus from what you are doing.
 
@@ -142,10 +202,10 @@ Disclaimer: Glucose Taskbar is not a medical device and does not replace your me
 - Dark theme, adjustable transparency and size
 - English and Portuguese
 
-**Keywords:** glucose, diabetes, Nightscout, xDrip, AndroidAPS, CGM, Libre
+**Keywords:** glucose, diabetes, Nightscout, xDrip, AndroidAPS, CGM, GlucoseTaskbar
 
-**What's new in this version** (leave blank in the first submission)**:**
-Redesigned dark settings, latest readings window with a chart, alerts for glucose, stale data, battery and sensor change, and better AndroidAPS support.
+**What's new in this version** (blank in the first submission; update it for each version)**:**
+In games, videos and other full-screen programs, the widget no longer responds to the mouse: clicks go through it and reach the game, without opening the latest readings or the menu.
 
 ## Depois (opcional)
 

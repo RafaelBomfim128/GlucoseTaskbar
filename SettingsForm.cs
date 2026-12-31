@@ -1,5 +1,5 @@
 ﻿// Glucose Taskbar - Program for glucose monitoring
-// Copyright (C) 2026 Rafael Assis
+// Copyright (C) 2027 Rafael Assis
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -628,7 +628,7 @@ namespace GlucoseTaskbar
                 VisitedLinkColor = Theme.Accent,
                 LinkBehavior = LinkBehavior.HoverUnderline,
             };
-            var copyright = new Label { Dock = DockStyle.Top, Height = S(28), ForeColor = Theme.TextMuted, Font = Theme.BodySmall, TextAlign = ContentAlignment.MiddleLeft, Text = "Copyright (C) 2026 Rafael Assis" };
+            var copyright = new Label { Dock = DockStyle.Top, Height = S(28), ForeColor = Theme.TextMuted, Font = Theme.BodySmall, TextAlign = ContentAlignment.MiddleLeft, Text = "Copyright (C) 2027 Rafael Assis" };
             Localize("AboutDescription", t => description.Text = t);
             Localize("AboutLicense", t => license.Text = t);
             Localize("AboutDocumentation", t => link.Text = t);
