@@ -71,15 +71,10 @@ Já foi feita; fica como referência do que está preenchido no Partner Center.
 
 ### Justificativa do `runFullTrust`
 
+O campo aceita até 500 caracteres e corta o que passar disso.
+
 ```text
-Glucose Taskbar is a classic Windows desktop app (Windows Forms, .NET 10) packaged as MSIX. Its entry point is Windows.FullTrustApplication, so it cannot run without runFullTrust.
-
-How the capability is used:
-- To run the Windows Forms process that shows a small always-on-top widget next to the taskbar. It uses Win32 window APIs to position the widget and keep it visible, without taking focus from other apps.
-- To store the user's settings in their local profile.
-- To detect a previous copy of this same app installed with our older installer (from GitHub) and, only if the user agrees, start its uninstaller, so that two copies do not run at the same time. Windows shows its normal administrator prompt.
-
-The app itself runs with standard user rights. It installs no drivers or services. Its data connection is only to the Nightscout server address entered by the user, to read glucose data.
+Classic Windows desktop app (Windows Forms, .NET 10) packaged as MSIX. Its entry point is Windows.FullTrustApplication, so it cannot run without runFullTrust. Used to: show a small always-on-top widget next to the taskbar with Win32 window APIs; store settings in the user's local profile; detect a copy from our own older installer and, only if the user agrees, run its uninstaller (Windows shows its admin prompt). The app runs with standard user rights and installs no drivers or services.
 ```
 
 ### Observações para certificação
