@@ -132,7 +132,7 @@ Os mesmos nos dois idiomas, também em [images/store/](images/store/):
 
 ### Informações adicionais
 
-Iguais nos dois idiomas. Copyright: `© 2026 Rafael Assis`. Desenvolvido por: `Rafael Assis`. Termos adicionais de licença:
+Iguais nos dois idiomas. Copyright: `© 2027 Rafael Assis`. Desenvolvido por: `Rafael Assis`. Termos adicionais de licença:
 
 ```text
 Glucose Taskbar is free software licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later). License: https://github.com/RafaelBomfim128/GlucoseTaskbar/blob/main/LICENSE
