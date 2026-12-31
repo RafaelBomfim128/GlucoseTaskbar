@@ -27,13 +27,21 @@ Outras combinações (Bubble, AiDEX, Dexcom, Loop etc.) devem funcionar se envia
 
 ## Instalação
 
+### Microsoft Store (recomendado)
+
+<a href="https://apps.microsoft.com/detail/9PLXLMTH2788?hl=pt-br&gl=BR"><img src="https://get.microsoft.com/images/pt-br%20dark.svg" width="200" alt="Baixar na Microsoft Store"/></a>
+
+Instala sem o aviso do SmartScreen e recebe as atualizações automaticamente. Depois de instalar, abra o programa uma vez pelo menu Iniciar.
+
+Se você já usa a versão do instalador, a versão da Store oferece desinstalá-la na primeira abertura, para não ficarem os dois abertos.
+
+### Instalador do GitHub
+
 Baixe o instalador da última versão em [Releases](https://github.com/RafaelBomfim128/GlucoseTaskbar/releases) e execute o arquivo .exe. O instalador já inclui o .NET, então não é preciso instalar mais nada.
 
-Em breve o programa também estará disponível na Microsoft Store.
+#### Aviso do Windows SmartScreen
 
-### Aviso do Windows SmartScreen
-
-O instalador do GitHub ainda não tem assinatura digital, então o Windows pode exibir um aviso ao executá-lo. A versão da Microsoft Store, que estará disponível em breve, não mostra esse aviso.
+O instalador do GitHub ainda não tem assinatura digital, então o Windows pode exibir um aviso ao executá-lo. A versão da Microsoft Store não mostra esse aviso.
 
 **Apenas se o aviso aparecer**, faça os seguintes passos:
 
@@ -69,6 +77,8 @@ Copiar o valor gerado no campo **"Token de Acesso"**. Este será seu token para 
 A interface é composta de: valor da glicemia, seta de tendência, delta, horário da última atualização, insulina e carboidratos ativos (opcionais) e bateria do celular e/ou do transmissor (personalizável nas configurações). A cor da glicemia segue a faixa alvo: verde dentro do alvo e amarelo fora dele.
 
 Por padrão, fica sobreposto à maioria dos programas. Há ainda uma opção nas configurações que permite a entrada na barra de tarefas e força o programa a permanecer sempre na frente da tela, o que faz com que a maioria dos jogos continue exibindo a glicemia, mesmo em tela cheia.
+
+Enquanto você usa um jogo, vídeo ou outro programa em **tela cheia** no mesmo monitor, o programa não responde ao mouse: os cliques passam por ele e chegam ao jogo. Para mover o programa ou abrir o menu, saia da tela cheia ou mude para outra janela (Alt+Tab).
 
 ## Últimas leituras
 
@@ -187,8 +197,7 @@ Versão do programa, licença e link para a documentação.
 
 ## Próximos passos
 
-- Publicação na **Microsoft Store**.
-- Instaladores assinados pela **SignPath Foundation**, para acabar com o aviso do SmartScreen.
+- Assinatura digital do instalador do GitHub, para acabar com o aviso do SmartScreen.
 - Suporte testado a mais sensores e transmissores, com a ajuda de quem usa (ver [contribuições](#contribuições)).
 
 ## Contribuições
@@ -207,17 +216,11 @@ Este programa foi desenvolvido com a privacidade dos usuários como prioridade. 
 
 Veja a [política de privacidade](docs/privacy.md) completa.
 
-## Política de assinatura de código (Code signing policy)
+## Assinatura digital
 
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+A versão da Microsoft Store é assinada pela Microsoft. O instalador do GitHub não é assinado.
 
-Team roles:
-- Committers and reviewers: [Rafael Assis](https://github.com/RafaelBomfim128)
-- Approvers: [Rafael Assis](https://github.com/RafaelBomfim128)
-
-Privacy policy: this program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. It only connects to the Nightscout address configured by the user. See the [privacy policy](docs/privacy.md).
-
-Mantenedores: veja [docs/release-and-signing.md](docs/release-and-signing.md) para gerar e assinar uma versão.
+Mantenedores: veja [docs/release-and-signing.md](docs/release-and-signing.md) para gerar uma versão e [docs/microsoft-store.md](docs/microsoft-store.md) para publicar na Store.
 
 ## Licença
 

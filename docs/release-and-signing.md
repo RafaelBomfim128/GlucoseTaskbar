@@ -2,6 +2,8 @@
 
 Guia do mantenedor: como gerar uma versão, assinar com a SignPath Foundation e publicar.
 
+> **Situação (dezembro de 2026):** a SignPath Foundation recusou o projeto por falta de visibilidade pública (estrelas, referências independentes). Por isso o instalador sai **sem assinatura**, e a opção sem o aviso do SmartScreen é a [Microsoft Store](microsoft-store.md). As partes sobre a SignPath ficam aqui para um novo pedido no futuro.
+
 ## Como funciona
 
 - A versão fica em um lugar só: `<Version>` no [GlucoseTaskbar.csproj](../GlucoseTaskbar.csproj). A tela "Sobre", o instalador e a tag da release usam esse valor.
@@ -42,7 +44,7 @@ A SignPath Foundation assina projetos open source de graça. O certificado é em
 
 - Licença aprovada pela OSI (GPL-3.0) e nenhum código proprietário.
 - Versão já publicada no formato que será assinado (o instalador).
-- Seção **"Code signing policy"** na página inicial do projeto (README), com a frase exigida, as funções da equipe e a declaração de privacidade. Já está nos dois READMEs.
+- Seção **"Code signing policy"** na página inicial do projeto (README), com a frase exigida, as funções da equipe e a declaração de privacidade. Foi retirada dos READMEs após a recusa; recupere-a do commit `4327583` antes de pedir de novo.
 - Builds feitos a partir do código-fonte, em runners hospedados pelo GitHub, com aprovação manual de cada release.
 - O instalador permite desinstalar o programa.
 

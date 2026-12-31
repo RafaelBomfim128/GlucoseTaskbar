@@ -27,13 +27,21 @@ Other setups (Bubble, AiDEX, Dexcom, Loop, etc.) should work if they upload to N
 
 ## Installation
 
+### Microsoft Store (recommended)
+
+<a href="https://apps.microsoft.com/detail/9PLXLMTH2788?hl=en-us&gl=US"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download from the Microsoft Store"/></a>
+
+Installs without the SmartScreen warning and updates automatically. After installing, open the program once from the Start menu.
+
+If you already use the installer version, the Store version offers to uninstall it the first time it opens, so the two don't run side by side.
+
+### GitHub installer
+
 Download the installer for the latest version from [Releases](https://github.com/RafaelBomfim128/GlucoseTaskbar/releases) and run the .exe file. The installer already includes .NET, so there is nothing else to install.
 
-The program will also be available on the Microsoft Store soon.
+#### Windows SmartScreen Warning
 
-### Windows SmartScreen Warning
-
-The GitHub installer is not digitally signed yet, so Windows may show a warning when you run it. The Microsoft Store version, coming soon, does not show this warning.
+The GitHub installer is not digitally signed yet, so Windows may show a warning when you run it. The Microsoft Store version does not show this warning.
 
 **Only if the warning appears**, follow these steps:
 
@@ -69,6 +77,8 @@ Copy the value generated in the **"Access Token"** field. This will be your toke
 The interface shows: glucose value, trend arrow, delta, time of the last update, insulin and carbs on board (optional) and phone and/or transmitter battery (customizable in the settings). The glucose color follows the target range: green inside the target and yellow outside it.
 
 By default, it stays on top of most programs. There is also an option in the settings that lets it sit on the taskbar and forces it to always stay in front, so most games keep showing your glucose, even in full screen.
+
+While you use a game, video or another program in **full screen** on the same monitor, the program doesn't respond to the mouse: clicks go through it and reach the game. To move the program or open its menu, leave full screen or switch to another window (Alt+Tab).
 
 ## Latest Readings
 
@@ -187,8 +197,7 @@ Program version, license and a link to the documentation.
 
 ## Next Steps
 
-- Publishing on the **Microsoft Store**.
-- Installers signed by the **SignPath Foundation**, to remove the SmartScreen warning.
+- Digital signature for the GitHub installer, to remove the SmartScreen warning.
 - Tested support for more sensors and transmitters, with help from users (see [contributions](#contributions)).
 
 ## Contributions
@@ -207,17 +216,11 @@ This program was developed with user privacy as a priority. It only connects to 
 
 See the full [privacy policy](docs/privacy.md).
 
-## Code signing policy
+## Digital signature
 
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+The Microsoft Store version is signed by Microsoft. The GitHub installer is not signed.
 
-Team roles:
-- Committers and reviewers: [Rafael Assis](https://github.com/RafaelBomfim128)
-- Approvers: [Rafael Assis](https://github.com/RafaelBomfim128)
-
-Privacy policy: this program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. It only connects to the Nightscout address configured by the user. See the [privacy policy](docs/privacy.md).
-
-Maintainers: see [docs/release-and-signing.md](docs/release-and-signing.md) to build and sign a release.
+Maintainers: see [docs/release-and-signing.md](docs/release-and-signing.md) to build a release and [docs/microsoft-store.md](docs/microsoft-store.md) to publish it on the Store.
 
 ## License
 
