@@ -33,6 +33,8 @@ Other setups (Bubble, AiDEX, Dexcom, Loop, etc.) should work if they upload to N
 
 Installs without the SmartScreen warning and updates automatically. After installing, open the program once from the Start menu.
 
+To update, the program closes and reopens by itself. It waits while there is a full-screen game or video, an open window of the program or an alert on the screen. Up to version 1.2.3, updates are not installed while the program is open: close it from the right-click menu and, in the Microsoft Store, open *Downloads* and check for updates.
+
 If you already use the installer version, the Store version offers to uninstall it the first time it opens, so the two don't run side by side.
 
 ### GitHub installer

@@ -11,7 +11,8 @@ O instalador do GitHub (Inno Setup) continua existindo. Os dois são gerados a p
 - **Inicialização com o Windows:** usa a tarefa de inicialização do pacote, e não a chave `Run` do registro. Vem ligada, como no instalador, e passa a valer depois que a pessoa abre o programa pela primeira vez. Se a pessoa desativar o app em *Configurações > Aplicativos > Inicialização*, o programa não consegue reativá-lo sozinho; ele avisa e oferece abrir essa tela.
 - **Configurações:** na primeira abertura, o programa copia as configurações da versão instalada pelo instalador (mesmo mecanismo da atualização da 1.1.0). 
 - **Uma versão de cada vez:** a versão da Store oferece desinstalar a do instalador (pede administrador; se a pessoa recusar, não pergunta de novo). O instalador faz o contrário: se achar a versão da Store, pergunta e a remove, copiando antes as configurações. Por isso o executável da Store se chama `GlucoseTaskbarStore.exe`: o desinstalador das versões já publicadas fecha todo `GlucoseTaskbar.exe`.
-- **Build:** `-p:MsixBuild=true` compila com as APIs do Windows usadas pela tarefa de inicialização (constante `MSIX`). O build normal fica sem elas, para o instalador não carregar DLLs a mais.
+- **Atualização:** a partir da 1.2.4, o próprio programa instala a atualização da Store e reabre (veja [Atualizações](#atualizações)).
+- **Build:** `-p:MsixBuild=true` compila com as APIs do Windows usadas pela tarefa de inicialização e pela atualização (constante `MSIX`). O build normal fica sem elas, para o instalador não carregar DLLs a mais.
 
 ## Pré-requisitos
 
@@ -88,7 +89,7 @@ What can be tested without a server: all Settings pages, the language selector, 
 
 If a GitHub installer version of the app is present, the app offers to uninstall it.
 
-The app is read-only, is not a medical device, and connects only to the address entered by the user.
+The app is read-only, is not a medical device, and connects only to the address entered by the user. It also asks the Microsoft Store for its own updates and installs them with the Windows.Services.Store API.
 ```
 
 ## Atualizações
@@ -99,7 +100,16 @@ The app is read-only, is not a medical device, and connects only to the address 
 4. Em *Listagens da Store*, atualize as "Novidades desta versão" em pt-BR e en-US.
 5. Envie para certificação. Segundo a Microsoft, leva até três dias úteis.
 
-Quem instalou pela Store recebe a atualização automaticamente. A Microsoft não documenta o que acontece quando o app está aberto, e o widget costuma ficar sempre aberto: a atualização pode esperar o programa fechar ou o Windows reiniciar. Quem instalou pelo GitHub precisa baixar o novo instalador; o programa não avisa sobre versões novas.
+### Como a atualização chega às pessoas
+
+A Store baixa a atualização sozinha, mas não a instala com o programa aberto (erro `0x80073D02` no log *AppXDeploymentServer*). Como o widget abre com o Windows e fica sempre aberto, reiniciar o PC também não resolve.
+
+- **A partir da 1.2.4:** o programa procura atualizações 5 minutos depois de abrir e a cada 6 horas (a Store aceita até 10 consultas por dia). Ele baixa, espera não haver tela cheia, janela do programa nem alerta aberto, e instala. O Windows fecha o programa e o reabre na versão nova. Há no máximo uma tentativa de instalação por dia, para uma falha não ficar fechando o widget. Nada disso acontece se a pessoa desligou as atualizações automáticas na Store ou usa uma rede limitada.
+- **Até a 1.2.3:** a pessoa precisa fechar o programa e procurar atualizações na Store.
+
+O código está em `StoreUpdater.cs` e só roda no pacote assinado pela Store. Por isso, a atualização completa só pode ser testada com duas versões publicadas.
+
+Quem instalou pelo GitHub precisa baixar o novo instalador; o programa não avisa sobre versões novas.
 
 ## Imagens e dados da listagem
 
@@ -166,7 +176,7 @@ Aviso: o Glucose Taskbar não é um dispositivo médico e não substitui o seu m
 **Palavras-chave:** glicemia, diabetes, Nightscout, xDrip, AndroidAPS, CGM, GlucoseTaskbar
 
 **Novidades desta versão** (em branco na primeira submissão; atualize a cada versão)**:**
-Em jogos, vídeos e outros programas em tela cheia, o widget não responde mais ao mouse: os cliques passam por ele e chegam ao jogo, sem abrir as últimas leituras nem o menu.
+O programa agora instala sozinho as próximas atualizações: ele fecha e reabre em alguns segundos, e espera se houver um jogo ou vídeo em tela cheia.
 
 ## Store listing text: English (United States)
 
@@ -200,7 +210,7 @@ Disclaimer: Glucose Taskbar is not a medical device and does not replace your me
 **Keywords:** glucose, diabetes, Nightscout, xDrip, AndroidAPS, CGM, GlucoseTaskbar
 
 **What's new in this version** (blank in the first submission; update it for each version)**:**
-In games, videos and other full-screen programs, the widget no longer responds to the mouse: clicks go through it and reach the game, without opening the latest readings or the menu.
+The app now installs future updates by itself: it closes and reopens within seconds, and waits while a full-screen game or video is open.
 
 ## Depois (opcional)
 

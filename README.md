@@ -33,6 +33,8 @@ Outras combinações (Bubble, AiDEX, Dexcom, Loop etc.) devem funcionar se envia
 
 Instala sem o aviso do SmartScreen e recebe as atualizações automaticamente. Depois de instalar, abra o programa uma vez pelo menu Iniciar.
 
+Para se atualizar, o programa fecha e reabre sozinho. Ele espera se houver um jogo ou vídeo em tela cheia, uma janela do programa aberta ou um alerta na tela. Até a versão 1.2.3, a atualização não é instalada com o programa aberto: feche-o pelo menu do botão direito e, na Microsoft Store, abra *Downloads* e procure atualizações.
+
 Se você já usa a versão do instalador, a versão da Store oferece desinstalá-la na primeira abertura, para não ficarem os dois abertos.
 
 ### Instalador do GitHub
