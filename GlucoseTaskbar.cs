@@ -148,6 +148,7 @@ namespace GlucoseTaskbar
             this.TopMost = true;
             this.BringToFront();
             SetForceAlwaysInFront();
+            StoreUpdater.Start(this, IsBusyForUpdate);
             BeginInvoke(() => ClassicInstall.OfferRemoval(this, key => resourceManager.GetString(key) ?? key));
         }
 
@@ -573,6 +574,14 @@ namespace GlucoseTaskbar
         }
 
         internal AlertManager Alerts => alertManager;
+
+        // An update closes and reopens the widget, so it waits for full-screen apps on any monitor,
+        // open windows and alerts, the menu and message boxes (which disable the widget)
+        private bool IsBusyForUpdate() =>
+            FullScreenApp.IsUnder(SystemInformation.VirtualScreen)
+            || System.Windows.Forms.Application.OpenForms.Cast<Form>().Any(form => form != this && form.Visible)
+            || MenuContextMenuStrip.Visible
+            || !CanFocus;
 
         private void OpenLatestReadsForm()
         {

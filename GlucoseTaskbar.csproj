@@ -7,7 +7,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- Single source of the version: the About page, the installer and the release tag all use it -->
-    <Version>1.2.3</Version>
+    <Version>1.2.4</Version>
     <!-- Keeps ProductVersion identical between builds (required for signing) -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Authors>Rafael Assis</Authors>
@@ -21,7 +21,8 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);tests\**;installer\**;obj\**</DefaultItemExcludes>
   </PropertyGroup>
 
-  <!-- Microsoft Store (MSIX) build: -p:MsixBuild=true. Adds the Windows APIs used by the package's startup task;
+  <!-- Microsoft Store (MSIX) build: -p:MsixBuild=true. Adds the Windows APIs used by the package's startup task
+       and by the Store updates;
        the regular build stays without them so the installer doesn't carry the extra DLLs. -->
   <PropertyGroup Condition="'$(MsixBuild)' == 'true'">
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>

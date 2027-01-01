@@ -26,6 +26,7 @@ Widget WinForms (`net10.0-windows`, C#) que mostra a glicemia do Nightscout ao l
 | `FullScreenApp.cs` | Detecta jogo ou app em tela cheia; nele os cliques atravessam o widget |
 | `StartupManager.cs` | Abrir com o Windows: chave `Run` no instalador, `StartupTask` na Store |
 | `ClassicInstall.cs` | Versão da Store oferece remover a do instalador |
+| `StoreUpdater.cs` | Versão da Store instala a própria atualização e reabre |
 | `SettingsMigration.cs` | Copia as configurações de outra instalação |
 | `installer/` | Inno Setup, MSIX e `build.ps1` |
 

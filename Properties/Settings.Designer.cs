@@ -502,5 +502,17 @@ namespace GlucoseTaskbar.Properties {
                 this["SensorReminderDismissedKey"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public long LastStoreInstallMills {
+            get {
+                return ((long)(this["LastStoreInstallMills"]));
+            }
+            set {
+                this["LastStoreInstallMills"] = value;
+            }
+        }
     }
 }
