@@ -592,7 +592,7 @@ namespace GlucoseTaskbar
                 latestReadsForm.Activate();
                 return;
             }
-            latestReadsForm = new LatestReadsForm(nsData);
+            latestReadsForm = new LatestReadsForm(nsData, OpenSettingsForm);
             latestReadsForm.Show();
         }
 

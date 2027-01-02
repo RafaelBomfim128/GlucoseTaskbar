@@ -176,7 +176,7 @@ Aviso: o Glucose Taskbar não é um dispositivo médico e não substitui o seu m
 **Palavras-chave:** glicemia, diabetes, Nightscout, xDrip, AndroidAPS, CGM, GlucoseTaskbar
 
 **Novidades desta versão** (em branco na primeira submissão; atualize a cada versão)**:**
-O programa agora instala sozinho as próximas atualizações: ele fecha e reabre em alguns segundos, e espera se houver um jogo ou vídeo em tela cheia.
+A janela "Últimas leituras", que abre com um duplo clique no widget, agora tem um botão "Configurações".
 
 ## Store listing text: English (United States)
 
@@ -210,7 +210,7 @@ Disclaimer: Glucose Taskbar is not a medical device and does not replace your me
 **Keywords:** glucose, diabetes, Nightscout, xDrip, AndroidAPS, CGM, GlucoseTaskbar
 
 **What's new in this version** (blank in the first submission; update it for each version)**:**
-The app now installs future updates by itself: it closes and reopens within seconds, and waits while a full-screen game or video is open.
+The "Latest readings" window, which opens with a double-click on the widget, now has a "Settings" button.
 
 ## Depois (opcional)
 
