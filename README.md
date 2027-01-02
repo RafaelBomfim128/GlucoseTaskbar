@@ -56,7 +56,7 @@ O código-fonte está disponível publicamente no GitHub, e os instaladores são
 
 A usabilidade do Glucose Taskbar é bem simples, basta inserir a **URL do seu Nightscout**, um token **com permissão de leitura** (se necessário, criado lá na parte "Ferramentas de administração" do Nightscout) e salvar. Opcionalmente, há configurações extras que podem ser feitas, como: faixa alvo, transparência, tamanho do programa, notificações etc.
 
-Ao clicar com o botão **direito do mouse** em cima do programa, mais opções serão mostradas, como **Últimas leituras**, **Configurações**, mover para uma posição da tela e sair do programa. Um **duplo clique** no programa abre as últimas leituras.
+Ao clicar com o botão **direito do mouse** em cima do programa, mais opções serão mostradas, como **Últimas leituras**, **Configurações**, mover para uma posição da tela e sair do programa. Um **duplo clique** no programa abre as últimas leituras, e essa janela também tem um botão **Configurações**.
 
 ### Como obter um token no Nightscout?
 
@@ -84,7 +84,7 @@ Enquanto você usa um jogo, vídeo ou outro programa em **tela cheia** no mesmo 
 
 ## Últimas leituras
 
-Abre pelo menu do botão direito ou com um duplo clique no programa. Mostra um gráfico das últimas 3, 6, 12 ou 24 horas, com a faixa alvo destacada, e a lista das leituras com horário, valor, seta e delta. Passe o mouse sobre o gráfico para ver cada leitura. Embaixo, um resumo com o tempo no alvo, abaixo e acima, a média, a mínima e a máxima do período.
+Abre pelo menu do botão direito ou com um duplo clique no programa. Mostra um gráfico das últimas 3, 6, 12 ou 24 horas, com a faixa alvo destacada, e a lista das leituras com horário, valor, seta e delta. Passe o mouse sobre o gráfico para ver cada leitura. O botão **Configurações** abre as configurações do programa. Embaixo, um resumo com o tempo no alvo, abaixo e acima, a média, a mínima e a máxima do período.
 
 ![Captura de tela das Últimas leituras](docs/images/latest-readings-pt.png)
 

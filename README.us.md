@@ -56,7 +56,7 @@ The source code is publicly available on GitHub, and the installers are built fr
 
 Using Glucose Taskbar is simple. Just enter your **Nightscout URL**, a **read permission token** (if required, created in the "Admin Tools" section in Nightscout), and save. Optionally, there are extra settings that can be configured, such as the target range, transparency, program size, notifications, etc.
 
-By **right-clicking** on the program, more options will appear, such as **Latest readings**, **Settings**, moving it to a position on the screen and exiting the program. **Double-clicking** the program opens the latest readings.
+By **right-clicking** on the program, more options will appear, such as **Latest readings**, **Settings**, moving it to a position on the screen and exiting the program. **Double-clicking** the program opens the latest readings, and that window also has a **Settings** button.
 
 ### How to Get a Token in Nightscout?
 
@@ -84,7 +84,7 @@ While you use a game, video or another program in **full screen** on the same mo
 
 ## Latest Readings
 
-Open it from the right-click menu or by double-clicking the program. It shows a chart of the last 3, 6, 12 or 24 hours, with the target range highlighted, and a list of readings with time, value, arrow and delta. Hover over the chart to see each reading. At the bottom, a summary shows time in, below and above range, plus the average, minimum and maximum for the period.
+Open it from the right-click menu or by double-clicking the program. It shows a chart of the last 3, 6, 12 or 24 hours, with the target range highlighted, and a list of readings with time, value, arrow and delta. Hover over the chart to see each reading. The **Settings** button opens the program's settings. At the bottom, a summary shows time in, below and above range, plus the average, minimum and maximum for the period.
 
 ![Screenshot of Latest readings](docs/images/latest-readings-en.png)
 

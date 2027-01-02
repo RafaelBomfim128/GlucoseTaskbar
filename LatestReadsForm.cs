@@ -16,11 +16,15 @@ namespace GlucoseTaskbar
         private const long HourMs = 3600 * 1000;
 
         private readonly NightscoutData nsData;
+        private readonly Action openSettings;
         private readonly ResourceManager resourceManager = new("GlucoseTaskbar.Resources", typeof(Program).Assembly);
         private readonly GlucoseChart chart = new() { Dock = DockStyle.Fill };
         private readonly ReadingsList list = new() { Dock = DockStyle.Fill };
         private readonly SegmentedControl rangeControl = new();
         private readonly FlatButton refreshButton = new() { ButtonStyle = FlatButtonStyle.Secondary };
+        private readonly FlatButton settingsButton = new() { ButtonStyle = FlatButtonStyle.Secondary };
+        private readonly Label titleLabel = new();
+        private readonly Panel listHeader = new();
         private readonly Label statsLabel = new();
 
         private List<GlucoseReading> history = [];
@@ -28,9 +32,10 @@ namespace GlucoseTaskbar
         private bool loading;
         private bool loadFailed;
 
-        public LatestReadsForm(NightscoutData nsData)
+        public LatestReadsForm(NightscoutData nsData, Action openSettings)
         {
             this.nsData = nsData;
+            this.openSettings = openSettings;
             BuildLayout();
 
             nsData.DataRefreshed += NsData_DataRefreshed;
@@ -51,24 +56,26 @@ namespace GlucoseTaskbar
         private void BuildLayout()
         {
             SuspendLayout();
-            Text = T("LatestReadsTitle");
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             BackColor = Theme.Background;
             ForeColor = Theme.Text;
             Font = Theme.Body;
             StartPosition = FormStartPosition.CenterScreen;
             ClientSize = new Size(S(1000), S(620));
-            MinimumSize = new Size(S(720), S(460));
+            MinimumSize = new Size(S(800), S(460));
             KeyPreview = true;
             KeyDown += (_, e) => { if (e.KeyCode == Keys.Escape) Close(); };
             Theme.ApplyWindowChrome(this);
 
             var header = new Panel { Dock = DockStyle.Top, Height = S(64), Padding = new Padding(S(24), S(18), S(24), 0), BackColor = Theme.Background };
-            var title = new Label { Text = T("LatestReadsTitle"), Font = Theme.PageTitle, ForeColor = Theme.Text, AutoSize = true, Dock = DockStyle.Left };
+            titleLabel.Font = Theme.PageTitle;
+            titleLabel.ForeColor = Theme.Text;
+            titleLabel.AutoSize = true;
+            titleLabel.Dock = DockStyle.Left;
 
             var actions = new FlowLayoutPanel { Dock = DockStyle.Right, AutoSize = true, WrapContents = false, FlowDirection = FlowDirection.RightToLeft, BackColor = Theme.Background };
-            refreshButton.Text = T("RefreshDataToolStripMenuItem");
-            refreshButton.Size = refreshButton.GetPreferredSize(Size.Empty);
+            settingsButton.Margin = new Padding(S(12), 0, 0, 0);
+            settingsButton.Click += async (_, _) => await OpenSettingsAsync();
             refreshButton.Margin = new Padding(S(12), 0, 0, 0);
             refreshButton.Click += async (_, _) => await LoadHistoryAsync();
             rangeControl.SetItems(RangeHours.Select(h => (h.ToString(CultureInfo.InvariantCulture), $"{h} h")));
@@ -81,8 +88,8 @@ namespace GlucoseTaskbar
                 Properties.Settings.Default.Save();
                 Render();
             };
-            actions.Controls.AddRange([refreshButton, rangeControl]);
-            header.Controls.Add(title);
+            actions.Controls.AddRange([settingsButton, refreshButton, rangeControl]);
+            header.Controls.Add(titleLabel);
             header.Controls.Add(actions);
 
             statsLabel.Dock = DockStyle.Top;
@@ -96,7 +103,9 @@ namespace GlucoseTaskbar
             chartCard.Controls.Add(chart);
 
             var listCard = new CardPanel { Dock = DockStyle.Right, Width = S(320), Padding = new Padding(S(6)) };
-            var listHeader = new Panel { Dock = DockStyle.Top, Height = S(38), BackColor = Theme.Surface };
+            listHeader.Dock = DockStyle.Top;
+            listHeader.Height = S(38);
+            listHeader.BackColor = Theme.Surface;
             listHeader.Paint += (_, e) => PaintListHeader(e.Graphics, listHeader);
             listCard.Controls.Add(list);
             listCard.Controls.Add(listHeader);
@@ -110,7 +119,40 @@ namespace GlucoseTaskbar
             Controls.Add(body);
             Controls.Add(statsLabel);
             Controls.Add(header);
+            ApplyTexts();
             ResumeLayout(true);
+        }
+
+        private void ApplyTexts()
+        {
+            Text = titleLabel.Text = T("LatestReadsTitle");
+            settingsButton.Text = T("SettingsToolStripMenuItem");
+            settingsButton.Size = settingsButton.GetPreferredSize(Size.Empty);
+            refreshButton.Text = T("RefreshDataToolStripMenuItem");
+            refreshButton.Size = refreshButton.GetPreferredSize(Size.Empty);
+            listHeader.Invalidate();
+        }
+
+        // Another way to the settings for people who don't find the widget's right-click menu
+        private async Task OpenSettingsAsync()
+        {
+            var settings = Properties.Settings.Default;
+            (string url, string token) = (settings.Url, settings.Token);
+            openSettings();
+            if (IsDisposed)
+                return;
+
+            ApplyTexts();
+            if (settings.Url != url || settings.Token != token)
+            {
+                // Readings from another Nightscout must not stay on the screen
+                history = [];
+                await LoadHistoryAsync();
+            }
+            else
+            {
+                Render();
+            }
         }
 
         private void PaintListHeader(Graphics g, Control header)
